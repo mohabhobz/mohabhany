@@ -32,6 +32,9 @@ export type BlockText = {
      the Arabic reader has their own word for it, so translating only the line
      underneath would leave a strip half in each language. */
   steps?: { phase?: string; text?: string; note?: string }[];
+  /** A designed board's copy. Merged key by key over the English data and
+      the board's defaults, so a translation only needs the strings. */
+  data?: Record<string, unknown>;
 };
 
 export type DocAr = {
@@ -47,11 +50,23 @@ export type DocAr = {
 
 const has = (v: unknown) => typeof v === "string" ? v.trim() !== "" : v != null;
 
+function deepMerge(base: unknown, over: unknown): unknown {
+  if (over === undefined || over === null) return base;
+  if (Array.isArray(base) && Array.isArray(over)) return base.map((x, i) => deepMerge(x, over[i])).concat(over.slice(base.length));
+  if (typeof base === "object" && base && typeof over === "object" && !Array.isArray(over)) {
+    const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+    for (const [k, v] of Object.entries(over as Record<string, unknown>)) out[k] = deepMerge(out[k], v);
+    return out;
+  }
+  return typeof over === "string" && over.trim() === "" ? base : over;
+}
+
 function applyBlock(b: Block, tr: BlockText | undefined): Block {
   if (!tr) return b;
   const out = { ...b } as Record<string, unknown>;
   for (const [k, v] of Object.entries(tr)) {
-    if (has(v)) out[k] = v;
+    if (k === "data") out.data = deepMerge(out.data ?? {}, v);
+    else if (has(v)) out[k] = v;
   }
   return out as Block;
 }

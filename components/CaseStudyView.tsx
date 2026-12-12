@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { useState } from "react";
 import { useLang } from "@/lib/lang";
 import { translateProject, translateStudy, type DocAr } from "@/lib/i18n-doc";
+import { BoardView } from "@/components/boards";
 
 /**
  * The public case study. Read only.
@@ -76,14 +77,28 @@ export function CaseStudyView({
             onNotify={noop}
           />
 
-          <SectionsEditor
-            key={doc.slug}
-            sections={doc.sections}
-            onChange={noop}
-            editing={false}
-            onUpload={noUpload}
-          />
+          {doc.layout !== "boards" && (
+            <SectionsEditor
+              key={doc.slug}
+              sections={doc.sections}
+              onChange={noop}
+              editing={false}
+              onUpload={noUpload}
+            />
+          )}
         </article>
+
+        {/* A boards study is a run of full-width frames, like a Behance
+            case study. They sit under the project header, outside the
+            reading column, and the header and cover above are unchanged. */}
+        {doc.layout === "boards" && (
+          <div className="nb-run" key={doc.slug}>
+            {doc.sections.flatMap((sec) => sec.rows.flatMap((row) => row.cells.flat()))
+              .map((b) => b.kind === "board"
+                ? <BoardView key={b.id} variant={b.variant} data={b.data} />
+                : null)}
+          </div>
+        )}
       </div>
     </LightboxProvider>
   );

@@ -7,7 +7,7 @@
 export type BlockKind =
   | "heading" | "paragraph" | "list" | "pullquote" | "quote"
   | "image" | "gallery" | "beforeAfter" | "video" | "pdf" | "figma"
-  | "stat" | "decision" | "table" | "button" | "divider" | "meta" | "process";
+  | "stat" | "decision" | "table" | "button" | "divider" | "meta" | "process" | "board";
 
 export type Ratio = "wide" | "page" | "square" | "phone";
 
@@ -60,7 +60,15 @@ export type Block =
    * `note` is for a duration or a count, and is optional because inventing one
    * is worse than leaving it out.
    */
-  | { id: string; kind: "process"; steps: { phase: string; text: string; note?: string }[] };
+  | { id: string; kind: "process"; steps: { phase: string; text: string; note?: string }[] }
+  /**
+   * A full-width designed board, the way a Behance case study is laid out:
+   * one frame from the Figma file, rebuilt in code so its numbers count up
+   * and its cards arrive as you scroll. `variant` picks the board from
+   * components/boards; `data` overrides any of its text, so the copy can
+   * be edited without touching the layout.
+   */
+  | { id: string; kind: "board"; variant: string; data?: Record<string, unknown> };
 
 /** Column widths available for a row. */
 export type RowLayout = "1" | "1-1" | "1-1-1" | "1-1-1-1" | "2-1" | "1-2";
@@ -161,6 +169,10 @@ export type CaseStudy = {
   status: "draft" | "published";
   order?: number;
   updatedAt: string;
+
+  /** "boards": the sections are full-width designed boards, shown edge to
+      edge under the project header instead of in the reading column. */
+  layout?: "boards";
 };
 
 export const CELLS_PER_LAYOUT: Record<RowLayout, number> = {
@@ -210,6 +222,7 @@ export function newBlock(kind: BlockKind): Block {
                         { phase: "Test",      text: "Who saw it before it shipped." },
                         { phase: "Deliver",   text: "The number it moved." },
                       ] };
+    case "board":     return { id, kind, variant: "", data: {} };
     case "meta":      return { id, kind, items: [
                         { label: "Shipped", value: "" },
                         { label: "Platform", value: "" },
@@ -224,5 +237,5 @@ export const BLOCK_LABELS: Record<BlockKind, string> = {
   beforeAfter: "Before / after", video: "Video", pdf: "PDF", figma: "Figma",
   stat: "Stat card", decision: "Decision A/B", table: "Table",
   button: "Link button", divider: "Divider", meta: "Meta grid",
-  process: "Process strip",
+  process: "Process strip", board: "Designed board",
 };

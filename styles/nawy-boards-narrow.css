@@ -1,0 +1,93 @@
+/* ---------- 10. NARROW: below 768 the text reflows ------------
+   The board stops being a scaled drawing. Headings, copy, cards and
+   numbers flow at real sizes; each composite stays a picture and
+   scales to the full width as one. Decorations that only make sense
+   at full size are hidden. */
+@container nbboard (max-width: 767px) {
+  .nb-stage {
+    aspect-ratio: auto;
+    display: flex; flex-direction: column; gap: var(--nb-m-gap);
+    padding: calc(var(--nb-m-pad) * 2) var(--nb-m-pad);
+  }
+  .nb-stage > .nb-at {
+    position: relative; inset: auto; width: auto; height: auto; z-index: 1;
+  }
+  .nb-stage > .nb-fig { position: relative; inset: auto; width: 100%; z-index: 1; }
+  .nb-stage > .nb-layer { z-index: 0; }
+  .nb-desk { display: none !important; }
+  .nb-stage > .nb-row { display: flex; flex-direction: column; gap: var(--space-4); }
+
+  .nb-stage > .nb-at .nb-eyebrow, .nb-stage > .nb-at.nb-eyebrow { font-size: var(--nb-m-eyebrow); white-space: normal; }
+  .nb-stage > .nb-at.nb-display, .nb-stage > .nb-at .nb-display { font-size: var(--nb-m-display); }
+  .nb-stage > .nb-at.nb-lead,  .nb-stage > .nb-at .nb-lead  { font-size: var(--nb-m-lead); }
+  .nb-stage > .nb-at .nb-m-title, .nb-stage > .nb-at.nb-m-title { font-size: var(--nb-m-title); }
+  .nb-stage > .nb-at .nb-m-body,  .nb-stage > .nb-at.nb-m-body  { font-size: var(--nb-m-body); }
+  .nb-stage > .nb-at .nb-m-small, .nb-stage > .nb-at.nb-m-small { font-size: var(--nb-m-small); }
+  .nb-stage > .nb-at .nb-m-stat,  .nb-stage > .nb-at.nb-m-stat  { font-size: var(--nb-m-stat); }
+  .nb-stage > .nb-at .nb-m-giant, .nb-stage > .nb-at.nb-m-giant { font-size: var(--nb-m-giant); white-space: normal; }
+  .nb-stage > .nb-at .nb-m-display { font-size: var(--nb-m-display); }
+  .nb-stage > .nb-at .nb-nowrap { white-space: normal; }
+
+  .nb-stage > .nb-at.nb-card, .nb-stage > .nb-at .nb-card { padding: var(--space-6); border-radius: var(--nb-m-radius); }
+  .nb-stage > .nb-at.nb-glass { border-radius: var(--nb-m-radius); }
+  .nb-stage > .nb-at .nb-icon-tile, .nb-stage > .nb-at.nb-card .nb-icon-tile { width: var(--space-12); height: var(--space-12); border-radius: var(--space-3); }
+  .nb-stage > .nb-at .nb-icon-tile > img { width: var(--space-6); height: var(--space-6); }
+  .nb-stage > .nb-at .nb-pill { font-size: var(--nb-m-small); padding: var(--space-2) var(--space-4); gap: var(--space-2); }
+  .nb-stage > .nb-at .nb-pill > img { width: var(--space-4); height: var(--space-4); }
+  .nb-stage > .nb-at .nb-m-gap { gap: var(--space-3) !important; margin: 0 !important; }
+  .nb-stage > .nb-at .nb-m-flow { position: static !important; width: auto !important; height: auto !important; }
+}
+
+@container nbboard (max-width: 767px) {
+  .nb-fig--bleed { overflow: hidden; }
+  .nb-stage > .nb-at.nb-traffic { height: 3.5rem; }
+  .nb-traffic__bar { height: var(--space-3); }
+  .nb-traffic__label { top: var(--space-6); }
+  .nb-slab__foot { position: static; margin-top: var(--space-8); }
+  .nb-stage > .nb-at.nb-slab { padding: var(--space-8) var(--space-6); border-radius: var(--nb-m-radius); }
+  .nb-stage > .nb-at .nb-chart__bar { height: var(--space-3); }
+  .nb-stage > .nb-at.nb-facts { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
+  .nb-facts__item { position: static; }
+  .nb-facts__rule { display: none; }
+  .nb-stage > .nb-at.nb-tile { padding: var(--space-6); }
+  .nb-stage > .nb-at.nb-stat-chip { padding: var(--space-4) var(--space-6); width: fit-content; }
+  .nb-mob { display: block; }
+  .nb-flowlist ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .nb-flowlist .nb-flow { font-size: var(--nb-m-small); padding: var(--space-2) var(--space-4); }
+  .nb-stage > .nb-at.nb-chiplabel { width: fit-content; font-size: var(--nb-m-small); padding: var(--space-1) var(--space-3); }
+  .nb-stage > .nb-at.nb-weights { display: flex; flex-wrap: wrap; gap: var(--space-2); height: auto; }
+  .nb-weight { position: static; font-size: var(--nb-m-small); padding: var(--space-1) var(--space-3); }
+  .nb-stage > .nb-at.nb-swatch { padding: var(--space-3) var(--space-4); gap: var(--space-3); border-radius: var(--space-4); }
+  .nb-swatch__dot { width: var(--space-6); height: var(--space-6); }
+  .nb-swatch > :last-child { margin-inline-start: auto; }
+  .nb-stage > .nb-at.nb-outcome { padding-inline-start: var(--space-4); }
+  .nb-stage > .nb-at.nb-glass.nb-pill { width: fit-content; }
+}
+@container nbboard (max-width: 767px) {
+  .nb-stage > .nb-at.nb-story-card, .nb-stage > .nb-at.nb-option { padding: var(--space-6); border-radius: var(--nb-m-radius); }
+  .nb-option__body { position: static; margin-top: var(--space-4); }
+  .nb-shift__row { gap: var(--space-3); }
+  .nb-shift__row > span { font-size: var(--nb-m-stat); }
+  .nb-shift__row > span[aria-hidden] { font-size: var(--nb-m-title); }
+}
+@container nbboard (max-width: 767px) {
+  .nb-panel { border-radius: var(--nb-m-radius); }
+}
+@container nbboard (max-width: 767px) {
+  /* Headings without a set width keep one line per span on desktop only. */
+  .nb-stage > .nb-at.nb-nowrap { white-space: normal; }
+  /* Text given a board-unit width on desktop flows to the column on phones. */
+  .nb-stage > .nb-at :is(.nb-m-body, .nb-m-small, .nb-m-display, .nb-m-title) { width: auto !important; }
+  /* Traffic: the bar on top, the three labels in a wrapping row under it. */
+  .nb-stage > .nb-at.nb-traffic {
+    height: auto; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-6);
+  }
+  .nb-stage > .nb-at.nb-traffic .nb-traffic__label { position: static; inset: auto !important; }
+}
+@container nbboard (max-width: 767px) {
+  .nb-stage > .nb-at .nb-icon-tile > span { width: var(--space-6) !important; height: var(--space-6) !important; }
+}
+@container nbboard (max-width: 767px) {
+  .nb-stage > .nb-at.nb-m-display { font-size: var(--nb-m-display); }
+}

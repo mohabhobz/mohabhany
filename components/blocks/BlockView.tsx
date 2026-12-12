@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Block } from "@/lib/types";
 import { useLightbox } from "@/components/ui/Lightbox";
+import { BoardView } from "@/components/boards";
 
 /* Design-system frame. Every visual block goes through this.
    natural = show the whole image; crop = force the chosen ratio. */
@@ -437,6 +438,9 @@ export function BlockView({ block }: { block: Block }) {
 
     case "divider":
       return <hr style={{ border: 0, borderTop: "1px solid var(--color-line)", marginBlock: "var(--space-8)" }} />;
+
+    case "board":
+      return <BoardView variant={block.variant} data={block.data} />;
 
     case "meta":
       return (

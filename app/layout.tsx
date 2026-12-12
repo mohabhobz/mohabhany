@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Space_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Space_Grotesk, Space_Mono, IBM_Plex_Sans_Arabic, Poppins, Instrument_Serif } from "next/font/google";
 import "../styles/globals.css";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LoadingProvider } from "@/components/ui/Loading";
@@ -28,6 +28,23 @@ const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "700"],
   variable: "--font-arabic",
+  display: "swap",
+});
+
+/* Nawy's own typeface, used only inside the Nawy case study boards, so
+   the case study reads in the product's voice rather than the site's.
+   Instrument Serif is the one italic word on the brand poster. */
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -93,7 +110,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
          which is why opening a project arrived at the logo instead of the
          top of the page. */
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${mono.variable} ${arabic.variable}`}
+      className={`${display.variable} ${mono.variable} ${arabic.variable} ${poppins.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashTheme }} />

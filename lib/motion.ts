@@ -38,3 +38,14 @@ export const REVEAL = {
   /** How much of the element must be in view before it starts. */
   amount: 0.15,
 } as const;
+
+/** The Nawy boards. Items on one board arrive in sequence, a little wider
+    apart than the site's own stagger because a board holds fewer, larger
+    things and each one is meant to be read as it lands. */
+export const BOARD = {
+  stagger: 0.12,
+  /** A number counting up, or a bar filling: long enough to watch. */
+  count: 1.6,
+  /** How much of an item must be on screen before it starts. */
+  amount: 0.3,
+} as const;

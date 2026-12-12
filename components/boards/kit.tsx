@@ -1,0 +1,277 @@
+"use client";
+
+/* ============================================================
+   NAWY BOARDS — THE KIT
+   The pieces every board is built from. A board places these at the
+   coordinates of its Figma frame; the kit decides how they look and
+   how they arrive. See styles/nawy-boards.css for the tokens.
+   ============================================================ */
+
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { BOARD, DURATION, EASE_OUT, REVEAL } from "@/lib/motion";
+
+/** Reduced motion, read only after the page has hydrated. The server
+    cannot know the visitor's setting, so the first render must be the
+    animated one on both sides or React throws the markup away. */
+export function useReduced() {
+  const pref = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && !!pref;
+}
+
+/** Every Nawy asset lives here. New file name for every changed asset:
+    /uploads is served immutable. */
+export const asset = (name: string) => `/uploads/nawy-cs/${name}`;
+
+type Vars = CSSProperties & Record<`--${string}`, string | number>;
+
+/** Figma coordinates, as the custom properties .nb-at reads. */
+export function pos(x: number, y: number, w?: number, h?: number): Vars {
+  const s: Vars = { "--x": x, "--y": y };
+  if (w != null) s["--w"] = w;
+  if (h != null) s["--h"] = h;
+  return s;
+}
+
+/* ---------------------------------------------------------------
+   BOARD — the stage. One Figma frame, 1920 wide, `h` tall.
+   --------------------------------------------------------------- */
+export function Board({ h, bg, children, label }: {
+  h: number; bg: string; children: ReactNode; label?: string;
+}) {
+  return (
+    <section className="nb nb-board" aria-label={label}>
+      <div className="nb-stage" style={{ "--bh": h, "--bg": bg } as Vars}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------
+   AT — anything placed at Figma coordinates, arriving on scroll.
+   `i` is its place in the board's sequence. `rise={false}` for things
+   that are part of the ground rather than arrivals on it.
+   --------------------------------------------------------------- */
+type AtProps = {
+  x: number; y: number; w?: number; h?: number;
+  i?: number; rise?: boolean;
+  className?: string; style?: CSSProperties;
+  as?: "div" | "p" | "h2" | "h3" | "span";
+  children?: ReactNode;
+  /** Hidden below 768 when it only makes sense at full size. */
+  desk?: boolean;
+};
+
+export function At({ x, y, w, h, i = 0, rise = true, className = "", style, as = "div", children, desk }: AtProps) {
+  const reduce = useReduced();
+  const Tag = motion[as];
+  const cls = `nb-at ${desk ? "nb-desk " : ""}${className}`;
+  const s = { ...pos(x, y, w, h), ...style };
+  /* A plain element, not the motion one, so nothing is left at the
+     hidden starting state when motion is off. */
+  if (!rise || reduce) { const Plain = as; return <Plain className={cls} style={s}>{children}</Plain>; }
+  return (
+    <Tag
+      className={cls}
+      style={s}
+      initial={{ opacity: 0, y: REVEAL.distance }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: BOARD.amount }}
+      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/* ---------------------------------------------------------------
+   FIG — a composite with its own unit. Children are placed in the
+   figure's own coordinates (origin at its top-left), so on a phone the
+   whole figure scales as one picture.
+   --------------------------------------------------------------- */
+export function Fig({ x, y, fw, fh, i = 0, rise = true, children, className = "", desk }: {
+  x: number; y: number; fw: number; fh: number; i?: number; rise?: boolean;
+  children: ReactNode; className?: string; desk?: boolean;
+}) {
+  const reduce = useReduced();
+  const s = { "--x": x, "--y": y, "--fw": fw, "--fh": fh } as Vars;
+  const cls = `nb-fig ${desk ? "nb-desk " : ""}${className}`;
+  if (!rise || reduce) return <div className={cls} style={s}>{children}</div>;
+  return (
+    <motion.div
+      className={cls}
+      style={s}
+      initial={{ opacity: 0, y: REVEAL.distance }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ---------------------------------------------------------------
+   HEADER — the eyebrow, the two-line heading and the paragraph that
+   open almost every board, at their Figma positions.
+   --------------------------------------------------------------- */
+export type Heading = [string, string];
+export function Header({ eyebrow, heading, lead, tone = "light", top = 120, first, second,
+  headingW, leadY, leadX = 1300, leadW = 500, leadClass = "", eyebrowClass, headingClass = "" }: {
+  eyebrow: string; heading: Heading; lead?: string;
+  /** light: soft grey line then navy. dark: teal then white. */
+  tone?: "light" | "dark";
+  top?: number;
+  /** Override the colour class of either heading line. */
+  first?: string; second?: string;
+  headingW?: number; leadY?: number; leadX?: number; leadW?: number; leadClass?: string;
+  eyebrowClass?: string;
+  /** Extra classes on the heading, e.g. nb-track-none for the Sahel boards. */
+  headingClass?: string;
+}) {
+  const dark = tone === "dark";
+  return (
+    <>
+      <At x={120} y={top} as="p" className={`nb-eyebrow ${eyebrowClass ?? (dark ? "nb-teal" : "")}`}>{eyebrow}</At>
+      <At x={120} y={top + 40} w={headingW} as="h2" i={1}
+          className={`nb-display ${headingW ? "" : "nb-nowrap"} ${headingClass}`}>
+        <span className={first ?? (dark ? "nb-teal" : "nb-muted")}>{heading[0]}</span>
+        <span className={second ?? (dark ? "nb-white" : "")}>{heading[1]}</span>
+      </At>
+      {lead && (
+        <At x={leadX} y={leadY ?? top + 48} w={leadW} as="p" i={2}
+            className={`nb-lead ${dark ? "nb-on-dark-body" : ""} ${leadClass}`}>{lead}</At>
+      )}
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------
+   DEVICES — from the Figma Device/* symbols.
+   `w` is the device's width in the parent's units; placement comes
+   from the wrapper the board puts it in.
+   --------------------------------------------------------------- */
+export function Phone({ src, alt = "" }: { src: string; alt?: string }) {
+  return (
+    <div className="nb-dev nb-phone">
+      <div className="nb-phone__band" />
+      <div className="nb-phone__bezel" />
+      <div className="nb-phone__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+      <div className="nb-phone__island" />
+      <div className="nb-phone__glass" />
+      <div className="nb-phone__btn nb-phone__btn--1" />
+      <div className="nb-phone__btn nb-phone__btn--2" />
+      <div className="nb-phone__btn nb-phone__btn--3" />
+      <div className="nb-phone__btn nb-phone__btn--4" />
+    </div>
+  );
+}
+
+export function Laptop({ src, alt = "" }: { src: string; alt?: string }) {
+  return (
+    <div className="nb-dev nb-laptop">
+      <div className="nb-laptop__lid" />
+      <div className="nb-laptop__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+      <div className="nb-laptop__notch" />
+      <div className="nb-laptop__glass" />
+      <div className="nb-laptop__base" />
+      <div className="nb-laptop__opening" />
+    </div>
+  );
+}
+
+export function Tablet({ src, alt = "" }: { src: string; alt?: string }) {
+  return (
+    <div className="nb-dev nb-tablet">
+      <div className="nb-tablet__edge" />
+      <div className="nb-tablet__bezel" />
+      <div className="nb-tablet__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+      <img className="nb-tablet__cam" src={asset("ipad-camera.svg")} alt="" />
+      <div className="nb-tablet__glass" />
+    </div>
+  );
+}
+
+/** A device at Figma coordinates, optionally rotated about its centre.
+    The bounding box Figma reports for a rotated device is the rotated
+    one; pass the device's own left/top (unrotated) here. */
+export function Placed({ x, y, w, rotate, children, i, rise, desk }: {
+  x: number; y: number; w: number; rotate?: number; children: ReactNode;
+  i?: number; rise?: boolean; desk?: boolean;
+}) {
+  return (
+    <At x={x} y={y} w={w} i={i} rise={rise} desk={desk}>
+      <div style={rotate ? { transform: `rotate(${rotate}deg)` } : undefined}>{children}</div>
+    </At>
+  );
+}
+
+/* ---------------------------------------------------------------
+   NUMBERS
+   --------------------------------------------------------------- */
+
+/** "58%", "$35bn", "4 KM", "78.5%" → counts the number, keeps the rest. */
+export function CountUp({ value, className }: { value: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReduced();
+  const m = value.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/s);
+  const [shown, setShown] = useState(m && !reduce ? `${m[1]}0${m[3]}` : value);
+
+  useEffect(() => {
+    if (!m || reduce) { setShown(value); return; }
+    if (!inView) return;
+    const target = parseFloat(m[2].replace(",", "."));
+    const decimals = (m[2].split(/[.,]/)[1] ?? "").length;
+    const controls = animate(0, target, {
+      duration: BOARD.count, ease: EASE_OUT,
+      onUpdate: (v) => setShown(`${m[1]}${v.toFixed(decimals)}${m[3]}`),
+    });
+    return () => controls.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, value, reduce]);
+
+  /* The final value is what a screen reader hears, never the count. */
+  return (
+    <span ref={ref} className={className}>
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
+
+/** A bar that fills from the inline start. */
+export function Bar({ className = "", style, i = 0 }: { className?: string; style?: CSSProperties; i?: number }) {
+  const reduce = useReduced();
+  if (reduce) return <div className={`nb-bar ${className}`} style={style} />;
+  return (
+    <motion.div
+      className={`nb-bar ${className}`}
+      style={style}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.8 }}
+      transition={{ duration: BOARD.count, ease: EASE_OUT, delay: i * BOARD.stagger }}
+    />
+  );
+}
+
+/** An SVG path that draws itself. Same props as <path>. */
+export function DrawPath({ i = 0, ...p }: React.SVGProps<SVGPathElement> & { i?: number }) {
+  const reduce = useReduced();
+  if (reduce) return <path {...p} />;
+  const { d, stroke, strokeWidth, strokeLinecap, strokeLinejoin, fill } = p;
+  return (
+    <motion.path
+      d={d} stroke={stroke} strokeWidth={strokeWidth} strokeLinecap={strokeLinecap}
+      strokeLinejoin={strokeLinejoin} fill={fill}
+      initial={{ pathLength: 0, opacity: 0 }}
+      whileInView={{ pathLength: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
+    />
+  );
+}

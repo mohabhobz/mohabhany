@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
 
      Everything Next fingerprints itself (/_next/static) already gets this
      treatment; these are the files we serve ourselves. */
+  /* The three Nawy studies became one. Old links (CVs, LinkedIn posts)
+     land on the new page instead of a 404. Not permanent yet, so the old
+     pages can come back if the merge is reverted. */
+  async redirects() {
+    return ["nawy-launches", "nawy-mobile-app", "nawy-sahel-map"].map((slug) => ({
+      source: `/case-study/${slug}`,
+      destination: "/case-study/nawy",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

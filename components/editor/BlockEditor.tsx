@@ -369,6 +369,21 @@ export function BlockEditor({ block, onChange, onUpload }: {
         <F label="Chosen, body" value={block.chosen.body} onChange={(v) => set({ chosen: { ...block.chosen, body: v } })} />
         <F label="Trade-off" value={block.tradeoff} onChange={(v) => set({ tradeoff: v })} />
       </>;
+    case "board": return (
+      <>
+        <F label="Board" value={block.variant} onChange={(v) => set({ variant: v })} />
+        <label style={{ display: "block" }}>
+          <span className="t-label">Text overrides (JSON)</span>
+          <textarea
+            defaultValue={JSON.stringify(block.data ?? {}, null, 2)}
+            rows={8}
+            spellCheck={false}
+            style={{ width: "100%", fontFamily: "var(--font-mono)", fontSize: "var(--text-xs, 12px)" }}
+            onBlur={(e) => { try { set({ data: JSON.parse(e.target.value || "{}") }); } catch { /* keep the last valid value */ } }}
+          />
+        </label>
+      </>
+    );
     case "meta": return (
       <>
         {block.items.map((m, i) => (

@@ -387,6 +387,54 @@ export function BlockView({ block }: { block: Block }) {
       );
     }
 
+    case "process":
+      /*
+       * The route through the work, before the work.
+       *
+       * A case study opens on screens, and a reader who lands on screens
+       * assumes they arrived by taste. This strip goes above them so the
+       * shape of the process is read first, in about three seconds, and
+       * everything below it is then read as the result of a method rather
+       * than as a gallery.
+       *
+       * Numbered, because the order is the point. Auto-fit rather than a
+       * fixed seven columns: seven columns on a phone is seven columns of
+       * one word each, and the same grid that holds a row on a laptop
+       * becomes a stack without a second definition.
+       *
+       * The rule sits above each step and runs the full width of its
+       * column, which is what makes the row scan as one line rather than
+       * as seven cards. It is a border, not a divider element, so it
+       * inherits the reversal in an RTL document for free.
+       */
+      return (
+        <ol style={{
+          display: "grid", gap: "var(--space-6)", listStyle: "none",
+          gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
+          padding: 0, margin: 0,
+        }}>
+          {block.steps.map((s, i) => (
+            <li key={i} style={{
+              borderTop: "1px solid var(--color-line)",
+              paddingTop: "var(--space-4)",
+            }}>
+              <div className="t-label" style={{ color: "var(--color-muted)" }}>
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <div className="t-label" style={{
+                color: "var(--color-ink)", marginTop: "var(--space-2)",
+              }}>{s.phase}</div>
+              <p className="t-small" style={{ marginTop: "var(--space-3)" }}>{s.text}</p>
+              {s.note && (
+                <p className="t-small" style={{
+                  marginTop: "var(--space-2)", color: "var(--color-muted)",
+                }}>{s.note}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      );
+
     case "divider":
       return <hr style={{ border: 0, borderTop: "1px solid var(--color-line)", marginBlock: "var(--space-8)" }} />;
 

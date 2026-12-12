@@ -28,6 +28,10 @@ export type BlockText = {
   chosen?: { title?: string; body?: string };
   tradeoff?: string;
   meta?: { label?: string; value?: string }[];
+  /* The phase names travel too. "Discover" is shared vocabulary in English and
+     the Arabic reader has their own word for it, so translating only the line
+     underneath would leave a strip half in each language. */
+  steps?: { phase?: string; text?: string; note?: string }[];
 };
 
 export type DocAr = {

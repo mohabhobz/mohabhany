@@ -5,7 +5,7 @@
    ============================================================ */
 
 import { motion } from "motion/react";
-import { At, Board, CountUp, DrawPath, Fig, Header, Phone, asset, useReduced, type Heading } from "./kit";
+import { At, Board, CountUp, DrawPath, Fig, Header, Phone, asset, useReduced, type Heading, seq } from "./kit";
 import { u } from "./parts";
 import { BOARD, EASE_OUT } from "@/lib/motion";
 
@@ -130,7 +130,7 @@ export function B07({ d }: { d: D07 }) {
           </p>
         ))}
       </At>
-      <At x={120} y={990} w={1682} h={22} desk i={5}><img className="nb-img" src={asset("07-weight-ruler.svg")} alt="" /></At>
+      <At x={120} y={990} w={1682} h={22} desk i={5} className="nb-wipe" style={seq(5)}><img className="nb-img" src={asset("07-weight-ruler.svg")} alt="" /></At>
       <At x={200} y={975} w={1500} i={5} className="nb-weights">
         {d.weights.map((w, i) => (
           <span key={i} className={`nb-weight ${i === 2 ? "nb-weight--on" : ""}`}
@@ -152,7 +152,7 @@ export function B07({ d }: { d: D07 }) {
       </Fig>
       {d.swatches.map((s, i) => (
         <At key={i} x={SWATCH_POS[i][0]} y={SWATCH_POS[i][1]} i={7 + i} className="nb-swatch">
-          <span className="nb-swatch__dot" style={{ background: SWATCH_FILL[i] }} />
+          <span className="nb-swatch__dot nb-pop" style={{ background: SWATCH_FILL[i], ...seq(7 + i) }} />
           <span className="nb-swatch__text">
             <span className="fs-17 nb-medium nb-ink nb-lh-n nb-m-small">{s.name}</span>
             <span className="fs-14 nb-muted nb-lh-n nb-m-small"><bdi>{s.hex}</bdi></span>

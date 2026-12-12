@@ -241,3 +241,38 @@
 /* Drawn connectors follow the pills when the board mirrors. */
 [dir="rtl"] .nb-flip-rtl { transform: scaleX(-1); }
 .nb-logo--start { justify-content: flex-start; }
+
+/* ---- Arrivals ----
+   Icons and dots pop, lines draw from their start, once the board is on
+   screen (Board sets data-inview). --nb-seq is the item's place in the
+   board's sequence, the same number its card uses. */
+.nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop) {
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--nb-ease-pop);
+  transition-delay: calc(var(--nb-seq, 0) * var(--nb-stagger) + var(--nb-pop-lag));
+}
+.nb-board:not([data-inview]) :is(.nb-icon-tile, .nb-appicon, .nb-pop) { opacity: 0; transform: scale(var(--nb-pop-from)); }
+.nb-board .nb-wipe {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--nb-dur-draw) var(--ease-out);
+  transition-delay: calc(var(--nb-seq, 0) * var(--nb-stagger));
+}
+.nb-board:not([data-inview]) .nb-wipe { clip-path: inset(0 100% 0 0); }
+[dir="rtl"] .nb-board:not([data-inview]) .nb-wipe { clip-path: inset(0 0 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe) { transition: none; opacity: 1; transform: none; clip-path: none; }
+}
+
+/* ---- Slide preview (click a board) ---- */
+.nb-zoomable { cursor: zoom-in; }
+.nb-zoomable:focus-visible { outline: var(--focus-ring-width) solid var(--nb-teal); outline-offset: calc(-1 * var(--space-1)); }
+.nb-zoom {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  display: grid; place-items: center;
+  overflow: auto; overscroll-behavior: contain;
+  padding: var(--space-16) var(--space-8);
+  background: color-mix(in srgb, var(--nb-zoom-stage) var(--a-95), transparent);
+  cursor: zoom-out;
+  animation: lb-in var(--duration-base) var(--ease-out);
+}
+.nb-zoom__slide { width: 100%; max-width: var(--nb-zoom-max); cursor: default; box-shadow: var(--sh-card); }
+@media (max-width: 767px) { .nb-zoom { padding: var(--space-16) 0; } }

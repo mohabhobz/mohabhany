@@ -4,7 +4,7 @@
    NAWY — chapter 2, the Sahel Map (boards 05b to 05g).
    ============================================================ */
 
-import { At, Board, CountUp, Fig, Header, Phone, asset, type Heading } from "./kit";
+import { At, Board, CountUp, Fig, Header, Phone, asset, type Heading, seq, Loop } from "./kit";
 import { Ico, u } from "./parts";
 
 /* ---------- 05b · The coast ---------- */
@@ -23,7 +23,7 @@ export function B05b({ d }: { d: D05b }) {
   return (
     <Board h={1400} bg="var(--nb-strong)" label={d.eyebrow}>
       <div className="nb-layer" aria-hidden="true">
-        <img className="nb-img" src={asset("05b-photo-aerial.webp")} alt="" />
+        <Loop src={asset("05b-aerial-loop.mp4")} poster={asset("05b-photo-aerial.webp")} />
         <div className="nb-layer nb-ov-left-deep" />
         <div className="nb-layer nb-ov-top" />
       </div>
@@ -68,7 +68,7 @@ export function B05c({ d }: { d: D05c }) {
   return (
     <Board h={1300} bg="var(--nb-tint)" label={d.eyebrow}>
       <div className="nb-layer" aria-hidden="true">
-        <img className="nb-img" src={asset("05c-photo-trust.webp")} alt="" />
+        <Loop src={asset("05c-trust-loop.mp4")} poster={asset("05c-photo-trust.webp")} />
         <div className="nb-layer nb-ov-top-light" />
         <div className="nb-layer nb-mob nb-ov-scrim-light" />
         <div className="nb-layer nb-ov-bottom" />
@@ -76,7 +76,7 @@ export function B05c({ d }: { d: D05c }) {
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} headingW={1080} headingClass="nb-track-none" />
       {d.cards.map((c, i) => (
         <At key={i} x={120 + i * 570} y={990} w={540} h={250} i={3 + i} className="nb-glass nb-glass--frost nb-tile">
-          <div className="nb-icon-tile nb-icon-tile--sm"><Ico box={28} {...ICONS_05c[i]} /></div>
+          <div className="nb-icon-tile nb-icon-tile--sm" style={seq(3 + i)}><Ico box={28} {...ICONS_05c[i]} /></div>
           <p className="fs-30 nb-medium nb-navy nb-lh-115 nb-m-title" style={{ marginTop: u(20) }}>{c.title}</p>
           <p className="fs-18 nb-grey nb-lh-15 nb-m-body" style={{ marginTop: u(15) }}>{c.body}</p>
         </At>
@@ -98,7 +98,7 @@ export function B05c2({ d }: { d: D05c2 }) {
   return (
     <Board h={1200} bg="var(--nb-strong)" label={d.eyebrow}>
       <div className="nb-layer" aria-hidden="true">
-        <img className="nb-img" src={asset("05c2-photo-owner.webp")} alt="" />
+        <Loop src={asset("05c2-owner-loop.mp4")} poster={asset("05c2-photo-owner.webp")} />
         <div className="nb-layer nb-ov-right" />
       </div>
       <At x={120} y={265} w={640} h={560} i={0} className="nb-slab nb-slab--blue">
@@ -216,9 +216,9 @@ export function B05f({ d }: { d: D05f }) {
           <div style={{ transform: "rotate(-4deg)" }}><Phone src={asset("05f-screen.webp")} alt="Distance between two compounds on the map" /></div>
         </At>
         <At x={0} y={482} w={480} h={170} i={2} className="nb-glass nb-glass--night">
-          <img src={asset("05f-line.svg")} alt="" style={{ position: "absolute", left: u(43), top: u(56), width: u(260), height: u(2) }} />
-          <img src={asset("05f-dot-a.svg")} alt="" style={{ position: "absolute", left: u(27), top: u(49), width: u(16), height: u(16) }} />
-          <img src={asset("05f-dot-b.svg")} alt="" style={{ position: "absolute", left: u(303), top: u(49), width: u(16), height: u(16) }} />
+          <img className="nb-wipe" src={asset("05f-line.svg")} alt="" style={{ ...seq(5), position: "absolute", left: u(43), top: u(56), width: u(260), height: u(2) }} />
+          <img className="nb-pop" src={asset("05f-dot-a.svg")} alt="" style={{ ...seq(3), position: "absolute", left: u(27), top: u(49), width: u(16), height: u(16) }} />
+          <img className="nb-pop" src={asset("05f-dot-b.svg")} alt="" style={{ ...seq(12), position: "absolute", left: u(303), top: u(49), width: u(16), height: u(16) }} />
           <p className="fs-16 nb-muted nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(23), top: u(83) }}>{d.from}</p>
           <p className="fs-16 nb-muted nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(249), top: u(83) }}>{d.to}</p>
           <p className="fs-40 nb-medium nb-white nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(349), top: u(33) }}>{d.big}</p>
@@ -252,7 +252,7 @@ export function B05g({ d }: { d: D05g }) {
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} headingW={1080} headingClass="nb-track-none" />
       {d.cards.map((c, i) => (
         <At key={i} x={120 + i * 400} y={540} w={370} h={300} i={3 + i} className="nb-glass nb-glass--frost nb-glass--soft nb-tile">
-          <div className="nb-icon-tile nb-icon-tile--sm"><Ico box={28} {...ICONS_05g[i]} /></div>
+          <div className="nb-icon-tile nb-icon-tile--sm" style={seq(3 + i)}><Ico box={28} {...ICONS_05g[i]} /></div>
           <p className="fs-30 nb-medium nb-navy nb-lh-115 nb-m-title" style={{ marginTop: u(20) }}>{c.title}</p>
           <p className="fs-18 nb-grey nb-lh-15 nb-m-body" style={{ marginTop: u(15) }}>{c.body}</p>
         </At>

@@ -6,7 +6,7 @@
    ============================================================ */
 
 import type React from "react";
-import { At, Bar, Board, CountUp, Fig, Header, Laptop, Phone, Tablet, asset, type Heading } from "./kit";
+import { At, Bar, Board, CountUp, Fig, Header, Laptop, Phone, Tablet, asset, type Heading, seq } from "./kit";
 import { Ico, u } from "./parts";
 
 /* ---------- 01 · Cover ---------- */
@@ -69,7 +69,7 @@ export function B02({ d }: { d: D02 }) {
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} top={169} />
       {d.cards.map((c, i) => (
         <At key={i} x={120 + i * 570} y={433} w={540} h={300} i={3 + i} className="nb-card">
-          <div className="nb-icon-tile"><Ico box={28} {...ICONS_02[i]} /></div>
+          <div className="nb-icon-tile" style={seq(3 + i)}><Ico box={28} {...ICONS_02[i]} /></div>
           <p className="fs-28 nb-medium nb-navy nb-lh-n nb-nowrap nb-m-title" style={{ marginTop: u(36) }}>{c.title}</p>
           <p className="fs-18 nb-grey nb-lh-16 nb-m-body" style={{ marginTop: u(8), width: u(440) }}>{c.body}</p>
         </At>
@@ -116,7 +116,7 @@ export function B02c({ d }: { d: D02c }) {
 
       {/* The route, left to right: ad, mobile web, the app, the account. */}
       <Fig x={120} y={400} fw={1650} fh={628} i={3}>
-        <At x={180} y={320} w={1320} h={4} rise={false}>
+        <At x={180} y={320} w={1320} h={4} rise={false} className="nb-wipe" style={seq(4)}>
           <img className="nb-img" src={asset("02c-connector.svg")} alt="" />
         </At>
         <At x={0} y={60} w={360} h={460} rise={false} className="nb-photo-card">
@@ -129,10 +129,10 @@ export function B02c({ d }: { d: D02c }) {
         </At>
         <At x={470} y={0} w={300} rise={false}><Phone src={asset("01-phone-screen.webp")} alt="Nawy mobile website" /></At>
         <At x={870} y={214} w={360} rise={false} className="nb-appblock">
-          <div className="nb-appicon"><img src={asset("app-icon-mark.svg")} alt="" /></div>
+          <div className="nb-appicon" style={seq(5)}><img src={asset("app-icon-mark.svg")} alt="" /></div>
           <p className="fs-24 nb-semibold nb-white nb-center nb-lh-n" style={{ marginTop: u(24) }}>{d.appName}</p>
-          <div className="nb-badge nb-badge--lg" style={{ marginTop: u(15) }}><img src={asset("icon-apple.svg")} alt="" />App Store</div>
-          <div className="nb-badge nb-badge--lg" style={{ marginTop: u(20) }}><img src={asset("icon-play.svg")} alt="" />Google Play</div>
+          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(15), ...seq(6) }}><img src={asset("icon-apple.svg")} alt="" />App Store</div>
+          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(20), ...seq(7) }}><img src={asset("icon-play.svg")} alt="" />Google Play</div>
         </At>
         <At x={1350} y={0} w={300} rise={false}><Phone src={asset("02c-phone-app.webp")} alt="Nawy app" /></At>
       </Fig>

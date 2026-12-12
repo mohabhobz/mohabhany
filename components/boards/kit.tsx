@@ -9,7 +9,7 @@
 
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { BOARD, DURATION, EASE_OUT, REVEAL } from "@/lib/motion";
+import { BOARD, DURATION, EASE_OUT } from "@/lib/motion";
 
 /** Reduced motion, read only after the page has hydrated. The server
     cannot know the visitor's setting, so the first render must be the
@@ -27,6 +27,10 @@ export const asset = (name: string) => `/uploads/nawy-cs/${name}`;
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
+/** An item's place in its board's arrival sequence, for the CSS
+    arrivals (.nb-pop, .nb-wipe, icon tiles). */
+export const seq = (n: number) => ({ "--nb-seq": n }) as Vars;
+
 /** Figma coordinates, as the custom properties .nb-at reads. */
 export function pos(x: number, y: number, w?: number, h?: number): Vars {
   const s: Vars = { "--x": x, "--y": y };
@@ -41,12 +45,37 @@ export function pos(x: number, y: number, w?: number, h?: number): Vars {
 export function Board({ h, bg, children, label }: {
   h: number; bg: string; children: ReactNode; label?: string;
 }) {
+  /* data-inview starts the CSS arrivals (icons popping, lines drawing)
+     once a board is on screen. See "Arrivals" in nawy-boards-parts.css. */
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, { once: true, amount: BOARD.amount });
   return (
-    <section className="nb nb-board" aria-label={label}>
+    <section ref={ref} className="nb nb-board" aria-label={label} data-inview={seen || undefined}>
       <div className="nb-stage" style={{ "--bh": h, "--bg": bg } as Vars}>
         {children}
       </div>
     </section>
+  );
+}
+
+/* ---------------------------------------------------------------
+   LOOP — a silent background film in place of a still. The still is
+   its poster and what reduced motion sees; the film plays only while
+   the board is on screen.
+   --------------------------------------------------------------- */
+export function Loop({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const onScreen = useInView(ref, { amount: 0.1 });
+  const reduce = useReduced();
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduce) return;
+    if (onScreen) v.play().catch(() => {}); else v.pause();
+  }, [onScreen, reduce]);
+  if (reduce) return <img className="nb-img" src={poster} alt="" />;
+  return (
+    <video ref={ref} className="nb-img" src={src} poster={poster}
+           muted loop playsInline preload="none" aria-hidden="true" />
   );
 }
 
@@ -77,7 +106,7 @@ export function At({ x, y, w, h, i = 0, rise = true, className = "", style, as =
     <Tag
       className={cls}
       style={s}
-      initial={{ opacity: 0, y: REVEAL.distance }}
+      initial={{ opacity: 0, y: BOARD.distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: BOARD.amount }}
       transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
@@ -104,7 +133,7 @@ export function Fig({ x, y, fw, fh, i = 0, rise = true, children, className = ""
     <motion.div
       className={cls}
       style={s}
-      initial={{ opacity: 0, y: REVEAL.distance }}
+      initial={{ opacity: 0, y: BOARD.distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}

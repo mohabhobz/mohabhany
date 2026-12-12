@@ -44,6 +44,9 @@ export const REVEAL = {
     things and each one is meant to be read as it lands. */
 export const BOARD = {
   stagger: 0.12,
+  /** Case-study boards travel further than page reveals, so the
+      arrival reads on a full-width slide. Mirrors --nb-reveal-distance. */
+  distance: 48,
   /** A number counting up, or a bar filling: long enough to watch. */
   count: 1.6,
   /** How much of an item must be on screen before it starts. */

@@ -7,7 +7,8 @@
    Anything not overridden keeps the Figma text.
    ============================================================ */
 
-import type { ComponentType } from "react";
+import { createPortal } from "react-dom";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
@@ -62,4 +63,58 @@ export function BoardView({ variant, data }: { variant: string; data?: Record<st
   if (!entry) return null;
   const { C } = entry;
   return <C d={merge(entry.d, data) as never} />;
+}
+
+/* ---------------------------------------------------------------
+   THE RUN — every board of a study, one under the other. Clicking a
+   board opens it on its own, like a Behance project image: a dark
+   stage, the slide as wide as the window allows, a close button,
+   Esc or a click on the stage to leave.
+   --------------------------------------------------------------- */
+type BoardBlock = { id: string; variant: string; data?: Record<string, unknown> };
+
+export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
+  const [open, setOpen] = useState<BoardBlock | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastRef = useRef<HTMLElement | null>(null);
+  const close = useCallback(() => { setOpen(null); lastRef.current?.focus(); }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [open, close]);
+
+  return (
+    <>
+      {blocks.map((b) => (
+        <div key={b.id} className="nb-zoomable" role="button" tabIndex={0}
+             aria-label="Open this slide larger"
+             onClick={(e) => { lastRef.current = e.currentTarget; setOpen(b); }}
+             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lastRef.current = e.currentTarget; setOpen(b); } }}>
+          <BoardView variant={b.variant} data={b.data} />
+        </div>
+      ))}
+
+      {/* On <body>, so nothing on the page (the sheet's stacking, the
+          language button) can sit over it. .nb carries the tokens. */}
+      {open && createPortal(
+        <div role="dialog" aria-modal="true" aria-label="Slide preview" className="nb nb-zoom"
+             onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+          <div className="nb-zoom__slide"><BoardView variant={open.variant} data={open.data} /></div>
+          <button ref={closeRef} onClick={close} aria-label="Close preview" className="lb__close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>,
+        document.body,
+      )}
+    </>
+  );
 }

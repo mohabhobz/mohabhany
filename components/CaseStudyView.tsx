@@ -9,7 +9,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { useState } from "react";
 import { useLang } from "@/lib/lang";
 import { translateProject, translateStudy, type DocAr } from "@/lib/i18n-doc";
-import { BoardView } from "@/components/boards";
+import { BoardRun } from "@/components/boards";
 
 /**
  * The public case study. Read only.
@@ -92,11 +92,9 @@ export function CaseStudyView({
 
         {/* The slides run full width, straight under the cover. */}
         {doc.layout === "boards" && (
-          <div className="nb-run" key={doc.slug}>
-            {doc.sections.flatMap((sec) => sec.rows.flatMap((row) => row.cells.flat()))
-              .map((b) => b.kind === "board"
-                ? <BoardView key={b.id} variant={b.variant} data={b.data} />
-                : null)}
+          <div className="nb-run nb-run--canvas" key={doc.slug}>
+            <BoardRun blocks={doc.sections.flatMap((sec) => sec.rows.flatMap((row) => row.cells.flat()))
+              .flatMap((b) => b.kind === "board" ? [{ id: b.id, variant: b.variant, data: b.data }] : [])} />
           </div>
         )}
       </div>

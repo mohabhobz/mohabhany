@@ -18,7 +18,7 @@
    ============================================================ */
 
 /* ---------- 1. PRIMITIVES ---------------------------------- */
-.nb {
+.nb, .nb-run {
   /* Nawy palette, from the Figma variables (color/…). The Sahel boards
      were drawn with values one unit off these (#7DCCC2 for #7DCBC1,
      #005C99 for #015C9A); they are the same colour and map here. */
@@ -68,7 +68,7 @@
 }
 
 /* ---------- 2. SEMANTIC ------------------------------------ */
-.nb {
+.nb, .nb-run {
   --nb-accent:   var(--nawy-blue);
   --nb-strong:   var(--nawy-navy);
   --nb-muted:    var(--nawy-soft);
@@ -117,6 +117,17 @@
 
   /* Board sizes are Figma pixels; --u turns them into lengths. */
   --nb-board-w: 1920;
+  /* Behance-style canvas: measured on behance.net, 1400px wide at most
+     and about 80% of the window below that (1150 of 1440). */
+  --nb-canvas-max: 1400px; --nb-canvas-share: 80%;
+  /* Arrivals: the sequence step (matches BOARD.stagger in lib/motion.ts),
+     how long after its card an icon pops, where a pop starts, how long a
+     line takes to draw, and the slight overshoot of a pop. */
+  --nb-stagger: 0.12s; --nb-pop-lag: 0.35s; --nb-pop-from: 0.6;
+  --nb-dur-draw: 1.2s; --nb-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nb-reveal-distance: 48px;
+  /* Slide preview: Behance's dark stage, and the widest a slide opens. */
+  --nb-zoom-stage: var(--nawy-night); --nb-zoom-max: 1920px;
 
   /* Mobile (board narrower than 768): real lengths, from the site scale. */
   --nb-m-pad:       var(--space-6);
@@ -186,6 +197,10 @@
 }
 
 /* ---------- 4. BOARD + STAGE --------------------------------- */
+/* Trial: the slides sit in a centred canvas with page on both sides,
+   like a Behance project. Remove the class to go back to full width. */
+.nb-run--canvas { width: min(var(--nb-canvas-share), var(--nb-canvas-max)); margin-inline: auto; }
+@media (max-width: 767px) { .nb-run--canvas { width: 100%; } }
 .nb-board {
   container: nbboard / inline-size;
   width: 100%;

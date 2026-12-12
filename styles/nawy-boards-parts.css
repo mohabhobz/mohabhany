@@ -243,36 +243,69 @@
 .nb-logo--start { justify-content: flex-start; }
 
 /* ---- Arrivals ----
-   Icons and dots pop, lines draw from their start, once the board is on
-   screen (Board sets data-inview). --nb-seq is the item's place in the
+   Icons and dots pop, lines draw from their start, once each one is well
+   on screen (Board sets data-in on it). --nb-seq is the item's place in the
    board's sequence, the same number its card uses. */
 .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop) {
   transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--nb-ease-pop);
   transition-delay: calc(var(--nb-seq, 0) * var(--nb-stagger) + var(--nb-pop-lag));
 }
-.nb-board:not([data-inview]) :is(.nb-icon-tile, .nb-appicon, .nb-pop) { opacity: 0; transform: scale(var(--nb-pop-from)); }
-.nb-board .nb-wipe {
+.nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop):not([data-in]) { opacity: 0; transform: scale(var(--nb-pop-from)); }
+.nb-board .nb-wipe { transition-delay: calc(var(--nb-seq, 0) * var(--nb-stagger)); }
+/* The clip is on the children: a clipped element has no visible area, so
+   the observer would never see it arrive. */
+.nb-board .nb-wipe > * {
   clip-path: inset(0 0 0 0);
   transition: clip-path var(--nb-dur-draw) var(--ease-out);
-  transition-delay: calc(var(--nb-seq, 0) * var(--nb-stagger));
+  transition-delay: inherit;
 }
-.nb-board:not([data-inview]) .nb-wipe { clip-path: inset(0 100% 0 0); }
-[dir="rtl"] .nb-board:not([data-inview]) .nb-wipe { clip-path: inset(0 0 0 100%); }
+.nb-board .nb-wipe:not([data-in]) > * { clip-path: inset(0 100% 0 0); }
+[dir="rtl"] .nb-board .nb-wipe:not([data-in]) > * { clip-path: inset(0 0 0 100%); }
 @media (prefers-reduced-motion: reduce) {
-  .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe) { transition: none; opacity: 1; transform: none; clip-path: none; }
+  .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe, .nb-wipe > *) { transition: none; opacity: 1; transform: none; clip-path: none; }
 }
 
-/* ---- Slide preview (click a board) ---- */
+/* ---- Slide viewer (click a board), modelled on Behance's ---- */
 .nb-zoomable { cursor: zoom-in; }
 .nb-zoomable:focus-visible { outline: var(--focus-ring-width) solid var(--nb-teal); outline-offset: calc(-1 * var(--space-1)); }
-.nb-zoom {
+.nb-viewer {
   position: fixed; inset: 0; z-index: var(--z-modal);
-  display: grid; place-items: center;
-  overflow: auto; overscroll-behavior: contain;
-  padding: var(--space-16) var(--space-8);
-  background: color-mix(in srgb, var(--nb-zoom-stage) var(--a-95), transparent);
-  cursor: zoom-out;
+  background: color-mix(in srgb, var(--nb-zoom-stage) var(--a-90), transparent);
   animation: lb-in var(--duration-base) var(--ease-out);
 }
-.nb-zoom__slide { width: 100%; max-width: var(--nb-zoom-max); cursor: default; box-shadow: var(--sh-card); }
-@media (max-width: 767px) { .nb-zoom { padding: var(--space-16) 0; } }
+.nb-viewer__stage {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  overflow: hidden; overscroll-behavior: contain;
+}
+/* FIT: the whole slide, as large as the window allows. */
+.nb-viewer__slide {
+  width: min(calc(100vw - 2 * var(--nb-viewer-gutter)), calc(100vh / var(--ratio)));
+  cursor: zoom-in;
+}
+/* FULL: the window's width, scrolled. */
+.nb-viewer[data-full] .nb-viewer__stage { overflow-y: auto; place-items: start center; }
+.nb-viewer[data-full] .nb-viewer__slide { width: 100vw; cursor: zoom-out; }
+.nb-viewer__nav, .nb-viewer__close {
+  position: fixed; display: grid; place-items: center;
+  width: var(--nb-viewer-btn); height: var(--nb-viewer-btn);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--nb-viewer-btn-bg); color: var(--nb-viewer-btn-ink);
+  cursor: pointer; z-index: 1;
+  box-shadow: var(--sh-chip);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.nb-viewer__nav:hover, .nb-viewer__close:hover { background: var(--nb-viewer-btn-hover); }
+.nb-viewer__nav:focus-visible, .nb-viewer__close:focus-visible { outline: var(--focus-ring-width) solid var(--nb-teal); outline-offset: var(--space-1); }
+.nb-viewer__nav { top: 50%; transform: translateY(-50%); }
+.nb-viewer__nav--prev { left: var(--space-6); }
+.nb-viewer__nav--next { right: var(--space-6); }
+.nb-viewer__close { top: var(--space-6); right: var(--space-6); background: transparent; color: var(--nb-white-ink); box-shadow: none; }
+.nb-viewer__close:hover { background: color-mix(in srgb, var(--nawy-white) var(--a-20), transparent); }
+@media (max-width: 767px) {
+  .nb-viewer { --nb-viewer-gutter: 0px; }
+  .nb-viewer__nav { top: auto; bottom: var(--space-6); transform: none; }
+}
+
+/* ---- 06 connectors, drawn as paths ---- */
+.nb-flow-lines path { stroke: var(--nb-flow-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

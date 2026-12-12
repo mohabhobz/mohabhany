@@ -67,46 +67,104 @@ export function BoardView({ variant, data }: { variant: string; data?: Record<st
 
 /* ---------------------------------------------------------------
    THE RUN — every board of a study, one under the other. Clicking a
-   board opens it on its own, like a Behance project image: a dark
-   stage, the slide as wide as the window allows, a close button,
-   Esc or a click on the stage to leave.
+   board opens the slide viewer, which works like Behance's:
+   - FIT: the slide as large as the window allows, whole, on a dark stage.
+   - FULL: click the slide to open it at the window's full width and
+     scroll through it; click again to go back to FIT.
+   - Previous and next buttons, the arrow keys, or a swipe on a phone
+     turn through the slides. The close button or Esc leaves.
    --------------------------------------------------------------- */
 type BoardBlock = { id: string; variant: string; data?: Record<string, unknown> };
 
+const Chevron = ({ flip }: { flip?: boolean }) => (
+  <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"
+       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+       style={flip ? { transform: "scaleX(-1)" } : undefined}>
+    <path d="M2 2l6 6-6 6" />
+  </svg>
+);
+
 export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
-  const [open, setOpen] = useState<BoardBlock | null>(null);
+  const [at, setAt] = useState<number | null>(null);
+  const [full, setFull] = useState(false);
+  const ratios = useRef<number[]>([]);
+  const items = useRef<(HTMLDivElement | null)[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const lastRef = useRef<HTMLElement | null>(null);
-  const close = useCallback(() => { setOpen(null); lastRef.current?.focus(); }, []);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const last = blocks.length - 1;
+
+  const openAt = (i: number) => {
+    /* Each slide's own height-to-width ratio, read from the page, so the
+       viewer can size any slide before it renders. */
+    ratios.current = items.current.map((el) => (el ? el.offsetHeight / el.offsetWidth : 0.5625));
+    setFull(false);
+    setAt(i);
+  };
+  const close = useCallback(() => {
+    setAt((i) => { if (i != null) items.current[i]?.focus(); return null; });
+    setFull(false);
+  }, []);
+  const go = useCallback((step: number) => {
+    setAt((i) => (i == null ? i : Math.min(last, Math.max(0, i + step))));
+    setFull(false);
+  }, [last]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    if (at == null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      /* Left and right follow the screen, whatever the reading direction. */
+      if (e.key === "ArrowRight") go(document.documentElement.dir === "rtl" ? -1 : 1);
+      if (e.key === "ArrowLeft") go(document.documentElement.dir === "rtl" ? 1 : -1);
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
-  }, [open, close]);
+  }, [at, close, go]);
 
+  useEffect(() => { if (at != null) closeRef.current?.focus(); }, [at == null]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { stageRef.current?.scrollTo({ top: 0 }); }, [at, full]);
+
+  const b = at == null ? null : blocks[at];
   return (
     <>
-      {blocks.map((b) => (
-        <div key={b.id} className="nb-zoomable" role="button" tabIndex={0}
-             aria-label="Open this slide larger"
-             onClick={(e) => { lastRef.current = e.currentTarget; setOpen(b); }}
-             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lastRef.current = e.currentTarget; setOpen(b); } }}>
-          <BoardView variant={b.variant} data={b.data} />
+      {blocks.map((blk, i) => (
+        <div key={blk.id} ref={(el) => { items.current[i] = el; }} className="nb-zoomable" role="button" tabIndex={0}
+             aria-label="Open this slide in the viewer"
+             onClick={() => openAt(i)}
+             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAt(i); } }}>
+          <BoardView variant={blk.variant} data={blk.data} />
         </div>
       ))}
 
       {/* On <body>, so nothing on the page (the sheet's stacking, the
           language button) can sit over it. .nb carries the tokens. */}
-      {open && createPortal(
-        <div role="dialog" aria-modal="true" aria-label="Slide preview" className="nb nb-zoom"
-             onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-          <div className="nb-zoom__slide"><BoardView variant={open.variant} data={open.data} /></div>
-          <button ref={closeRef} onClick={close} aria-label="Close preview" className="lb__close">
+      {b && at != null && createPortal(
+        <div role="dialog" aria-modal="true" aria-label={`Slide ${at + 1} of ${blocks.length}`}
+             className="nb nb-viewer" data-full={full || undefined}
+             style={{ "--ratio": ratios.current[at] ?? 0.5625 } as React.CSSProperties}>
+          <div ref={stageRef} className="nb-viewer__stage"
+               onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+               onTouchStart={(e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY }; }}
+               onTouchEnd={(e) => {
+                 const s = touch.current; touch.current = null;
+                 if (!s || full) return;
+                 const t = e.changedTouches[0]; const dx = t.clientX - s.x; const dy = t.clientY - s.y;
+                 if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+               }}>
+            <div key={b.id} className="nb-viewer__slide" onClick={() => setFull((f) => !f)}>
+              <BoardView variant={b.variant} data={b.data} />
+            </div>
+          </div>
+          {!full && at > 0 && (
+            <button className="nb-viewer__nav nb-viewer__nav--prev" onClick={() => go(-1)} aria-label="Previous slide"><Chevron flip /></button>
+          )}
+          {!full && at < last && (
+            <button className="nb-viewer__nav nb-viewer__nav--next" onClick={() => go(1)} aria-label="Next slide"><Chevron /></button>
+          )}
+          <button ref={closeRef} onClick={close} aria-label="Close viewer" className="nb-viewer__close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />

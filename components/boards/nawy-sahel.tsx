@@ -216,7 +216,7 @@ export function B05f({ d }: { d: D05f }) {
           <div style={{ transform: "rotate(-4deg)" }}><Phone src={asset("05f-screen.webp")} alt="Distance between two compounds on the map" /></div>
         </At>
         <At x={0} y={482} w={480} h={170} i={2} className="nb-glass nb-glass--night">
-          <img className="nb-wipe" src={asset("05f-line.svg")} alt="" style={{ ...seq(5), position: "absolute", left: u(43), top: u(56), width: u(260), height: u(2) }} />
+          <span className="nb-wipe" style={{ ...seq(5), position: "absolute", left: u(43), top: u(56), width: u(260), height: u(2), display: "block" }}><img className="nb-img" src={asset("05f-line.svg")} alt="" /></span>
           <img className="nb-pop" src={asset("05f-dot-a.svg")} alt="" style={{ ...seq(3), position: "absolute", left: u(27), top: u(49), width: u(16), height: u(16) }} />
           <img className="nb-pop" src={asset("05f-dot-b.svg")} alt="" style={{ ...seq(12), position: "absolute", left: u(303), top: u(49), width: u(16), height: u(16) }} />
           <p className="fs-16 nb-muted nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(23), top: u(83) }}>{d.from}</p>

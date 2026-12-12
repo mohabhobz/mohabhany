@@ -127,7 +127,14 @@
   --nb-dur-draw: 1.2s; --nb-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --nb-reveal-distance: 48px;
   /* Slide preview: Behance's dark stage, and the widest a slide opens. */
-  --nb-zoom-stage: var(--nawy-night); --nb-zoom-max: 1920px;
+  --nb-zoom-stage: var(--nawy-night);
+  --nb-viewer-btn: 45px;                       /* Behance's arrow buttons */
+  --nb-viewer-btn-bg: var(--nawy-white);       /* solid, so the arrows read on the dark stage */
+  --nb-viewer-btn-ink: var(--nawy-navy);
+  --nb-viewer-btn-hover: var(--nawy-cloud);
+  --nb-viewer-gutter: 96px;                    /* room beside a slide for the arrows */
+  --nb-white-ink: var(--nawy-white);
+  --nb-flow-line: var(--nawy-steel);   /* 06 connectors */
 
   /* Mobile (board narrower than 768): real lengths, from the site scale. */
   --nb-m-pad:       var(--space-6);
@@ -227,6 +234,13 @@
   top: calc(var(--y) * var(--u));
   width: calc(var(--w) * var(--u));
   height: calc(var(--h) * var(--u));
+}
+
+/* An arrival's trigger: 1px at the item's resting top-left (see kit At). */
+.nb-mark {
+  position: absolute; pointer-events: none;
+  inset-inline-start: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: 1px; height: 1px;
 }
 
 /* A composite with its own unit. */

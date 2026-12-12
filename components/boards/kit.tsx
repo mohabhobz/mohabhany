@@ -45,12 +45,22 @@ export function pos(x: number, y: number, w?: number, h?: number): Vars {
 export function Board({ h, bg, children, label }: {
   h: number; bg: string; children: ReactNode; label?: string;
 }) {
-  /* data-inview starts the CSS arrivals (icons popping, lines drawing)
-     once a board is on screen. See "Arrivals" in nawy-boards-parts.css. */
+  /* The CSS arrivals (icons popping, lines drawing) start one by one:
+     each gets data-in when it is itself well on screen, not when the
+     board first shows. See "Arrivals" in nawy-boards-parts.css. */
   const ref = useRef<HTMLElement>(null);
-  const seen = useInView(ref, { once: true, amount: BOARD.amount });
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const items = root.querySelectorAll<HTMLElement>(".nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
+    }, { rootMargin: BOARD.margin });
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
-    <section ref={ref} className="nb nb-board" aria-label={label} data-inview={seen || undefined}>
+    <section ref={ref} className="nb nb-board" aria-label={label}>
       <div className="nb-stage" style={{ "--bh": h, "--bg": bg } as Vars}>
         {children}
       </div>
@@ -94,52 +104,55 @@ type AtProps = {
   desk?: boolean;
 };
 
+/* The trigger for an arrival is a 1px mark at the item's own resting
+   top-left, never the moving item itself: an item that starts lower, near
+   the bottom of a panel that clips, has no visible area to observe and
+   would never arrive. */
+function useArrival(i: number) {
+  const mark = useRef<HTMLSpanElement>(null);
+  const seen = useInView(mark, { once: true, amount: "some", margin: BOARD.margin });
+  return {
+    mark,
+    motionProps: {
+      initial: { opacity: 0, y: BOARD.distance },
+      animate: seen ? { opacity: 1, y: 0 } : { opacity: 0, y: BOARD.distance },
+      transition: { duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger },
+    },
+  };
+}
+const Mark = ({ r, x, y }: { r: React.RefObject<HTMLSpanElement | null>; x: number; y: number }) =>
+  <span ref={r} className="nb-mark" style={pos(x, y)} aria-hidden="true" />;
+
 export function At({ x, y, w, h, i = 0, rise = true, className = "", style, as = "div", children, desk }: AtProps) {
   const reduce = useReduced();
   const Tag = motion[as];
+  const { mark, motionProps } = useArrival(i);
   const cls = `nb-at ${desk ? "nb-desk " : ""}${className}`;
   const s = { ...pos(x, y, w, h), ...style };
   /* A plain element, not the motion one, so nothing is left at the
      hidden starting state when motion is off. */
   if (!rise || reduce) { const Plain = as; return <Plain className={cls} style={s}>{children}</Plain>; }
   return (
-    <Tag
-      className={cls}
-      style={s}
-      initial={{ opacity: 0, y: BOARD.distance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: BOARD.amount }}
-      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
-    >
-      {children}
-    </Tag>
+    <>
+      <Mark r={mark} x={x} y={y} />
+      <Tag className={cls} style={s} {...motionProps}>{children}</Tag>
+    </>
   );
 }
-
-/* ---------------------------------------------------------------
-   FIG — a composite with its own unit. Children are placed in the
-   figure's own coordinates (origin at its top-left), so on a phone the
-   whole figure scales as one picture.
-   --------------------------------------------------------------- */
 export function Fig({ x, y, fw, fh, i = 0, rise = true, children, className = "", desk }: {
   x: number; y: number; fw: number; fh: number; i?: number; rise?: boolean;
   children: ReactNode; className?: string; desk?: boolean;
 }) {
   const reduce = useReduced();
+  const { mark, motionProps } = useArrival(i);
   const s = { "--x": x, "--y": y, "--fw": fw, "--fh": fh } as Vars;
   const cls = `nb-fig ${desk ? "nb-desk " : ""}${className}`;
   if (!rise || reduce) return <div className={cls} style={s}>{children}</div>;
   return (
-    <motion.div
-      className={cls}
-      style={s}
-      initial={{ opacity: 0, y: BOARD.distance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
-    >
-      {children}
-    </motion.div>
+    <>
+      <Mark r={mark} x={x} y={y} />
+      <motion.div className={cls} style={s} {...motionProps}>{children}</motion.div>
+    </>
   );
 }
 
@@ -243,9 +256,14 @@ export function Placed({ x, y, w, rotate, children, i, rise, desk }: {
    --------------------------------------------------------------- */
 
 /** "58%", "$35bn", "4 KM", "78.5%" → counts the number, keeps the rest. */
-export function CountUp({ value, className }: { value: string; className?: string }) {
+export function CountUp({ value, className, play, delay = 0, duration = BOARD.count }: {
+  value: string; className?: string;
+  /** Start from a parent's sequence instead of on scroll. */
+  play?: boolean; delay?: number; duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const seen = useInView(ref, { once: true, amount: 0.5, margin: BOARD.margin });
+  const inView = play ?? seen;
   const reduce = useReduced();
   const m = value.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/s);
   const [shown, setShown] = useState(m && !reduce ? `${m[1]}0${m[3]}` : value);
@@ -256,7 +274,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     const target = parseFloat(m[2].replace(",", "."));
     const decimals = (m[2].split(/[.,]/)[1] ?? "").length;
     const controls = animate(0, target, {
-      duration: BOARD.count, ease: EASE_OUT,
+      duration, delay, ease: EASE_OUT,
       onUpdate: (v) => setShown(`${m[1]}${v.toFixed(decimals)}${m[3]}`),
     });
     return () => controls.stop();
@@ -282,7 +300,7 @@ export function Bar({ className = "", style, i = 0 }: { className?: string; styl
       style={style}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.8 }}
+      viewport={{ once: true, amount: 0.5, margin: BOARD.margin }}
       transition={{ duration: BOARD.count, ease: EASE_OUT, delay: i * BOARD.stagger }}
     />
   );
@@ -299,7 +317,7 @@ export function DrawPath({ i = 0, ...p }: React.SVGProps<SVGPathElement> & { i?:
       strokeLinejoin={strokeLinejoin} fill={fill}
       initial={{ pathLength: 0, opacity: 0 }}
       whileInView={{ pathLength: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.3, margin: BOARD.margin }}
       transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
     />
   );

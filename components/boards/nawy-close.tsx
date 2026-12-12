@@ -4,10 +4,11 @@
    NAWY — flow, visual language, outcome (boards 06 to 09).
    ============================================================ */
 
-import { motion } from "motion/react";
-import { At, Board, CountUp, DrawPath, Fig, Header, Phone, asset, useReduced, type Heading, seq } from "./kit";
+import { motion, useInView } from "motion/react";
+import { useRef } from "react";
+import { At, Board, CountUp, Fig, Header, Phone, asset, pos, useReduced, type Heading, seq } from "./kit";
 import { u } from "./parts";
-import { BOARD, EASE_OUT } from "@/lib/motion";
+import { BOARD, DURATION, EASE_OUT } from "@/lib/motion";
 
 /* ---------- 06 · User flow ---------- */
 type Pill = { label: string; x: number; y: number; tone: "main" | "sub" | "teal" };
@@ -35,27 +36,47 @@ export const d06: D06 = {
     { label: "Sales agent calls back", x: 1575, y: 895.5, tone: "teal" },
   ],
 };
-export function B06({ d }: { d: D06 }) {
+/* The connectors of the Figma flow, in the order a buyer walks them. */
+const FLOW_LINES = [
+  "M495 600H565", "M791 600H861",
+  "M693.5 465.5V501.5C693.5 510.833 698.167 515.5 707.5 515.5H916C925.333 515.5 930 520.167 930 529.5V565.5",
+  "M900 465.5V501.5C900 510.833 904.667 515.5 914 515.5H916C925.333 515.5 930 520.167 930 529.5V565.5",
+  "M1136.5 465.5V501.5C1136.5 510.833 1131.83 515.5 1122.5 515.5H944C934.667 515.5 930 520.167 930 529.5V565.5",
+  "M999 600H1069", "M1287 600H1357",
+  "M1561.5 634.5V746C1561.5 755.333 1556.83 760 1547.5 760H94C84.6667 760 80 764.667 80 774V846C80 855.333 84.6667 860 94 860H120",
+  "M1561.5 634.5V746C1561.5 755.333 1556.83 760 1547.5 760H94C84.6667 760 80 764.667 80 774V986C80 995.333 84.6667 1000 94 1000H120",
+  "M375 860H445",
+  "M696 860H717C726.333 860 731 864.667 731 874V916C731 925.333 735.667 930 745 930H766",
+  "M348 1000H543C552.333 1000 557 995.333 557 986V944C557 934.667 561.667 930 571 930H766",
+  "M951 930H972C981.333 930 986 925.333 986 916V874C986 864.667 990.667 860 1000 860H1021",
+  "M951 930H972C981.333 930 986 934.667 986 944V986C986 995.333 990.667 1000 1000 1000H1021",
+  "M1126 860H1183C1192.33 860 1197 864.667 1197 874V916C1197 925.333 1201.67 930 1211 930H1268",
+  "M1198 1000H1219C1228.33 1000 1233 995.333 1233 986V944C1233 934.667 1237.67 930 1247 930H1268",
+  "M1505 930H1575",
+];
+function Connectors() {
+  const ref = useRef<SVGSVGElement>(null);
+  const go = useInView(ref, { once: true, amount: 0.25, margin: BOARD.margin });
   const reduce = useReduced();
+  return (
+    <svg ref={ref} viewBox="0 0 1920 1150" className="nb-layer nb-img nb-flip-rtl nb-flow-lines" aria-hidden="true" fill="none">
+      {FLOW_LINES.map((dd, i) => reduce
+        ? <path key={i} d={dd} />
+        : <motion.path key={i} d={dd}
+            initial={{ pathLength: 0 }}
+            animate={go ? { pathLength: 1 } : { pathLength: 0 }}
+            transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: 0.2 + i * BOARD.stagger * 1.5 }} />)}
+    </svg>
+  );
+}
+export function B06({ d }: { d: D06 }) {
   return (
     <Board h={1150} bg="var(--nb-surface)" label={d.eyebrow}>
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} leadClass="nb-lead--normal" />
       <Fig x={0} y={0} fw={1920} fh={1150} rise={false} desk className="nb-fig--overlay">
-        {/* The connectors wipe in along the reading direction, then the
-            steps land on them one by one. */}
-        {reduce ? (
-          <div className="nb-layer nb-flip-rtl"><img className="nb-img" src={asset("06-connectors.svg")} alt="" /></div>
-        ) : (
-          <motion.div
-            className="nb-layer nb-flip-rtl"
-            initial={{ clipPath: "inset(0 100% 0 0)" }}
-            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: BOARD.count * 1.5, ease: EASE_OUT }}
-          >
-            <img className="nb-img" src={asset("06-connectors.svg")} alt="" />
-          </motion.div>
-        )}
+        {/* The connectors draw themselves along the path a buyer takes,
+            one after another, as the board comes on screen. */}
+        <Connectors />
         {d.pills.map((p, i) => (
           <At key={i} x={p.x} y={p.y} i={1 + i * 0.6} className={`nb-flow nb-flow--${p.tone}`}>{p.label}</At>
         ))}
@@ -113,9 +134,17 @@ const DONUT = [
   { d: "M284.983 34.6705C286.33 34.5754 287.678 34.4904 289.025 34.4156", c: "var(--nawy-navy)" },
   { d: "M298.468 34.0567C299.818 34.029 301.168 34.0115 302.518 34.0041", c: "var(--nawy-orange)" },
 ];
+/* The donut builds as one clockwise sweep: each arc starts where the last
+   ended, and its swatch and share land as it finishes. Seconds. */
+const ARC_TIME = [1.6, 0.5, 0.45, 0.35, 0.3, 0.3, 0.3];
+const ARC_START = ARC_TIME.map((_, i) => 0.3 + ARC_TIME.slice(0, i).reduce((a, b) => a + b, 0));
+const ARC_END = ARC_START.map((t, i) => t + ARC_TIME[i]);
 const SWATCH_POS = [[1290, 1300], [1380, 1450], [1350, 1610], [1240, 1760], [330, 1530], [300, 1720], [560, 1860]];
 const SWATCH_FILL = ["var(--nawy-cloud)", "var(--nawy-steel)", "var(--nawy-grey)", "var(--nawy-blue)", "var(--nawy-teal)", "var(--nawy-navy)", "var(--nawy-orange)"];
 export function B07({ d }: { d: D07 }) {
+  const donutRef = useRef<SVGSVGElement>(null);
+  const go = useInView(donutRef, { once: true, amount: 0.5, margin: BOARD.margin });
+  const reduce = useReduced();
   return (
     <Board h={2000} bg="var(--nb-page)" label={d.eyebrow}>
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} leadClass="nb-lead--normal" />
@@ -140,25 +169,36 @@ export function B07({ d }: { d: D07 }) {
       <At x={120} y={1170} as="p" i={6} className="nb-eyebrow">{d.colourLabel}</At>
       <At x={120} y={1210} w={620} as="p" i={6} className="nb-lead nb-lead--normal">{d.colourText}</At>
       <Fig x={656} y={1256} fw={608} fh={608} i={6}>
-        <svg viewBox="0 0 608 608" className="nb-img" aria-hidden="true" style={{ overflow: "visible" }}>
-          {DONUT.map((s, i) => (
-            <DrawPath key={i} i={i} d={s.d} stroke={s.c} strokeWidth={34} strokeLinecap="round" fill="none" />
-          ))}
-        </svg>
+        <motion.svg ref={donutRef} viewBox="0 0 608 608" className="nb-img" aria-hidden="true" style={{ overflow: "visible" }}
+             initial={false} animate={reduce || go ? { rotate: 0 } : { rotate: -90 }}
+             transition={{ duration: ARC_END[ARC_END.length - 1], ease: EASE_OUT }}>
+          {DONUT.map((s, i) => reduce
+            ? <path key={i} d={s.d} stroke={s.c} strokeWidth={34} strokeLinecap="round" fill="none" />
+            : <motion.path key={i} d={s.d} stroke={s.c} strokeWidth={34} strokeLinecap="round" fill="none"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={go ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+                transition={{ pathLength: { duration: ARC_TIME[i], ease: i === 0 ? "easeIn" : "linear", delay: ARC_START[i] },
+                              opacity: { duration: 0.01, delay: ARC_START[i] } }} />)}
+        </motion.svg>
         <At x={164} y={284.87} w={280} rise={false} className="nb-logo">
           <img src={asset("07-logo-mark.svg")} alt="" style={{ width: u(41.456), height: u(37.76) }} />
           <img src={asset("07-logo-word.svg")} alt="Nawy" style={{ width: u(122.409), height: u(38.267) }} />
         </At>
       </Fig>
       {d.swatches.map((s, i) => (
-        <At key={i} x={SWATCH_POS[i][0]} y={SWATCH_POS[i][1]} i={7 + i} className="nb-swatch">
-          <span className="nb-swatch__dot nb-pop" style={{ background: SWATCH_FILL[i], ...seq(7 + i) }} />
+        <motion.div key={i} className="nb-at nb-swatch" style={pos(SWATCH_POS[i][0], SWATCH_POS[i][1])}
+          initial={false}
+          animate={reduce || go ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+          transition={{ duration: DURATION.base, ease: EASE_OUT, delay: reduce ? 0 : ARC_END[i] - 0.15 }}>
+          <span className="nb-swatch__dot" style={{ background: SWATCH_FILL[i] }} />
           <span className="nb-swatch__text">
             <span className="fs-17 nb-medium nb-ink nb-lh-n nb-m-small">{s.name}</span>
             <span className="fs-14 nb-muted nb-lh-n nb-m-small"><bdi>{s.hex}</bdi></span>
           </span>
-          <span className="fs-20 nb-semibold nb-navy nb-lh-n nb-m-body"><CountUp value={s.share} /></span>
-        </At>
+          <span className="fs-20 nb-semibold nb-navy nb-lh-n nb-m-body">
+            <CountUp value={s.share} play={go} delay={ARC_END[i] - 0.15} duration={0.8} />
+          </span>
+        </motion.div>
       ))}
     </Board>
   );

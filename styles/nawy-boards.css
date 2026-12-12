@@ -135,6 +135,9 @@
   --nb-viewer-gutter: 96px;                    /* room beside a slide for the arrows */
   --nb-white-ink: var(--nawy-white);
   --nb-flow-line: var(--nawy-steel);   /* 06 connectors */
+  --nb-flow-stroke: 2px;
+  --nb-hairline: 1px;
+  --nb-m-media-ratio: 4 / 3;            /* a background photo, as a block on a phone */
 
   /* Mobile (board narrower than 768): real lengths, from the site scale. */
   --nb-m-pad:       var(--space-6);

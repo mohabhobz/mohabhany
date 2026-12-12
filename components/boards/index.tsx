@@ -9,6 +9,8 @@
 
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { useSiteReady } from "@/components/ui/Loading";
+import { LazyContext } from "./kit";
 import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
@@ -93,6 +95,19 @@ export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const last = blocks.length - 1;
+  /* The first half of the boards loads with the page and holds the loading
+     screen; the rest is lazy. Once the visitor is in, every lazy image is
+     let go, so the lower boards fetch while the top is being read. */
+  const eager = Math.ceil(blocks.length / 2);
+  const ready = useSiteReady();
+  const runRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const t = setTimeout(() => {
+      runRef.current?.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((im) => { im.loading = "eager"; });
+    }, 600);
+    return () => clearTimeout(t);
+  }, [ready]);
 
   const openAt = (i: number) => {
     /* Each slide's own height-to-width ratio, read from the page, so the
@@ -130,14 +145,18 @@ export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
   const b = at == null ? null : blocks[at];
   return (
     <>
+      <div ref={runRef} className="nb-run__boards">
       {blocks.map((blk, i) => (
-        <div key={blk.id} ref={(el) => { items.current[i] = el; }} className="nb-zoomable" role="button" tabIndex={0}
+        <LazyContext.Provider key={blk.id} value={i >= eager}>
+        <div ref={(el) => { items.current[i] = el; }} className="nb-zoomable" role="button" tabIndex={0}
              aria-label="Open this slide in the viewer"
              onClick={() => openAt(i)}
              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAt(i); } }}>
           <BoardView variant={blk.variant} data={blk.data} />
         </div>
+        </LazyContext.Provider>
       ))}
+      </div>
 
       {/* On <body>, so nothing on the page (the sheet's stacking, the
           language button) can sit over it. .nb carries the tokens. */}

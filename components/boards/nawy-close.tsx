@@ -6,7 +6,7 @@
 
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { At, Board, CountUp, Fig, Header, Phone, asset, pos, useReduced, type Heading, seq } from "./kit";
+import { At, Board, CountUp, Fig, Header, Phone, asset, Img, pos, useReduced, type Heading, seq } from "./kit";
 import { u } from "./parts";
 import { BOARD, DURATION, EASE_OUT } from "@/lib/motion";
 
@@ -36,6 +36,11 @@ export const d06: D06 = {
     { label: "Sales agent calls back", x: 1575, y: 895.5, tone: "teal" },
   ],
 };
+/* The same flow for a phone, as one path: each step (an index into
+   pills) with the choices that branch from it. */
+const FLOW_STEPS: [number, number[]][] = [
+  [0, []], [1, []], [5, [2, 3, 4]], [6, []], [7, [8, 9]], [10, []], [11, [12, 13]], [14, []], [15, []],
+];
 /* The connectors of the Figma flow, in the order a buyer walks them. */
 const FLOW_LINES = [
   "M495 600H565", "M791 600H861",
@@ -82,9 +87,18 @@ export function B06({ d }: { d: D06 }) {
         ))}
       </Fig>
       {/* Below 768 the diagram becomes the path it describes. */}
-      <At x={120} y={400} className="nb-mob nb-flowlist" as="div">
+      <At x={120} y={400} className="nb-mob nb-flowsteps" as="div">
         <ol>
-          {d.pills.map((p, i) => <li key={i} className={`nb-flow nb-flow--${p.tone}`}>{p.label}</li>)}
+          {FLOW_STEPS.map(([step, opts]) => (
+            <li key={step}>
+              <span className={`nb-flow nb-flow--${d.pills[step].tone}`}>{d.pills[step].label}</span>
+              {opts.length > 0 && (
+                <span className="nb-flowsteps__opts">
+                  {opts.map((o) => <span key={o} className={`nb-flow nb-flow--${d.pills[o].tone}`}>{d.pills[o].label}</span>)}
+                </span>
+              )}
+            </li>
+          ))}
         </ol>
       </At>
     </Board>
@@ -159,7 +173,7 @@ export function B07({ d }: { d: D07 }) {
           </p>
         ))}
       </At>
-      <At x={120} y={990} w={1682} h={22} desk i={5} className="nb-wipe" style={seq(5)}><img className="nb-img" src={asset("07-weight-ruler.svg")} alt="" /></At>
+      <At x={120} y={990} w={1682} h={22} desk i={5} className="nb-wipe" style={seq(5)}><Img className="nb-img" src={asset("07-weight-ruler.svg")} alt="" /></At>
       <At x={200} y={975} w={1500} i={5} className="nb-weights">
         {d.weights.map((w, i) => (
           <span key={i} className={`nb-weight ${i === 2 ? "nb-weight--on" : ""}`}
@@ -181,8 +195,8 @@ export function B07({ d }: { d: D07 }) {
                               opacity: { duration: 0.01, delay: ARC_START[i] } }} />)}
         </motion.svg>
         <At x={164} y={284.87} w={280} rise={false} className="nb-logo">
-          <img src={asset("07-logo-mark.svg")} alt="" style={{ width: u(41.456), height: u(37.76) }} />
-          <img src={asset("07-logo-word.svg")} alt="Nawy" style={{ width: u(122.409), height: u(38.267) }} />
+          <Img src={asset("07-logo-mark.svg")} alt="" style={{ width: u(41.456), height: u(37.76) }} />
+          <Img src={asset("07-logo-word.svg")} alt="Nawy" style={{ width: u(122.409), height: u(38.267) }} />
         </At>
       </Fig>
       {d.swatches.map((s, i) => (
@@ -231,7 +245,7 @@ function StoreHead({ d, i, dark }: { d: D07b; i: number; dark: boolean }) {
               style={{ left: u(36 + k * 140) }} />
       ))}
       <span className="nb-appicon nb-appicon--sm" style={{ position: "absolute", left: u(36), top: u(56) }}>
-        <img src={asset("07b-appicon.svg")} alt="" />
+        <Img src={asset("07b-appicon.svg")} alt="" />
       </span>
       <p className={`fs-20 nb-semibold nb-lh-n ${dark ? "nb-white" : "nb-navy"}`} style={{ position: "absolute", left: u(100), top: u(60) }}>{d.app}</p>
       <p className={`fs-14 nb-lh-n nb-nowrap ${dark ? "nb-on-dark-faint" : "nb-grey"}`} style={{ position: "absolute", left: u(100), top: u(86) }}>{d.tagline}</p>
@@ -245,10 +259,10 @@ function StoreBadges() {
   return (
     <>
       <span className="nb-badge fs-17" style={{ position: "absolute", left: u(36), top: u(890), width: u(214), height: u(52) }}>
-        <img src={asset("07b-apple.svg")} alt="" />App Store
+        <Img src={asset("07b-apple.svg")} alt="" />App Store
       </span>
       <span className="nb-badge fs-17" style={{ position: "absolute", left: u(270), top: u(890), width: u(214), height: u(52) }}>
-        <img src={asset("07b-play.svg")} alt="" />Google Play
+        <Img src={asset("07b-play.svg")} alt="" />Google Play
       </span>
     </>
   );
@@ -260,7 +274,7 @@ export function B07b({ d }: { d: D07b }) {
       <Fig x={120} y={360} fw={520} fh={980} i={3} className="nb-panel nb-panel--navy">
         <StoreHead d={d} i={0} dark />
         <div className="nb-frame" style={{ left: u(36), top: u(300), width: u(448), height: u(560), right: "auto", bottom: "auto", borderRadius: "var(--r-28)" }}>
-          <img className="nb-crop" src={asset("07b-photo.webp")} alt="A premium compound"
+          <Img className="nb-crop" src={asset("07b-photo.webp")} alt="A premium compound"
                style={{ left: u(-230), top: u(-20), width: u(1050), height: u(590) }} />
         </div>
         <StoreBadges />
@@ -277,17 +291,17 @@ export function B07b({ d }: { d: D07b }) {
       </Fig>
       <Fig x={1280} y={360} fw={520} fh={980} i={5} className="nb-panel nb-panel--white">
         <div className="nb-frame">
-          <img className="nb-crop" src={asset("3d-house.webp")} alt="" style={{ left: u(-718), top: u(-20), width: u(1956), height: u(1100) }} />
+          <Img className="nb-crop" src={asset("3d-house.webp")} alt="" style={{ left: u(-718), top: u(-20), width: u(1956), height: u(1100) }} />
         </div>
         <StoreBadges />
         <StoreHead d={d} i={2} dark={false} />
         <div className="nb-callrow" style={{ top: u(720) }}>
           <At x={0} y={0} w={210} h={72} i={1} className="nb-glass nb-glass--call" style={{ position: "relative", left: "auto", top: "auto" }}>
-            <span className="nb-callicon" style={{ background: "var(--nb-strong)" }}><img src={asset("07b-call.svg")} alt="" /></span>
+            <span className="nb-callicon" style={{ background: "var(--nb-strong)" }}><Img src={asset("07b-call.svg")} alt="" /></span>
             <span className="fs-20 nb-semibold nb-navy nb-lh-n">{d.call}</span>
           </At>
           <At x={0} y={0} w={222} h={72} i={2} className="nb-glass nb-glass--call" style={{ position: "relative", left: "auto", top: "auto" }}>
-            <span className="nb-callicon" style={{ background: "var(--nb-teal)" }}><img src={asset("07b-whatsapp.svg")} alt="" /></span>
+            <span className="nb-callicon" style={{ background: "var(--nb-teal)" }}><Img src={asset("07b-whatsapp.svg")} alt="" /></span>
             <span className="fs-20 nb-semibold nb-navy nb-lh-n">{d.whatsapp}</span>
           </At>
         </div>
@@ -310,13 +324,13 @@ export function B07c({ d }: { d: D07c }) {
     <Board h={1300} bg="var(--nb-page)" label="Brand posters">
       <Fig x={100} y={100} fw={840} fh={1100} i={0} className="nb-panel nb-panel--navy">
         <div className="nb-frame" style={{ height: u(731), bottom: "auto" }}>
-          <img className="nb-crop" src={asset("07c-photo-key.webp")} alt="Keys handed over at a new home"
+          <Img className="nb-crop" src={asset("07c-photo-key.webp")} alt="Keys handed over at a new home"
                style={{ left: u(-420), top: 0, width: u(1300), height: u(731) }} />
         </div>
         <div className="nb-poster__fade" />
         <div className="nb-logo" style={{ position: "absolute", left: u(56), top: u(56), gap: u(9.013) }}>
-          <img src={asset("07c-logo-mark.svg")} alt="" style={{ width: u(53.377), height: u(48.619) }} />
-          <img src={asset("07c-logo-word-white.svg")} alt="Nawy" style={{ width: u(157.61), height: u(49.271) }} />
+          <Img src={asset("07c-logo-mark.svg")} alt="" style={{ width: u(53.377), height: u(48.619) }} />
+          <Img src={asset("07c-logo-word-white.svg")} alt="Nawy" style={{ width: u(157.61), height: u(49.271) }} />
         </div>
         <At x={56} y={760} w={740} as="h3" i={1} className="nb-display fs-72 nb-white nb-poster__title">
           <span className="nb-teal">{d.poster1[0]}</span><span>{d.poster1[1]}</span>
@@ -328,12 +342,12 @@ export function B07c({ d }: { d: D07c }) {
       </Fig>
       <Fig x={980} y={100} fw={840} fh={1100} i={1} className="nb-panel nb-panel--page">
         <div className="nb-frame" style={{ top: u(300) }}>
-          <img className="nb-crop" src={asset("3d-house.webp")} alt="" style={{ left: u(-330), top: 0, width: u(1500), height: u(844) }} />
+          <Img className="nb-crop" src={asset("3d-house.webp")} alt="" style={{ left: u(-330), top: 0, width: u(1500), height: u(844) }} />
         </div>
         <div className="nb-poster__fade nb-poster__fade--light" />
         <div className="nb-logo" style={{ position: "absolute", left: u(56), top: u(56), gap: u(9.013) }}>
-          <img src={asset("07c-logo-mark.svg")} alt="" style={{ width: u(53.377), height: u(48.619) }} />
-          <img src={asset("07c-logo-word-navy.svg")} alt="Nawy" style={{ width: u(157.61), height: u(49.271) }} />
+          <Img src={asset("07c-logo-mark.svg")} alt="" style={{ width: u(53.377), height: u(48.619) }} />
+          <Img src={asset("07c-logo-word-navy.svg")} alt="Nawy" style={{ width: u(157.61), height: u(49.271) }} />
         </div>
         <At x={48} y={140} as="p" i={2} className="fs-190 nb-medium nb-navy nb-lh-1 nb-track-giant nb-nowrap">{d.move}</At>
         <At x={52} y={320} as="p" i={3} className="fs-200 nb-blue nb-lh-1 nb-nowrap nb-serif">{d.smarter}</At>
@@ -374,7 +388,7 @@ export const d09: D09 = { thank: ["Thank", "you"], byline: "Mohab Hany · Senior
 export function B09({ d }: { d: D09 }) {
   return (
     <Board h={900} bg="var(--nb-page)" label="Thank you">
-      <At x={0} y={300} w={1920} as="p" i={0} className="fs-200 nb-medium nb-navy nb-lh-n nb-center nb-track-giant nb-nowrap nb-m-giant">
+      <At x={0} y={300} w={1920} as="p" i={0} className="fs-200 nb-medium nb-navy nb-lh-n nb-center nb-track-giant nb-nowrap nb-m-giant nb-m-oneline">
         {d.thank[0]} <span className="nb-light nb-blue">{d.thank[1]}</span>
       </At>
       <At x={0} y={610} w={1920} as="p" i={1} className="fs-22 nb-grey nb-lh-n nb-center nb-m-body">{d.byline}</At>

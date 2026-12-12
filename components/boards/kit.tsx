@@ -8,7 +8,7 @@
    ============================================================ */
 
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BOARD, DURATION, EASE_OUT } from "@/lib/motion";
 
 /** Reduced motion, read only after the page has hydrated. The server
@@ -23,7 +23,23 @@ export function useReduced() {
 
 /** Every Nawy asset lives here. New file name for every changed asset:
     /uploads is served immutable. */
-export const asset = (name: string) => `/uploads/nawy-cs/${name}`;
+/* nawy-cs2: the files were recompressed, and /uploads is cached as
+   immutable, so new bytes need a new address. */
+export const asset = (name: string) => `/uploads/nawy-cs2/${name}`;
+
+/* ---------------------------------------------------------------
+   LOADING ORDER. The first boards of a study load with the page, so the
+   loading screen (which waits for the page's load event) lifts only once
+   they are on screen. Boards further down load lazily, and BoardRun lets
+   them all start once the visitor is in, while they read the top.
+   --------------------------------------------------------------- */
+export const LazyContext = createContext(false);
+type ImgProps = React.ImgHTMLAttributes<HTMLImageElement>;
+export function Img(props: ImgProps) {
+  const lazy = useContext(LazyContext);
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  return <img decoding="async" {...props} loading={lazy ? "lazy" : "eager"} />;
+}
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -73,19 +89,28 @@ export function Board({ h, bg, children, label }: {
    its poster and what reduced motion sees; the film plays only while
    the board is on screen.
    --------------------------------------------------------------- */
-export function Loop({ src, poster }: { src: string; poster: string }) {
+/* A film in two sizes: 720 for a phone (about a quarter of the bytes),
+   1280 above. H.264 only: AV1 came out larger on this footage. preload="none": nothing is fetched until it is near the screen. */
+export function Loop({ name }: { name: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const onScreen = useInView(ref, { amount: 0.1 });
+  const near = useInView(ref, { once: true, margin: "100% 0px" });
   const reduce = useReduced();
+  const poster = asset(`${name}-poster.webp`);
   useEffect(() => {
     const v = ref.current;
     if (!v || reduce) return;
+    if (near && v.preload === "none") { v.preload = "auto"; v.load(); }
     if (onScreen) v.play().catch(() => {}); else v.pause();
-  }, [onScreen, reduce]);
-  if (reduce) return <img className="nb-img" src={poster} alt="" />;
+  }, [onScreen, near, reduce]);
+  if (reduce) return <Img className="nb-img" src={poster} alt="" />;
+  const phone = "(max-width: 767px)";
   return (
-    <video ref={ref} className="nb-img" src={src} poster={poster}
-           muted loop playsInline preload="none" aria-hidden="true" />
+    <video ref={ref} className="nb-img" poster={poster}
+           muted loop playsInline preload="none" aria-hidden="true">
+      <source media={phone} src={asset(`${name}-720.mp4`)} type="video/mp4" />
+      <source src={asset(`${name}-1280.mp4`)} type="video/mp4" />
+    </video>
   );
 }
 
@@ -201,7 +226,7 @@ export function Phone({ src, alt = "" }: { src: string; alt?: string }) {
     <div className="nb-dev nb-phone">
       <div className="nb-phone__band" />
       <div className="nb-phone__bezel" />
-      <div className="nb-phone__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+      <div className="nb-phone__screen"><Img src={src} alt={alt} /></div>
       <div className="nb-phone__island" />
       <div className="nb-phone__glass" />
       <div className="nb-phone__btn nb-phone__btn--1" />
@@ -216,7 +241,7 @@ export function Laptop({ src, alt = "" }: { src: string; alt?: string }) {
   return (
     <div className="nb-dev nb-laptop">
       <div className="nb-laptop__lid" />
-      <div className="nb-laptop__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+      <div className="nb-laptop__screen"><Img src={src} alt={alt} /></div>
       <div className="nb-laptop__notch" />
       <div className="nb-laptop__glass" />
       <div className="nb-laptop__base" />
@@ -230,8 +255,8 @@ export function Tablet({ src, alt = "" }: { src: string; alt?: string }) {
     <div className="nb-dev nb-tablet">
       <div className="nb-tablet__edge" />
       <div className="nb-tablet__bezel" />
-      <div className="nb-tablet__screen"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
-      <img className="nb-tablet__cam" src={asset("ipad-camera.svg")} alt="" />
+      <div className="nb-tablet__screen"><Img src={src} alt={alt} /></div>
+      <Img className="nb-tablet__cam" src={asset("ipad-camera.svg")} alt="" />
       <div className="nb-tablet__glass" />
     </div>
   );

@@ -1,4 +1,4 @@
-import { asset } from "./kit";
+import { asset, Img } from "./kit";
 
 /** A Figma length: n Figma pixels in the current scope's unit. */
 export const u = (n: number) => `calc(${n} * var(--u))`;
@@ -11,13 +11,13 @@ export const u = (n: number) => `calc(${n} * var(--u))`;
  */
 export function Ico({ src, box, group, inner }: { src: string; box: number; group?: string; inner?: string }) {
   if (!group) {
-    return <img src={asset(src)} alt="" style={{ width: u(box), height: u(box), display: "block", flex: "none" }} />;
+    return <Img src={asset(src)} alt="" style={{ width: u(box), height: u(box), display: "block", flex: "none" }} />;
   }
   return (
     <span style={{ position: "relative", display: "block", width: u(box), height: u(box), flex: "none" }}>
       <span style={{ position: "absolute", inset: group }}>
         <span style={{ position: "absolute", inset: inner ?? 0 }}>
-          <img src={asset(src)} alt="" style={{ width: "100%", height: "100%", display: "block" }} />
+          <Img src={asset(src)} alt="" style={{ width: "100%", height: "100%", display: "block" }} />
         </span>
       </span>
     </span>

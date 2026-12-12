@@ -88,3 +88,58 @@
   .nb-stage > .nb-at.nb-logo--start img { height: var(--space-8) !important; width: auto !important; }
   .nb-stage > .nb-at.nb-end { text-align: start; }
 }
+
+/* ---- Responsive fixes ---- */
+.nb-m-facts, .nb-flowsteps { display: none; }
+@container nbboard (max-width: 767px) {
+  /* An arrival's trigger sits where its item now flows, not at the
+     desktop coordinates. */
+  .nb-stage > .nb-mark { top: auto; inset-inline-start: auto; }
+
+  /* A photo or film that is the board's background on desktop becomes the
+     first block on a phone, whole width, so nobody is hidden behind text.
+     Its legibility overlays are not needed any more. */
+  .nb-stage > .nb-layer.nb-m-media {
+    position: relative; inset: auto; order: -1; z-index: 0;
+    aspect-ratio: var(--nb-m-media-ratio);
+    margin: calc(var(--nb-m-pad) * -2) calc(var(--nb-m-pad) * -1) 0;
+  }
+  .nb-m-media > .nb-layer { display: none; }
+  .nb-m-media .nb-img { object-fit: cover; object-position: var(--nb-m-focus, center); }
+
+  /* 04b: the price facts, under the photo. */
+  .nb-stage > .nb-at.nb-m-facts { display: flex; flex-direction: column; gap: var(--space-3); }
+  .nb-m-fact {
+    display: flex; align-items: center; gap: var(--space-4);
+    padding: var(--space-4); border-radius: var(--nb-m-radius);
+    background: var(--nb-surface); border: var(--nb-hairline) solid var(--nb-line);
+  }
+  .nb-m-fact .nb-icon-tile { position: static; width: var(--space-12); height: var(--space-12); border-radius: var(--space-3); flex: none; }
+  .nb-m-fact .nb-icon-tile img { width: var(--space-6); height: var(--space-6); }
+  .nb-m-fact > span:last-child { display: flex; flex-direction: column; gap: var(--space-1); }
+
+  /* 06: the flow as one path, with its branches under each step. */
+  .nb-stage > .nb-at.nb-flowsteps { display: block; }
+  .nb-flowsteps ol {
+    list-style: none; margin: 0; padding: 0; position: relative;
+    display: flex; flex-direction: column; gap: var(--space-4);
+    padding-inline-start: var(--space-6);
+  }
+  .nb-flowsteps ol::before {
+    content: ""; position: absolute; inset-inline-start: var(--space-2);
+    top: var(--space-4); bottom: var(--space-4);
+    width: var(--nb-flow-stroke); background: var(--nb-flow-line);
+  }
+  .nb-flowsteps li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .nb-flowsteps li::before {
+    content: ""; position: absolute; top: var(--space-4);
+    inset-inline-start: calc(var(--space-2) - var(--space-6) - var(--space-1) + var(--nb-flow-stroke) / 2);
+    width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill);
+    background: var(--nb-flow-line); transform: translateY(-50%);
+  }
+  .nb-flowsteps .nb-flow { position: static; font-size: var(--nb-m-small); padding: var(--space-2) var(--space-4); white-space: nowrap; }
+  .nb-flowsteps__opts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  /* 09: "Thank you" is one line at every width. */
+  .nb-stage > .nb-at.nb-m-oneline { white-space: nowrap; font-size: var(--nb-m-stat); }
+}

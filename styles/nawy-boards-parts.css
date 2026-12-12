@@ -262,7 +262,8 @@
 .nb-board .nb-wipe:not([data-in]) > * { clip-path: inset(0 100% 0 0); }
 [dir="rtl"] .nb-board .nb-wipe:not([data-in]) > * { clip-path: inset(0 0 0 100%); }
 @media (prefers-reduced-motion: reduce) {
-  .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe, .nb-wipe > *) { transition: none; opacity: 1; transform: none; clip-path: none; }
+  /* !important: the hidden state above is the more specific rule. */
+  .nb-board :is(.nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe, .nb-wipe > *) { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 
 /* ---- Slide viewer (click a board), modelled on Behance's ---- */
@@ -308,4 +309,4 @@
 }
 
 /* ---- 06 connectors, drawn as paths ---- */
-.nb-flow-lines path { stroke: var(--nb-flow-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nb-flow-lines path { stroke: var(--nb-flow-line); stroke-width: var(--nb-flow-stroke); stroke-linecap: round; stroke-linejoin: round; }

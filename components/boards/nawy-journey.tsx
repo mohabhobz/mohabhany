@@ -6,7 +6,7 @@
    ============================================================ */
 
 import type React from "react";
-import { At, Bar, Board, CountUp, Fig, Header, Laptop, Phone, Tablet, asset, type Heading, seq } from "./kit";
+import { At, Bar, Board, CountUp, Fig, Header, Laptop, Phone, Tablet, asset, Img, type Heading, seq } from "./kit";
 import { Ico, u } from "./parts";
 
 /* ---------- 01 · Cover ---------- */
@@ -19,14 +19,14 @@ export function B01({ d }: { d: D01 }) {
   return (
     <Board h={1320} bg="var(--nb-strong)" label={d.heading.join(" ")}>
       <At x={-420} y={-520} w={1100} h={1100} rise={false} desk>
-        <img className="nb-img" src={asset("01-ellipse-a.svg")} alt="" />
+        <Img className="nb-img" src={asset("01-ellipse-a.svg")} alt="" />
       </At>
       <At x={1180} y={520} w={1300} h={1300} rise={false} desk>
-        <img className="nb-img" src={asset("01-ellipse-b.svg")} alt="" />
+        <Img className="nb-img" src={asset("01-ellipse-b.svg")} alt="" />
       </At>
       <At x={120} y={96} w={320} i={0} className="nb-logo nb-logo--start" style={{ gap: u(8) }}>
-        <img src={asset("logo-mark.svg")} alt="" style={{ width: u(47.379), height: u(43.155) }} />
-        <img src={asset("logo-word-white.svg")} alt="Nawy" style={{ width: u(139.896), height: u(43.733) }} />
+        <Img src={asset("logo-mark.svg")} alt="" style={{ width: u(47.379), height: u(43.155) }} />
+        <Img src={asset("logo-word-white.svg")} alt="Nawy" style={{ width: u(139.896), height: u(43.733) }} />
       </At>
       <At x={1220} y={104} w={580} as="p" i={1} className="fs-18 nb-muted nb-lh-n nb-end nb-m-small">{d.kicker}</At>
       <At x={120} y={230} as="h2" i={2} className="nb-display fs-96 nb-lh-108 nb-nowrap nb-m-display">
@@ -117,11 +117,11 @@ export function B02c({ d }: { d: D02c }) {
       {/* The route, left to right: ad, mobile web, the app, the account. */}
       <Fig x={120} y={400} fw={1650} fh={628} i={3}>
         <At x={180} y={320} w={1320} h={4} rise={false} className="nb-wipe" style={seq(4)}>
-          <img className="nb-img" src={asset("02c-connector.svg")} alt="" />
+          <Img className="nb-img" src={asset("02c-connector.svg")} alt="" />
         </At>
         <At x={0} y={60} w={360} h={460} rise={false} className="nb-photo-card">
           <div className="nb-photo-card__img">
-            <img className="nb-img" src={asset("02c-photo-car.webp")} alt="" />
+            <Img className="nb-img" src={asset("02c-photo-car.webp")} alt="" />
           </div>
           {d.chips.map((c, i) => (
             <span key={i} className="nb-glass nb-glass--chip" style={{ position: "absolute", left: u(20), top: u(300 + i * 70) }}>{c}</span>
@@ -129,10 +129,10 @@ export function B02c({ d }: { d: D02c }) {
         </At>
         <At x={470} y={0} w={300} rise={false}><Phone src={asset("01-phone-screen.webp")} alt="Nawy mobile website" /></At>
         <At x={870} y={214} w={360} rise={false} className="nb-appblock">
-          <div className="nb-appicon" style={seq(5)}><img src={asset("app-icon-mark.svg")} alt="" /></div>
+          <div className="nb-appicon" style={seq(5)}><Img src={asset("app-icon-mark.svg")} alt="" /></div>
           <p className="fs-24 nb-semibold nb-white nb-center nb-lh-n" style={{ marginTop: u(24) }}>{d.appName}</p>
-          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(15), ...seq(6) }}><img src={asset("icon-apple.svg")} alt="" />App Store</div>
-          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(20), ...seq(7) }}><img src={asset("icon-play.svg")} alt="" />Google Play</div>
+          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(15), ...seq(6) }}><Img src={asset("icon-apple.svg")} alt="" />App Store</div>
+          <div className="nb-badge nb-badge--lg nb-pop" style={{ marginTop: u(20), ...seq(7) }}><Img src={asset("icon-play.svg")} alt="" />Google Play</div>
         </At>
         <At x={1350} y={0} w={300} rise={false}><Phone src={asset("02c-phone-app.webp")} alt="Nawy app" /></At>
       </Fig>
@@ -184,12 +184,12 @@ export function B02b({ d }: { d: D02b }) {
     <Board h={1200} bg="var(--nb-page)" label={d.eyebrow}>
       <Fig x={60} y={60} fw={1800} fh={1080} i={0} className="nb-fig--scene">
         <div className="nb-frame" style={{ borderRadius: "var(--r-48)" }}>
-          <img className="nb-crop" src={asset("02b-photo-sofa.webp")} alt="A buyer searching on the sofa"
+          <Img className="nb-crop" src={asset("02b-photo-sofa.webp")} alt="A buyer searching on the sofa"
                style={{ left: u(-242), top: 0, width: u(1920), height: u(1080) }} />
         </div>
         <At x={60} y={60} w={440} h={180} i={1} className="nb-glass nb-glass--card nb-searchcard">
           <div className="nb-searchcard__img">
-            <img className="nb-crop" src={asset("3d-house.webp")} alt=""
+            <Img className="nb-crop" src={asset("3d-house.webp")} alt=""
                  style={{ left: u(-90), top: u(-6), width: u(320), height: u(180) }} />
           </div>
           <p className="fs-22 nb-semibold nb-navy nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(182.5), top: u(38.5) }}>{d.cardTitle}</p>
@@ -289,9 +289,9 @@ export function B03b({ d }: { d: D03b }) {
           <div style={{ transform: "rotate(4deg)" }}><Phone src={asset("03b-phone-properties.webp")} alt="Results as properties" /></div>
         </At>
         <At x={5} y={612} w={680} h={266} i={2} className="nb-glass nb-glass--switch">
-          <img src={asset("03b-switch-compounds.webp")} alt="Switch set to compounds" className="nb-img--contain"
+          <Img src={asset("03b-switch-compounds.webp")} alt="Switch set to compounds" className="nb-img--contain"
                style={{ position: "absolute", left: u(39.25), top: u(26.5), width: u(598.5), height: u(95) }} />
-          <img src={asset("03b-switch-properties.webp")} alt="Switch set to properties" className="nb-img--contain"
+          <Img src={asset("03b-switch-properties.webp")} alt="Switch set to properties" className="nb-img--contain"
                style={{ position: "absolute", left: u(39.25), top: u(137.5), width: u(598.5), height: u(95) }} />
         </At>
       </Fig>
@@ -308,7 +308,7 @@ export const d03c: D03c = {
 export function B03c({ d }: { d: D03c }) {
   return (
     <Board h={1240} bg="var(--nb-brand-gradient)" label="Nawy on a tablet">
-      <div className="nb-layer" aria-hidden="true"><img className="nb-img" src={asset("03c-grid.svg")} alt="" /></div>
+      <div className="nb-layer" aria-hidden="true"><Img className="nb-img" src={asset("03c-grid.svg")} alt="" /></div>
       <Fig x={0} y={0} fw={1920} fh={1240} i={0} className="nb-fig--bleed">
         <At x={332} y={140} w={1256} rise={false} className="nb-shadow-ipad"><Tablet src={asset("03c-tablet-screen.webp")} alt="Nawy home page on a tablet" /></At>
         <At x={90} y={479} w={407} h={108} i={1} className="nb-glass nb-glass--solid">
@@ -323,10 +323,10 @@ export function B03c({ d }: { d: D03c }) {
           </div>
         </At>
         <At x={363} y={171} w={1194} h={834} rise={false} className="nb-screen-blend">
-          <img className="nb-img" src={asset("03c-reflection-b.svg")} alt="" />
+          <Img className="nb-img" src={asset("03c-reflection-b.svg")} alt="" />
         </At>
         <At x={1406} y={362} w={537} h={878} i={3} className="nb-hand">
-          <img src={asset("hand-app.webp")} alt="The Nawy app in a hand"
+          <Img src={asset("hand-app.webp")} alt="The Nawy app in a hand"
                style={{ position: "absolute", height: "100.02%", left: "-151.4%", top: "-0.01%", width: "381.75%", maxWidth: "none" }} />
         </At>
       </Fig>
@@ -385,23 +385,32 @@ export function B04b({ d }: { d: D04b }) {
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} headingW={1100} />
       <Fig x={60} y={380} fw={1800} fh={980} i={3} className="nb-fig--scene">
         <div className="nb-frame" style={{ borderRadius: "var(--r-48)" }}>
-          <img className="nb-crop" src={asset("04b-photo-gate.webp")} alt="A buyer at the compound gate"
+          <Img className="nb-crop" src={asset("04b-photo-gate.webp")} alt="A buyer at the compound gate"
                style={{ left: u(-60), top: u(-60), width: u(1920), height: u(1080) }} />
         </div>
         <At x={48} y={44} w={470} h={64} i={1} className="nb-glass nb-glass--tab">
-          <img src={asset("icon-globe.svg")} alt="" style={{ position: "absolute", left: u(20.5), top: u(18.5), width: u(24), height: u(24) }} />
+          <Img src={asset("icon-globe.svg")} alt="" style={{ position: "absolute", left: u(20.5), top: u(18.5), width: u(24), height: u(24) }} />
           <p className="fs-18 nb-medium nb-navy nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(56.5), top: u(17.5) }}>{d.url}</p>
         </At>
         {d.facts.map((f, i) => (
-          <At key={i} x={1420} y={300 + i * 150} w={340} h={124} i={2 + i} className="nb-glass nb-glass--fact">
+          <At key={i} x={1420} y={300 + i * 150} w={340} h={124} i={2 + i} desk className="nb-glass nb-glass--fact">
             <div className="nb-icon-tile nb-icon-tile--navy" style={{ position: "absolute", left: u(18.5), top: u(26.5) }}>
-              <img src={asset(ICONS_04b[i])} alt="" style={{ width: u(32), height: u(32) }} />
+              <Img src={asset(ICONS_04b[i])} alt="" style={{ width: u(32), height: u(32) }} />
             </div>
             <p className="fs-16 nb-medium nb-grey nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(106.5), top: u(30.5) }}>{f.label}</p>
             <p className="fs-24 nb-semibold nb-navy nb-lh-n nb-nowrap" style={{ position: "absolute", left: u(106.5), top: u(54.5) }}>{f.value}</p>
           </At>
         ))}
       </Fig>
+      {/* Below 768 the chips would shrink with the photo; they sit under it. */}
+      <At x={60} y={1380} className="nb-mob nb-m-facts" as="div">
+        {d.facts.map((f, i) => (
+          <div key={i} className="nb-m-fact">
+            <span className="nb-icon-tile nb-icon-tile--navy"><Img src={asset(ICONS_04b[i])} alt="" /></span>
+            <span><span className="nb-grey nb-m-small">{f.label}</span><span className="nb-semibold nb-navy nb-m-title">{f.value}</span></span>
+          </div>
+        ))}
+      </At>
     </Board>
   );
 }
@@ -429,7 +438,7 @@ export function B05({ d }: { d: D05 }) {
       <Fig x={140} y={392} fw={1780} fh={908} i={3} className="nb-fig--bleed">
         <At x={860} y={78} w={1500} rise={false} className="nb-shadow-photo"><Laptop src={asset("05-laptop-properties.webp")} alt="Properties on desktop with call next to the price" /></At>
         <At x={375} y={85} w={785} h={1090} rise={false} className="nb-hand nb-hand--soft">
-          <img src={asset("hand-app.webp")} alt="Call and WhatsApp fixed on the unit page"
+          <Img src={asset("hand-app.webp")} alt="Call and WhatsApp fixed on the unit page"
                style={{ position: "absolute", height: "110.37%", left: "-144.09%", top: "-10.35%", width: "366.61%", maxWidth: "none" }} />
         </At>
         {d.cards.map((c, i) => (

@@ -33,7 +33,7 @@ import { useLang } from "@/lib/lang";
 const TYPE_MS   = 48;    // per character
 const DOT_MS    = 260;   // per dot
 const HOLD_MS   = 1000;  // the beat after the dots, before anything repeats
-const CEILING   = 2600;  // longest we will WAIT on assets
+const CEILING   = 8000;  // longest we will WAIT on assets (a case study's first boards are heavy)
 
 /* The beat after the third dot. Long enough that the finished sentence is
    seen as finished, short enough that it is not a pause. */
@@ -54,6 +54,23 @@ const SETTLE_MS = 240;
  * and there is nothing to report.
  */
 const floorFor = (msg: string) => msg.length * TYPE_MS + 3 * DOT_MS + SETTLE_MS;
+
+/**
+ * Resolves once the fonts and every image on the page that is not lazy
+ * have arrived and been decoded. A case study marks its first boards eager
+ * and the rest lazy, so this is "the top of the page is ready to look at".
+ * Used after a navigation, where there is no load event to wait for.
+ */
+function mediaReady(): Promise<void> {
+  const fonts = document.fonts?.ready ?? Promise.resolve();
+  const imgs = Array.from(document.images).filter((im) => im.loading !== "lazy");
+  const each = imgs.map((im) =>
+    (im.complete ? Promise.resolve() : new Promise<void>((r) => {
+      im.addEventListener("load", () => r(), { once: true });
+      im.addEventListener("error", () => r(), { once: true });
+    })).then(() => im.decode?.().catch(() => {})));
+  return Promise.all([fonts, ...each]).then(() => {});
+}
 
 const ReadyContext = createContext(true);
 
@@ -142,6 +159,7 @@ export function LoadingProvider({ labels = {}, children }: {
      overlay only reacts after the navigation has already rendered, so the
      new page flashes for a frame before the loader appears over it. */
   const [navPath, setNavPath] = useState<string | null>(null);
+  const arrival = useRef(0);
   /* Bumped on every load (first paint and each navigation). Used as the
      Typewriter's key so it always remounts and replays, even when two
      consecutive destinations share the same sentence. Without it, moving
@@ -202,7 +220,8 @@ export function LoadingProvider({ labels = {}, children }: {
       if (dest.pathname === window.location.pathname) return;             // same page or hash
       setNavPath(dest.pathname);
       setReady(false);
-      setAssetsDone(true);   // a route change has no load event to wait for
+      arrival.current++;     // retire any wait still running for the last page
+      setAssetsDone(false);  // waited for on arrival, see below
       /* The floor is the destination's own sentence, measured here rather
          than read from state: setNavPath has not committed yet, so `message`
          still describes the page being left. */
@@ -217,7 +236,17 @@ export function LoadingProvider({ labels = {}, children }: {
     /* Arrival. Clear the pending target so the message follows the real
        pathname again; the overlay is lifted by the ready effect once the
        sentence has completed its cycle. */
-    if (navPath && pathname === navPath) setNavPath(null);
+    if (!navPath || pathname !== navPath) return;
+    setNavPath(null);
+    /* A route change has no load event, so wait for the new page's eager
+       images ourselves, under the same ceiling as a first load. */
+    /* Not cancelled by this effect's cleanup: clearing navPath re-runs it
+       straight away. A newer navigation bumps arrival, which retires this
+       wait instead. */
+    const id = ++arrival.current;
+    const done = () => { if (arrival.current === id) setAssetsDone(true); };
+    setTimeout(done, CEILING);
+    requestAnimationFrame(() => { mediaReady().then(done); });
   }, [pathname, navPath]);
 
   /* The sentence as it stood at mount. The first-paint effect below reads
@@ -243,7 +272,7 @@ export function LoadingProvider({ labels = {}, children }: {
        swapping mid-read, and images still arriving. Both are raced against
        CEILING because document.fonts can hang on a flaky connection, and
        `load` never fires at all if a single asset stalls. */
-    const fonts = document.fonts?.ready ?? Promise.resolve();
+    const fonts = mediaReady();
     const loaded = document.readyState === "complete"
       ? Promise.resolve()
       : new Promise<void>((r) => window.addEventListener("load", () => r(), { once: true }));

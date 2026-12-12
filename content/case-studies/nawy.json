@@ -1,0 +1,342 @@
+{
+ "slug": "nawy",
+ "projectSlug": "nawy",
+ "title": "Search to sales call",
+ "layout": "boards",
+ "sections": [
+  {
+   "id": "s-boards",
+   "rows": [
+    {
+     "id": "r-nawy-cover",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-cover",
+        "kind": "board",
+        "variant": "nawy-cover",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-problem",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-problem",
+        "kind": "board",
+        "variant": "nawy-problem",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-arrive",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-arrive",
+        "kind": "board",
+        "variant": "nawy-arrive",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-sofa",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-sofa",
+        "kind": "board",
+        "variant": "nawy-sofa",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-search",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-search",
+        "kind": "board",
+        "variant": "nawy-search",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-switch",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-switch",
+        "kind": "board",
+        "variant": "nawy-switch",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-tablet",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-tablet",
+        "kind": "board",
+        "variant": "nawy-tablet",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-unit",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-unit",
+        "kind": "board",
+        "variant": "nawy-unit",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-gate",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-gate",
+        "kind": "board",
+        "variant": "nawy-gate",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-call",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-call",
+        "kind": "board",
+        "variant": "nawy-call",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-coast",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-coast",
+        "kind": "board",
+        "variant": "nawy-coast",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-trust",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-trust",
+        "kind": "board",
+        "variant": "nawy-trust",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-owner",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-owner",
+        "kind": "board",
+        "variant": "nawy-owner",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-map",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-map",
+        "kind": "board",
+        "variant": "nawy-map",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-masterplan",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-masterplan",
+        "kind": "board",
+        "variant": "nawy-masterplan",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-distance",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-distance",
+        "kind": "board",
+        "variant": "nawy-distance",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-sahel-outcome",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-sahel-outcome",
+        "kind": "board",
+        "variant": "nawy-sahel-outcome",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-flow",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-flow",
+        "kind": "board",
+        "variant": "nawy-flow",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-type",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-type",
+        "kind": "board",
+        "variant": "nawy-type",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-stores",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-stores",
+        "kind": "board",
+        "variant": "nawy-stores",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-posters",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-posters",
+        "kind": "board",
+        "variant": "nawy-posters",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-outcome",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-outcome",
+        "kind": "board",
+        "variant": "nawy-outcome",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-nawy-thanks",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-nawy-thanks",
+        "kind": "board",
+        "variant": "nawy-thanks",
+        "data": {}
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "seo": {
+  "title": "Nawy: from a search to a sales call",
+  "description": "How Nawy's search, unit page, app and Sahel Map were redesigned around how buyers actually look for a home. Drop-off on search results went from 58% to 13%."
+ },
+ "status": "published",
+ "order": 0,
+ "updatedAt": "2026-12-12T12:53:52.000Z"
+}

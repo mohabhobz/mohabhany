@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1240" viewBox="0 0 1920 1240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Blueprint grid" opacity="0.05" clip-path="url(#clip0_0_10)">
+<path id="Vector" d="M0 1240V0H1920V1240M96 0V1240M192 0V1240M288 0V1240M384 0V1240M480 0V1240M576 0V1240M672 0V1240M768 0V1240M864 0V1240M960 0V1240M1056 0V1240M1152 0V1240M1248 0V1240M1344 0V1240M1440 0V1240M1536 0V1240M1632 0V1240M1728 0V1240M1824 0V1240M0 96H1920M0 192H1920M0 288H1920M0 384H1920M0 480H1920M0 576H1920M0 672H1920M0 768H1920M0 864H1920M0 960H1920M0 1056H1920M0 1152H1920" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_10">
+<rect width="1920" height="1240" fill="white"/>
+</clipPath>
+</defs>
+</svg>

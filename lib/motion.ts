@@ -38,3 +38,22 @@ export const REVEAL = {
   /** How much of the element must be in view before it starts. */
   amount: 0.15,
 } as const;
+
+/** The Nawy boards. Items on one board arrive in sequence, a little wider
+    apart than the site's own stagger because a board holds fewer, larger
+    things and each one is meant to be read as it lands. */
+export const BOARD = {
+  stagger: 0.12,
+  /** Case-study boards travel further than page reveals, so the
+      arrival reads on a full-width slide. Mirrors --nb-reveal-distance. */
+  distance: 48,
+  /** A number counting up, or a bar filling: long enough to watch. */
+  count: 2.2,
+  /** Each item starts on its own position, once it is a little way past
+      the bottom edge (the viewport counts as ending 10% above its real
+      bottom). Low enough that the last things on a slide play while the
+      slide is still on screen, high enough not to play unseen. */
+  margin: "0px 0px -10% 0px",
+  /** How much of an item must be on screen before it starts. */
+  amount: 0.15,
+} as const;

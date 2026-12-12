@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./nawy-boards.css";
+@import "./nawy-boards-parts.css";
+@import "./nawy-boards-narrow.css";
 
 /* ============================================================
    BASE — derived entirely from tokens.

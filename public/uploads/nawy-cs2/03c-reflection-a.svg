@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1240" viewBox="0 0 1920 1240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Glass reflection (over layers)" style="mix-blend-mode:screen">
+<path d="M0 26C0 11.6406 11.6406 0 26 0H1894C1908.36 0 1920 11.6406 1920 26V1214C1920 1228.36 1908.36 1240 1894 1240H25.9999C11.6405 1240 0 1228.36 0 1214V26Z" fill="url(#paint0_linear_0_9)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9" x1="902.593" y1="124" x2="1510.7" y2="1379.45" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.4" stop-color="white" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#7DCBC1" stop-opacity="0.15"/>
+<stop offset="0.6" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

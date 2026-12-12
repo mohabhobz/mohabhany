@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { useState } from "react";
 import { useLang } from "@/lib/lang";
 import { translateProject, translateStudy, type DocAr } from "@/lib/i18n-doc";
+import { BoardRun } from "@/components/boards";
 
 /**
  * The public case study. Read only.
@@ -63,27 +64,39 @@ export function CaseStudyView({
       <ProjectCover project={proj} editing={false} onChange={noop} onUpload={noUpload} />
 
       <div className="glass-sheet">
-        <article className="prose study-body">
-          <ProjectShell
-            project={proj}
-            studies={sibs}
-            currentSlug={doc.slug}
-            currentTitle={doc.title}
-            editing={false}
-            onRenameCurrent={noop}
-            onNavigate={goTo}
-            onUpload={noUpload}
-            onNotify={noop}
-          />
+        {/* A boards study is the Figma slides and nothing else: the project
+            header block (name, intro, role, case-study list) belongs to the
+            old reading layout, so only the cover above stays. */}
+        {doc.layout !== "boards" && (
+          <article className="prose study-body">
+            <ProjectShell
+              project={proj}
+              studies={sibs}
+              currentSlug={doc.slug}
+              currentTitle={doc.title}
+              editing={false}
+              onRenameCurrent={noop}
+              onNavigate={goTo}
+              onUpload={noUpload}
+              onNotify={noop}
+            />
+            <SectionsEditor
+              key={doc.slug}
+              sections={doc.sections}
+              onChange={noop}
+              editing={false}
+              onUpload={noUpload}
+            />
+          </article>
+        )}
 
-          <SectionsEditor
-            key={doc.slug}
-            sections={doc.sections}
-            onChange={noop}
-            editing={false}
-            onUpload={noUpload}
-          />
-        </article>
+        {/* The slides run full width, straight under the cover. */}
+        {doc.layout === "boards" && (
+          <div className="nb-run nb-run--canvas" key={doc.slug}>
+            <BoardRun blocks={doc.sections.flatMap((sec) => sec.rows.flatMap((row) => row.cells.flat()))
+              .flatMap((b) => b.kind === "board" ? [{ id: b.id, variant: b.variant, data: b.data }] : [])} />
+          </div>
+        )}
       </div>
     </LightboxProvider>
   );

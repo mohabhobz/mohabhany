@@ -1,0 +1,441 @@
+/* ============================================================
+   NAWY BOARDS — TOKENS AND LAYOUT
+   The Nawy case study is set in Nawy's own type and colour, not the
+   site's. Every value here comes from the Figma "Case Study" page
+   (file TqL4B0kwZOSPLOGHW59ILB) and nothing in components/boards may
+   use a value that is not defined below.
+
+   The boards are brand artwork. They keep Nawy's palette in both site
+   themes on purpose, the way a screenshot does: a Nawy board recoloured
+   for dark mode would no longer be Nawy.
+
+   GEOMETRY. Every board is drawn at 1920 wide in Figma. On a wide screen
+   the board is that drawing, scaled: one Figma pixel is one --u, and
+   --u is the board's width divided by 1920. A composite (devices,
+   photos, chips laid over each other) is a .nb-fig with its own --u,
+   so on a phone it can scale as one picture while the text around it
+   reflows at a readable size.
+   ============================================================ */
+
+/* ---------- 1. PRIMITIVES ---------------------------------- */
+.nb, .nb-run {
+  /* Nawy palette, from the Figma variables (color/…). The Sahel boards
+     were drawn with values one unit off these (#7DCCC2 for #7DCBC1,
+     #005C99 for #015C9A); they are the same colour and map here. */
+  --nawy-blue:      #015C9A;
+  --nawy-navy:      #0C304D;
+  --nawy-soft:      #9AA8B5;
+  --nawy-grey:      #5F6F7E;
+  --nawy-ink:       #13222F;
+  --nawy-white:     #FFFFFF;
+  --nawy-black:     #000000;
+  --nawy-line:      #DBE3EB;
+  --nawy-page:      #F8F9FA;
+  --nawy-tint:      #E9F4FF;
+  --nawy-tint-2:    #DBEBFA;
+  --nawy-mist:      #D1DBE5;
+  --nawy-cloud:     #E9EEF3;
+  --nawy-steel:     #C9D3DD;
+  --nawy-teal:      #7DCBC1;
+  --nawy-orange:    #FF5E00;
+  --nawy-shadow:    #0D304D;   /* shadow tint, navy at the shadow's own alpha */
+  --nawy-deep:      #081A2E;   /* the darker shadow tint on the Sahel boards */
+  --nawy-night:     #000D1A;   /* app icon shadow */
+  --nawy-photo-ink: #0D1F33;   /* glass card shadow over photos */
+  --nawy-blue-deep: #083D66;   /* middle stop of the brand gradient (03c) */
+
+  /* Device hardware, from the Device/* symbols. */
+  --dev-titanium-a: #5A5F66;
+  --dev-titanium-b: #2A2D32;
+  --dev-titanium-c: #4A4F57;
+  --dev-bezel:      #050505;
+  --dev-button:     #3A3E44;
+  --dev-lid:        #0A0A0B;
+  --dev-lid-edge:   #55595F;
+  --dev-base-a:     #D9DCE0;
+  --dev-base-b:     #AEB3B9;
+  --dev-base-c:     #7C8187;
+  --dev-opening:    #8D9298;
+  --dev-ipad-bezel: #080809;
+  --dev-ipad-shadow:#000A1A;
+
+  /* Alpha steps used by the boards. */
+  --a-4: 4%;  --a-6: 6%;  --a-7: 7%;  --a-8: 8%;  --a-10: 10%; --a-12: 12%; --a-14: 14%;
+  --a-16: 16%; --a-18: 18%; --a-20: 20%; --a-22: 22%; --a-25: 25%; --a-28: 28%;
+  --a-30: 30%; --a-35: 35%; --a-40: 40%; --a-45: 45%; --a-50: 50%; --a-55: 55%;
+  --a-60: 60%; --a-62: 62%; --a-65: 65%; --a-70: 70%; --a-72: 72%; --a-75: 75%;
+  --a-80: 80%; --a-85: 85%; --a-88: 88%; --a-90: 90%; --a-95: 95%; --a-96: 96%;
+}
+
+/* ---------- 2. SEMANTIC ------------------------------------ */
+.nb, .nb-run {
+  --nb-accent:   var(--nawy-blue);
+  --nb-strong:   var(--nawy-navy);
+  --nb-muted:    var(--nawy-soft);
+  --nb-body:     var(--nawy-grey);
+  --nb-ink:      var(--nawy-ink);
+  --nb-surface:  var(--nawy-white);
+  --nb-line:     var(--nawy-line);
+  --nb-page:     var(--nawy-page);
+  --nb-tint:     var(--nawy-tint);
+  --nb-teal:     var(--nawy-teal);
+  --nb-on-dark:  var(--nawy-white);
+  --nb-on-dark-body:  color-mix(in srgb, var(--nawy-white) var(--a-70), transparent);
+  --nb-on-dark-soft:  color-mix(in srgb, var(--nawy-white) var(--a-65), transparent);
+  --nb-on-dark-faint: color-mix(in srgb, var(--nawy-white) var(--a-60), transparent);
+  --nb-on-dark-rule:  color-mix(in srgb, var(--nawy-white) var(--a-18), transparent);
+
+  /* Glass, the frosted chips and cards that sit on photos and tints. */
+  --nb-glass-light:   color-mix(in srgb, var(--nawy-white) var(--a-72), transparent);
+  --nb-glass-strong:  color-mix(in srgb, var(--nawy-white) var(--a-75), transparent);
+  --nb-glass-chip:    color-mix(in srgb, var(--nawy-white) var(--a-55), transparent);
+  --nb-glass-soft:    color-mix(in srgb, var(--nawy-white) var(--a-62), transparent);
+  --nb-glass-edge:    color-mix(in srgb, var(--nawy-white) var(--a-90), transparent);
+  --nb-glass-edge-2:  color-mix(in srgb, var(--nawy-white) var(--a-85), transparent);
+  --nb-glass-edge-3:  color-mix(in srgb, var(--nawy-white) var(--a-80), transparent);
+  --nb-glass-dark:    color-mix(in srgb, var(--nawy-navy) var(--a-45), transparent);
+  --nb-glass-dark-edge: color-mix(in srgb, var(--nawy-white) var(--a-22), transparent);
+  --nb-glass-night:   color-mix(in srgb, var(--nawy-white) var(--a-8), transparent);
+  --nb-glass-night-edge: color-mix(in srgb, var(--nawy-white) var(--a-18), transparent);
+  --nb-pill-dark:     color-mix(in srgb, var(--nawy-white) var(--a-10), transparent);
+  --nb-pill-dark-edge:color-mix(in srgb, var(--nawy-white) var(--a-25), transparent);
+  --nb-icon-tint:     color-mix(in srgb, var(--nawy-blue) var(--a-10), transparent);
+
+  /* Type. Poppins is Nawy's one typeface; the Arabic face follows it so
+     a translated board keeps its weight instead of dropping to a system
+     font. */
+  --nb-font: var(--font-poppins), var(--font-arabic), system-ui, sans-serif;
+  --nb-font-serif: var(--font-instrument-serif), Georgia, serif;
+  --nb-w-light: 300; --nb-w-regular: 400; --nb-w-medium: 500; --nb-w-semibold: 600;
+  --nb-lh-normal: 1.5;   /* Poppins' own line height: (1050 + 350 + 100) / 1000 */
+  --nb-lh-tight: 1;  --nb-lh-display: 1.1; --nb-lh-title: 1.15; --nb-lh-poster: 1.05; --nb-lh-cover: 1.08;
+  --nb-lh-body: 1.6; --nb-lh-copy: 1.5;    --nb-lh-chip: 1.4;
+  /* Letter spacing is −2% of the size on headings, −4% on the giant
+     numerals. Applied as em so it follows the size wherever it is. */
+  --nb-track-heading: -0.02em;
+  --nb-track-giant:   -0.04em;
+
+  /* Board sizes are Figma pixels; --u turns them into lengths. */
+  --nb-board-w: 1920;
+  /* Behance-style canvas: measured on behance.net, 1400px wide at most
+     and about 80% of the window below that (1150 of 1440). */
+  --nb-canvas-max: 1400px; --nb-canvas-share: 80%;
+  /* Arrivals: the sequence step (matches BOARD.stagger in lib/motion.ts),
+     how long after its card an icon pops, where a pop starts, how long a
+     line takes to draw, and the slight overshoot of a pop. */
+  --nb-stagger: 0.12s; --nb-pop-lag: 0.35s; --nb-pop-from: 0.6;
+  --nb-dur-draw: 1.2s; --nb-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nb-reveal-distance: 48px;
+  /* Slide preview: Behance's dark stage, and the widest a slide opens. */
+  --nb-zoom-stage: var(--nawy-night);
+  --nb-viewer-btn: 45px;                       /* Behance's arrow buttons */
+  --nb-viewer-btn-bg: var(--nawy-white);       /* solid, so the arrows read on the dark stage */
+  --nb-viewer-btn-ink: var(--nawy-navy);
+  --nb-viewer-btn-hover: var(--nawy-cloud);
+  --nb-viewer-gutter: 96px;                    /* room beside a slide for the arrows */
+  --nb-white-ink: var(--nawy-white);
+  --nb-flow-line: var(--nawy-steel);   /* 06 connectors */
+  --nb-flow-stroke: 2px;
+  --nb-hairline: 1px;
+  --nb-m-media-ratio: 4 / 3;            /* a background photo, as a block on a phone */
+
+  /* Mobile (board narrower than 768): real lengths, from the site scale. */
+  --nb-m-pad:       var(--space-6);
+  --nb-m-gap:       var(--space-6);
+  --nb-m-eyebrow:   0.875rem;
+  --nb-m-display:   1.875rem;
+  --nb-m-lead:      1rem;
+  --nb-m-title:     1.25rem;
+  --nb-m-body:      0.9375rem;
+  --nb-m-small:     0.8125rem;
+  --nb-m-stat:      3.5rem;
+  --nb-m-giant:     5rem;
+  --nb-m-radius:    1.25rem;
+}
+
+/* ---------- 3. SCALED TOKENS --------------------------------
+   Declared on every scope that has its own --u, so each resolves
+   against its own unit. Unregistered custom properties substitute
+   var(--u) where they are declared; the cqw inside is resolved where
+   the token is used, which is always a child of that same scope. */
+.nb-stage, .nb-fig {
+  /* type sizes (Figma px) */
+  --t-14: calc(14 * var(--u));  --t-15: calc(15 * var(--u));  --t-16: calc(16 * var(--u));
+  --t-17: calc(17 * var(--u));  --t-18: calc(18 * var(--u));  --t-20: calc(20 * var(--u));
+  --t-21: calc(21 * var(--u));  --t-22: calc(22 * var(--u));  --t-24: calc(24 * var(--u));
+  --t-26: calc(26 * var(--u));  --t-28: calc(28 * var(--u));  --t-30: calc(30 * var(--u));
+  --t-36: calc(36 * var(--u));  --t-40: calc(40 * var(--u));  --t-48: calc(48 * var(--u));
+  --t-56: calc(56 * var(--u));  --t-60: calc(60 * var(--u));  --t-64: calc(64 * var(--u));
+  --t-72: calc(72 * var(--u));  --t-96: calc(96 * var(--u));  --t-120: calc(120 * var(--u));
+  --t-190: calc(190 * var(--u)); --t-200: calc(200 * var(--u)); --t-220: calc(220 * var(--u));
+  --t-260: calc(260 * var(--u)); --t-300: calc(300 * var(--u));
+
+  /* radii */
+  --r-2: calc(2 * var(--u));   --r-10: calc(10 * var(--u)); --r-12: calc(12.48 * var(--u));
+  --r-14: calc(14 * var(--u)); --r-16: calc(16 * var(--u)); --r-18: calc(18 * var(--u));
+  --r-20: calc(20 * var(--u)); --r-24: calc(24 * var(--u)); --r-28: calc(28 * var(--u));
+  --r-32: calc(32 * var(--u)); --r-36: calc(36 * var(--u)); --r-40: calc(40 * var(--u));
+  --r-44: calc(44 * var(--u)); --r-48: calc(48 * var(--u));
+
+  /* blur. Named by the Figma value. Figma's background blur reads about
+     twice as strong as CSS blur() at the same number (checked against the
+     exported frames), so each token is the Figma value doubled. */
+  --blur-12: calc(24 * var(--u)); --blur-14: calc(28 * var(--u)); --blur-15: calc(30 * var(--u)); --blur-40: calc(80 * var(--u));
+
+  /* shadows */
+  --sh-card:    0 calc(20 * var(--u)) calc(40 * var(--u)) calc(-10 * var(--u)) color-mix(in srgb, var(--nawy-shadow) var(--a-6), transparent);
+  --sh-chip:    0 calc(16 * var(--u)) calc(36 * var(--u)) calc(-8 * var(--u)) color-mix(in srgb, var(--nawy-shadow) var(--a-7), transparent);
+  --sh-glass:   0 calc(20 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-photo-ink) var(--a-14), transparent);
+  --sh-glass-deep: 0 calc(20 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-deep) var(--a-25), transparent);
+  --sh-glass-soft: 0 calc(20 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-deep) var(--a-8), transparent);
+  --sh-glass-night: 0 calc(20 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-deep) var(--a-30), transparent);
+  --sh-photo:   calc(24 * var(--u)) calc(40 * var(--u)) calc(80 * var(--u)) 0 color-mix(in srgb, var(--nawy-deep) var(--a-12), transparent);
+  --sh-slab:    calc(24 * var(--u)) calc(40 * var(--u)) calc(80 * var(--u)) 0 color-mix(in srgb, var(--nawy-deep) var(--a-25), transparent);
+  --sh-icon:    0 calc(24 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-night) var(--a-35), transparent);
+  --sh-appicon: 0 calc(6 * var(--u)) calc(16 * var(--u)) 0 color-mix(in srgb, var(--nawy-night) var(--a-18), transparent);
+  --sh-pill-main: drop-shadow(0 calc(14 * var(--u)) calc(15 * var(--u)) color-mix(in srgb, var(--nawy-shadow) var(--a-22), transparent));
+  --sh-pill-sub:  drop-shadow(0 calc(14 * var(--u)) calc(15 * var(--u)) color-mix(in srgb, var(--nawy-shadow) var(--a-7), transparent));
+  --sh-device:  drop-shadow(calc(24 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)) color-mix(in srgb, var(--nawy-deep) var(--a-25), transparent));
+  --sh-device-photo: drop-shadow(calc(24 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)) color-mix(in srgb, var(--nawy-photo-ink) var(--a-22), transparent));
+  --sh-device-ipad:  drop-shadow(0 calc(40 * var(--u)) calc(40 * var(--u)) color-mix(in srgb, var(--dev-ipad-shadow) var(--a-28), transparent));
+  --sh-hand:    drop-shadow(0 calc(30 * var(--u)) calc(60 * var(--u)) color-mix(in srgb, var(--nawy-night) var(--a-25), transparent));
+  --sh-hand-soft: drop-shadow(0 calc(30 * var(--u)) calc(60 * var(--u)) color-mix(in srgb, var(--nawy-photo-ink) var(--a-18), transparent));
+  --sh-glass-pill: 0 calc(24 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) color-mix(in srgb, var(--nawy-shadow) var(--a-14), transparent);
+  --sh-glass-switch: 0 calc(30 * var(--u)) calc(70 * var(--u)) 0 color-mix(in srgb, var(--nawy-photo-ink) var(--a-18), transparent);
+  --sh-glass-solid: 0 calc(20 * var(--u)) calc(50 * var(--u)) 0 color-mix(in srgb, var(--nawy-photo-ink) var(--a-18), transparent);
+  --sh-photo-card: drop-shadow(0 calc(24 * var(--u)) calc(30 * var(--u)) color-mix(in srgb, var(--nawy-night) var(--a-35), transparent));
+}
+
+/* ---------- 4. BOARD + STAGE --------------------------------- */
+/* Trial: the slides sit in a centred canvas with page on both sides,
+   like a Behance project. Remove the class to go back to full width. */
+.nb-run--canvas { width: min(var(--nb-canvas-share), var(--nb-canvas-max)); margin-inline: auto; }
+@media (max-width: 767px) { .nb-run--canvas { width: 100%; } }
+.nb-board {
+  container: nbboard / inline-size;
+  width: 100%;
+}
+.nb-stage {
+  --U: calc(100cqw / var(--nb-board-w));
+  --u: var(--U);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--nb-board-w) / var(--bh);
+  font-family: var(--nb-font);
+  color: var(--nb-ink);
+  background: var(--bg, var(--nb-page));
+  isolation: isolate;
+}
+.nb-stage * { box-sizing: border-box; }
+.nb-stage p, .nb-stage h2, .nb-stage h3 { margin: 0; }
+
+/* Something placed at Figma coordinates. x is inline-start, so a
+   right-to-left page mirrors the board without a second layout. */
+.nb-at {
+  position: absolute;
+  inset-inline-start: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+/* An arrival's trigger: 1px at the item's resting top-left (see kit At). */
+.nb-mark {
+  position: absolute; pointer-events: none;
+  inset-inline-start: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: 1px; height: 1px;
+}
+
+/* A composite with its own unit. */
+.nb-fig {
+  container-type: inline-size;
+  position: absolute;
+  inset-inline-start: calc(var(--x) * var(--U));
+  top: calc(var(--y) * var(--U));
+  width: calc(var(--fw) * var(--U));
+  aspect-ratio: var(--fw) / var(--fh);
+  --u: calc(100cqw / var(--fw));
+}
+
+/* A full-board layer: photos, overlays, connectors. */
+.nb-layer { position: absolute; inset: 0; }
+.nb-layer > img, .nb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nb-img--contain { object-fit: contain; }
+.nb-flip { transform: rotate(180deg) scaleY(-1); }
+
+/* ---------- 5. TYPE ROLES ------------------------------------ */
+.nb-eyebrow { font-size: var(--t-18); font-weight: var(--nb-w-medium); line-height: var(--nb-lh-normal); color: var(--nb-accent); white-space: nowrap; }
+.nb-display { font-size: var(--t-60); font-weight: var(--nb-w-medium); line-height: var(--nb-lh-display); letter-spacing: var(--nb-track-heading); color: var(--nb-strong); }
+.nb-display > span { display: block; }
+.nb-lead { font-size: var(--t-22); font-weight: var(--nb-w-regular); line-height: var(--nb-lh-body); color: var(--nb-body); }
+.nb-lead--normal { line-height: var(--nb-lh-normal); }
+
+.nb-muted  { color: var(--nb-muted); }
+.nb-teal   { color: var(--nb-teal); }
+.nb-white  { color: var(--nb-on-dark); }
+.nb-navy   { color: var(--nb-strong); }
+.nb-blue   { color: var(--nb-accent); }
+.nb-grey   { color: var(--nb-body); }
+.nb-ink    { color: var(--nb-ink); }
+.nb-on-dark-body { color: var(--nb-on-dark-body); }
+.nb-on-dark-soft { color: var(--nb-on-dark-soft); }
+.nb-on-dark-faint { color: var(--nb-on-dark-faint); }
+.nb-mist   { color: var(--nawy-mist); }
+.nb-tint2  { color: var(--nawy-tint-2); }
+
+.nb-light    { font-weight: var(--nb-w-light); }
+.nb-regular  { font-weight: var(--nb-w-regular); }
+.nb-medium   { font-weight: var(--nb-w-medium); }
+.nb-semibold { font-weight: var(--nb-w-semibold); }
+.nb-nowrap   { white-space: nowrap; }
+.nb-lh-n  { line-height: var(--nb-lh-normal); }
+.nb-lh-1  { line-height: var(--nb-lh-tight); }
+.nb-lh-11 { line-height: var(--nb-lh-display); }
+.nb-lh-115{ line-height: var(--nb-lh-title); }
+.nb-lh-108{ line-height: var(--nb-lh-cover); }
+.nb-lh-14 { line-height: var(--nb-lh-chip); }
+.nb-lh-15 { line-height: var(--nb-lh-copy); }
+.nb-lh-16 { line-height: var(--nb-lh-body); }
+.nb-track { letter-spacing: var(--nb-track-heading); }
+.nb-track-giant { letter-spacing: var(--nb-track-giant); }
+.nb-end { text-align: end; }
+.nb-center { text-align: center; }
+
+.fs-14 { font-size: var(--t-14); } .fs-15 { font-size: var(--t-15); } .fs-16 { font-size: var(--t-16); }
+.fs-17 { font-size: var(--t-17); } .fs-18 { font-size: var(--t-18); } .fs-20 { font-size: var(--t-20); }
+.fs-21 { font-size: var(--t-21); } .fs-22 { font-size: var(--t-22); } .fs-24 { font-size: var(--t-24); }
+.fs-26 { font-size: var(--t-26); } .fs-28 { font-size: var(--t-28); } .fs-30 { font-size: var(--t-30); }
+.fs-36 { font-size: var(--t-36); } .fs-40 { font-size: var(--t-40); } .fs-48 { font-size: var(--t-48); }
+.fs-56 { font-size: var(--t-56); } .fs-60 { font-size: var(--t-60); } .fs-64 { font-size: var(--t-64); }
+.fs-72 { font-size: var(--t-72); } .fs-96 { font-size: var(--t-96); } .fs-120 { font-size: var(--t-120); }
+.fs-190 { font-size: var(--t-190); } .fs-200 { font-size: var(--t-200); } .fs-220 { font-size: var(--t-220); }
+.fs-260 { font-size: var(--t-260); } .fs-300 { font-size: var(--t-300); }
+
+/* ---------- 6. SURFACES -------------------------------------- */
+.nb-card {
+  background: var(--nb-surface);
+  border-radius: var(--r-28);
+  box-shadow: var(--sh-card);
+  padding: calc(40 * var(--u));
+}
+.nb-icon-tile {
+  display: grid; place-items: center;
+  width: calc(64 * var(--u)); height: calc(64 * var(--u));
+  border-radius: var(--r-18);
+  background: var(--nb-tint);
+}
+.nb-icon-tile > img { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+.nb-icon-tile--sm { width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: var(--r-16); background: var(--nb-icon-tint); }
+.nb-icon-tile--navy { width: calc(68 * var(--u)); height: calc(68 * var(--u)); background: var(--nb-strong); }
+
+.nb-glass {
+  backdrop-filter: blur(var(--blur-15));
+  -webkit-backdrop-filter: blur(var(--blur-15));
+  background: var(--nb-glass-chip);
+  border: calc(1.5 * var(--u)) solid var(--nb-glass-edge-3);
+  border-radius: var(--r-24);
+  box-shadow: var(--sh-glass);
+}
+.nb-pill {
+  display: inline-flex; align-items: center; gap: calc(12 * var(--u));
+  padding: calc(14 * var(--u)) calc(24 * var(--u)) calc(14 * var(--u)) calc(18 * var(--u));
+  border-radius: var(--r-40);
+  font-size: var(--t-18); font-weight: var(--nb-w-medium); line-height: var(--nb-lh-normal);
+  color: var(--nb-ink); white-space: nowrap;
+}
+.nb-pill > img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+.nb-rule { background: var(--nb-on-dark-rule); }
+
+/* Store badges and the app icon. */
+.nb-badge {
+  display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u));
+  background: var(--nawy-black); color: var(--nawy-white);
+  border-radius: var(--r-14);
+  font-weight: var(--nb-w-semibold); white-space: nowrap;
+}
+.nb-badge > img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+/* ---------- 7. DEVICES ---------------------------------------
+   Built from the Device/* symbols. Each device is its own container
+   and draws in its own symbol pixels (--d), so a phone is the same
+   object at 300 or 500 wide. */
+.nb-dev { container-type: inline-size; position: relative; }
+.nb-dev > * { position: absolute; }
+
+.nb-phone { --d: calc(100cqw / 470); aspect-ratio: 470 / 982.423; }
+.nb-phone__band {
+  left: calc(-3.35 * var(--d)); top: calc(-3.35 * var(--d));
+  width: calc(476.698 * var(--d)); height: calc(989.121 * var(--d));
+  border-radius: calc(78.147 * var(--d));
+  background: linear-gradient(to right, var(--dev-titanium-a), var(--dev-titanium-b) 50%, var(--dev-titanium-c));
+  box-shadow: 0 calc(13.397 * var(--d)) calc(26.793 * var(--d)) calc(-8.931 * var(--d)) color-mix(in srgb, var(--nawy-black) var(--a-18), transparent),
+              calc(44.656 * var(--d)) calc(78.147 * var(--d)) calc(122.803 * var(--d)) calc(-22.328 * var(--d)) color-mix(in srgb, var(--nawy-navy) var(--a-22), transparent);
+}
+.nb-phone__bezel { inset: 0; border-radius: calc(74.798 * var(--d)); background: var(--dev-bezel); }
+.nb-phone__screen, .nb-phone__glass {
+  left: calc(15.63 * var(--d)); top: calc(15.63 * var(--d));
+  width: calc(438.741 * var(--d)); height: calc(951.164 * var(--d));
+  border-radius: calc(60.285 * var(--d)); overflow: hidden;
+}
+.nb-phone__screen > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nb-phone__glass {
+  mix-blend-mode: screen;
+  background: linear-gradient(114.76deg,
+    color-mix(in srgb, var(--nawy-white) var(--a-16), transparent) 14.286%,
+    color-mix(in srgb, var(--nawy-white) var(--a-4), transparent) 41.429%,
+    transparent 42.857%, transparent 85.714%);
+}
+.nb-phone__island { left: calc(166.9 * var(--d)); top: calc(27.91 * var(--d)); width: calc(136.2 * var(--d)); height: calc(40.19 * var(--d)); border-radius: calc(20.095 * var(--d)); background: var(--nawy-black); }
+.nb-phone__btn { background: var(--dev-button); width: calc(4.466 * var(--d)); border-radius: calc(2.233 * var(--d)); left: calc(-6.7 * var(--d)); }
+.nb-phone__btn--1 { top: calc(212.11 * var(--d)); height: calc(66.983 * var(--d)); }
+.nb-phone__btn--2 { top: calc(301.43 * var(--d)); height: calc(106.057 * var(--d)); }
+.nb-phone__btn--3 { top: calc(424.23 * var(--d)); height: calc(106.057 * var(--d)); }
+.nb-phone__btn--4 { top: calc(334.92 * var(--d)); height: calc(167.458 * var(--d)); left: calc(472.23 * var(--d)); }
+
+.nb-laptop { --d: calc(100cqw / 1676); aspect-ratio: 1676 / 1080; }
+.nb-laptop__lid {
+  left: calc(60 * var(--d)); top: 0; width: calc(1556 * var(--d)); height: calc(1034 * var(--d));
+  background: var(--dev-lid); border: calc(3 * var(--d)) solid var(--dev-lid-edge);
+  border-radius: calc(34 * var(--d)) calc(34 * var(--d)) calc(6 * var(--d)) calc(6 * var(--d));
+  box-shadow: calc(60 * var(--d)) calc(90 * var(--d)) calc(160 * var(--d)) calc(-30 * var(--d)) color-mix(in srgb, var(--nawy-navy) var(--a-20), transparent);
+}
+.nb-laptop__screen, .nb-laptop__glass {
+  left: calc(82 * var(--d)); top: calc(30 * var(--d)); width: calc(1512 * var(--d)); height: calc(982 * var(--d));
+  border-radius: calc(10 * var(--d)); overflow: hidden; background: var(--nawy-white);
+}
+.nb-laptop__screen > img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.nb-laptop__glass {
+  background: linear-gradient(135.75deg,
+    color-mix(in srgb, var(--nawy-white) var(--a-12), transparent) 10%,
+    color-mix(in srgb, var(--nawy-white) 3%, transparent) 35%, transparent 36%, transparent 90%);
+  mix-blend-mode: screen;
+}
+.nb-laptop__notch { left: calc(738 * var(--d)); top: 0; width: calc(200 * var(--d)); height: calc(30 * var(--d)); background: var(--dev-lid); border-radius: 0 0 calc(12 * var(--d)) calc(12 * var(--d)); }
+.nb-laptop__base {
+  left: 0; top: calc(1034 * var(--d)); width: 100%; height: calc(30 * var(--d));
+  border-radius: calc(4 * var(--d)) calc(4 * var(--d)) calc(40 * var(--d)) calc(40 * var(--d));
+  background: linear-gradient(to bottom, var(--dev-base-a), var(--dev-base-b) 50%, var(--dev-base-c));
+  box-shadow: 0 calc(24 * var(--d)) calc(40 * var(--d)) calc(-10 * var(--d)) color-mix(in srgb, var(--nawy-navy) var(--a-25), transparent);
+}
+.nb-laptop__opening { left: calc(708 * var(--d)); top: calc(1034 * var(--d)); width: calc(260 * var(--d)); height: calc(12 * var(--d)); background: var(--dev-opening); border-radius: 0 0 calc(10 * var(--d)) calc(10 * var(--d)); }
+
+.nb-tablet { --d: calc(100cqw / 1256); aspect-ratio: 1256 / 896; }
+.nb-tablet__edge { inset: 0; border-radius: calc(71 * var(--d)); background: linear-gradient(to right, var(--dev-titanium-a), var(--dev-titanium-b) 50%, var(--dev-titanium-c)); }
+.nb-tablet__bezel, .nb-tablet__glass { left: calc(3 * var(--d)); top: calc(3 * var(--d)); width: calc(1250 * var(--d)); height: calc(890 * var(--d)); border-radius: calc(68 * var(--d)); }
+.nb-tablet__bezel { background: var(--dev-ipad-bezel); }
+.nb-tablet__screen { left: calc(31 * var(--d)); top: calc(31 * var(--d)); width: calc(1194 * var(--d)); height: calc(834 * var(--d)); border-radius: calc(26 * var(--d)); overflow: hidden; background: var(--nawy-white); }
+.nb-tablet__screen > img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.nb-tablet__cam { left: calc(623.5 * var(--d)); top: calc(12.5 * var(--d)); width: calc(9 * var(--d)); height: calc(9 * var(--d)); }
+.nb-tablet__glass {
+  mix-blend-mode: screen;
+  background: linear-gradient(151.9deg, transparent 42.857%, color-mix(in srgb, var(--nawy-white) 9%, transparent) 50%, transparent 57.143%);
+}
+
+/* ---------- 8. MOTION HELPERS -------------------------------- */
+.nb-bar { transform-origin: left center; }
+[dir="rtl"] .nb-bar { transform-origin: right center; }
+
+/* ---------- 9. EDITOR / STUDIO ------------------------------- */
+.nb-boards { display: block; }
+

@@ -64,13 +64,6 @@
   .nb-stage > .nb-at.nb-glass.nb-pill { width: fit-content; }
 }
 @container nbboard (max-width: 767px) {
-  .nb-stage > .nb-at.nb-story-card, .nb-stage > .nb-at.nb-option { padding: var(--space-6); border-radius: var(--nb-m-radius); }
-  .nb-option__body { position: static; margin-top: var(--space-4); }
-  .nb-shift__row { gap: var(--space-3); }
-  .nb-shift__row > span { font-size: var(--nb-m-stat); }
-  .nb-shift__row > span[aria-hidden] { font-size: var(--nb-m-title); }
-}
-@container nbboard (max-width: 767px) {
   .nb-panel { border-radius: var(--nb-m-radius); }
 }
 @container nbboard (max-width: 767px) {
@@ -90,4 +83,8 @@
 }
 @container nbboard (max-width: 767px) {
   .nb-stage > .nb-at.nb-m-display { font-size: var(--nb-m-display); }
+}
+@container nbboard (max-width: 767px) {
+  .nb-stage > .nb-at.nb-logo--start img { height: var(--space-8) !important; width: auto !important; }
+  .nb-stage > .nb-at.nb-end { text-align: start; }
 }

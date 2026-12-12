@@ -230,19 +230,6 @@
 /* ---- 08 ---- */
 .nb-outcome { border-inline-start: 1px solid var(--nb-on-dark-rule); padding-inline-start: calc(40 * var(--u)); }
 
-/* ---- Reasoning boards ---- */
-.nb-story-card {
-  background: var(--nb-surface); border-radius: var(--r-28); box-shadow: var(--sh-card);
-  padding: calc(40 * var(--u));
-}
-.nb-story-card--dark { background: var(--nb-pill-dark); box-shadow: none; border: 1px solid var(--nb-pill-dark-edge); }
-.nb-option {
-  background: var(--nb-surface); border: 1px solid var(--nb-line); border-radius: var(--r-28);
-  padding: calc(48 * var(--u));
-}
-.nb-option--on { background: var(--nb-strong); border-color: var(--nb-strong); box-shadow: var(--sh-card); }
-.nb-option__body { position: absolute; inset-inline: calc(48 * var(--u)); bottom: calc(48 * var(--u)); }
-.nb-shift__row { display: flex; align-items: baseline; gap: calc(24 * var(--u)); margin-top: calc(16 * var(--u)); white-space: nowrap; }
 /* Phones: the copy runs over the photo, so a light wash keeps it readable. */
 .nb-ov-scrim-light { background: color-mix(in srgb, var(--nb-tint) var(--a-75), transparent); }
 .nb-ov-scrim-dark { background: color-mix(in srgb, var(--nb-strong) var(--a-75), transparent); }
@@ -253,3 +240,4 @@
 [dir="rtl"] .nb-stage .nb-serif { letter-spacing: normal; }
 /* Drawn connectors follow the pills when the board mirrors. */
 [dir="rtl"] .nb-flip-rtl { transform: scaleX(-1); }
+.nb-logo--start { justify-content: flex-start; }

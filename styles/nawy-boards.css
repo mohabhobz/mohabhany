@@ -108,7 +108,7 @@
   --nb-font-serif: var(--font-instrument-serif), Georgia, serif;
   --nb-w-light: 300; --nb-w-regular: 400; --nb-w-medium: 500; --nb-w-semibold: 600;
   --nb-lh-normal: 1.5;   /* Poppins' own line height: (1050 + 350 + 100) / 1000 */
-  --nb-lh-tight: 1;  --nb-lh-display: 1.1; --nb-lh-title: 1.15; --nb-lh-poster: 1.05;
+  --nb-lh-tight: 1;  --nb-lh-display: 1.1; --nb-lh-title: 1.15; --nb-lh-poster: 1.05; --nb-lh-cover: 1.08;
   --nb-lh-body: 1.6; --nb-lh-copy: 1.5;    --nb-lh-chip: 1.4;
   /* Letter spacing is −2% of the size on headings, −4% on the giant
      numerals. Applied as em so it follows the size wherever it is. */
@@ -260,6 +260,7 @@
 .nb-lh-1  { line-height: var(--nb-lh-tight); }
 .nb-lh-11 { line-height: var(--nb-lh-display); }
 .nb-lh-115{ line-height: var(--nb-lh-title); }
+.nb-lh-108{ line-height: var(--nb-lh-cover); }
 .nb-lh-14 { line-height: var(--nb-lh-chip); }
 .nb-lh-15 { line-height: var(--nb-lh-copy); }
 .nb-lh-16 { line-height: var(--nb-lh-body); }

@@ -9,6 +9,37 @@ import type React from "react";
 import { At, Bar, Board, CountUp, Fig, Header, Laptop, Phone, Tablet, asset, type Heading } from "./kit";
 import { Ico, u } from "./parts";
 
+/* ---------- 01 · Cover ---------- */
+export type D01 = { kicker: string; heading: Heading };
+export const d01: D01 = {
+  kicker: "Case study · Mobile web, iOS & Android",
+  heading: ["One home search,", "built for the phone first."],
+};
+export function B01({ d }: { d: D01 }) {
+  return (
+    <Board h={1320} bg="var(--nb-strong)" label={d.heading.join(" ")}>
+      <At x={-420} y={-520} w={1100} h={1100} rise={false} desk>
+        <img className="nb-img" src={asset("01-ellipse-a.svg")} alt="" />
+      </At>
+      <At x={1180} y={520} w={1300} h={1300} rise={false} desk>
+        <img className="nb-img" src={asset("01-ellipse-b.svg")} alt="" />
+      </At>
+      <At x={120} y={96} w={320} i={0} className="nb-logo nb-logo--start" style={{ gap: u(8) }}>
+        <img src={asset("logo-mark.svg")} alt="" style={{ width: u(47.379), height: u(43.155) }} />
+        <img src={asset("logo-word-white.svg")} alt="Nawy" style={{ width: u(139.896), height: u(43.733) }} />
+      </At>
+      <At x={1220} y={104} w={580} as="p" i={1} className="fs-18 nb-muted nb-lh-n nb-end nb-m-small">{d.kicker}</At>
+      <At x={120} y={230} as="h2" i={2} className="nb-display fs-96 nb-lh-108 nb-nowrap nb-m-display">
+        <span className="nb-white">{d.heading[0]}</span><span className="nb-teal">{d.heading[1]}</span>
+      </At>
+      <Fig x={133} y={354} fw={1696} fh={1108} i={3}>
+        <At x={0} y={148} w={1213} rise={false}><Laptop src={asset("01-laptop-screen.webp")} alt="Nawy website home page on desktop" /></At>
+        <At x={1161.91} y={3.75} w={526.488} rise={false}><Phone src={asset("01-phone-screen.webp")} alt="Nawy mobile website home page" /></At>
+      </Fig>
+    </Board>
+  );
+}
+
 /* ---------- 02 · The problem ---------- */
 export type D02 = {
   eyebrow: string; heading: Heading; lead: string;

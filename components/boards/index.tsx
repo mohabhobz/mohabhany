@@ -11,27 +11,22 @@ import type { ComponentType } from "react";
 import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
-import * as T from "./nawy-story";
 
 type Entry = { label: string; C: ComponentType<{ d: never }>; d: unknown };
 const e = <D,>(label: string, C: ComponentType<{ d: D }>, d: D): Entry =>
   ({ label, C: C as ComponentType<{ d: never }>, d });
 
 export const BOARDS: Record<string, Entry> = {
+  "nawy-cover":       e("Nawy · Cover", J.B01, J.d01),
   "nawy-problem":     e("Nawy · The problem", J.B02, J.d02),
   "nawy-arrive":      e("Nawy · How buyers arrive", J.B02c, J.d02c),
   "nawy-sofa":        e("Nawy · Scene: the sofa", J.B02b, J.d02b),
-  "nawy-research":    e("Nawy · Research", T.BQuote, T.dResearch),
   "nawy-search":      e("Nawy · Step 1, search", J.B03, J.d03),
   "nawy-switch":      e("Nawy · The switch", J.B03b, J.d03b),
-  "nawy-decision":    e("Nawy · The decision", T.BCompare, T.dDecision),
   "nawy-tablet":      e("Nawy · Tablet", J.B03c, J.d03c),
   "nawy-unit":        e("Nawy · Step 2, the unit", J.B04, J.d04),
   "nawy-gate":        e("Nawy · Scene: the gate", J.B04b, J.d04b),
-  "nawy-price":       e("Nawy · Price", T.BCompare, T.dPrice),
-  "nawy-filters":     e("Nawy · Filters", T.BPoints, T.dFilters),
   "nawy-call":        e("Nawy · Step 3, call", J.B05, J.d05),
-  "nawy-app":         e("Nawy · Why an app", T.BPoints, T.dApp),
   "nawy-coast":       e("Nawy · Sahel, the coast", S.B05b, S.d05b),
   "nawy-trust":       e("Nawy · Sahel, trust", S.B05c, S.d05c),
   "nawy-owner":       e("Nawy · Scene: owner on the coast", S.B05c2, S.d05c2),
@@ -44,7 +39,6 @@ export const BOARDS: Record<string, Entry> = {
   "nawy-stores":      e("Nawy · App stores", C.B07b, C.d07b),
   "nawy-posters":     e("Nawy · Brand posters", C.B07c, C.d07c),
   "nawy-outcome":     e("Nawy · Outcome", C.B08, C.d08),
-  "nawy-reflection":  e("Nawy · Reflection", T.BPoints, T.dReflection),
   "nawy-thanks":      e("Nawy · Thank you", C.B09, C.d09),
 };
 

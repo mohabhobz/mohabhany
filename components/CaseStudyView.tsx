@@ -64,20 +64,22 @@ export function CaseStudyView({
       <ProjectCover project={proj} editing={false} onChange={noop} onUpload={noUpload} />
 
       <div className="glass-sheet">
-        <article className="prose study-body">
-          <ProjectShell
-            project={proj}
-            studies={sibs}
-            currentSlug={doc.slug}
-            currentTitle={doc.title}
-            editing={false}
-            onRenameCurrent={noop}
-            onNavigate={goTo}
-            onUpload={noUpload}
-            onNotify={noop}
-          />
-
-          {doc.layout !== "boards" && (
+        {/* A boards study is the Figma slides and nothing else: the project
+            header block (name, intro, role, case-study list) belongs to the
+            old reading layout, so only the cover above stays. */}
+        {doc.layout !== "boards" && (
+          <article className="prose study-body">
+            <ProjectShell
+              project={proj}
+              studies={sibs}
+              currentSlug={doc.slug}
+              currentTitle={doc.title}
+              editing={false}
+              onRenameCurrent={noop}
+              onNavigate={goTo}
+              onUpload={noUpload}
+              onNotify={noop}
+            />
             <SectionsEditor
               key={doc.slug}
               sections={doc.sections}
@@ -85,12 +87,10 @@ export function CaseStudyView({
               editing={false}
               onUpload={noUpload}
             />
-          )}
-        </article>
+          </article>
+        )}
 
-        {/* A boards study is a run of full-width frames, like a Behance
-            case study. They sit under the project header, outside the
-            reading column, and the header and cover above are unchanged. */}
+        {/* The slides run full width, straight under the cover. */}
         {doc.layout === "boards" && (
           <div className="nb-run" key={doc.slug}>
             {doc.sections.flatMap((sec) => sec.rows.flatMap((row) => row.cells.flat()))

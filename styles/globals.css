@@ -549,9 +549,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* ---- Lightbox ---------------------------------------------------
    See components/ui/Lightbox.tsx for the two states. */
 .lb {
-  position: fixed; inset: 0; z-index: 100;
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-  backdrop-filter: blur(8px);
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: var(--viewer-stage);
   animation: lb-in var(--duration-base) var(--ease-out);
 }
 
@@ -592,15 +591,29 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   border-radius: 0;
 }
 
-.lb__close {
-  position: fixed; top: var(--space-6); inset-inline-end: var(--space-6);
-  width: 44px; height: 44px;
+/* ---- Viewer controls, one look for every case study ------------
+   components/ui/ViewerButton.tsx. Close sits top end, arrows at the
+   vertical middle; the same on desktop and phone. */
+.viewer-btn {
+  position: fixed; z-index: 2;
+  width: var(--viewer-btn); height: var(--viewer-btn);
   display: grid; place-items: center;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-line-strong);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  z-index: 2;
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--viewer-btn-bg); color: var(--viewer-btn-ink);
+  box-shadow: var(--viewer-btn-shadow);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.viewer-btn:hover { background: var(--viewer-btn-hover); }
+.viewer-btn:focus-visible { outline: 2px solid var(--viewer-btn-bg); outline-offset: 3px; }
+.viewer-btn--close { top: var(--space-6); inset-inline-end: var(--space-6); }
+.viewer-btn--prev, .viewer-btn--next { top: 50%; transform: translateY(-50%); }
+.viewer-btn--prev { left: var(--space-6); }
+.viewer-btn--next { right: var(--space-6); }
+/* On a phone the viewer is one step: the close button only. */
+@media (max-width: 767px) {
+  .viewer-btn--close { top: var(--space-4); inset-inline-end: var(--space-4); }
+  .viewer-btn--prev, .viewer-btn--next { display: none; }
 }
 
 .lb__hint {
@@ -608,8 +621,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transform: translateX(-50%);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--viewer-btn-bg) 12%, transparent);
+  color: var(--viewer-btn-bg);
   z-index: 2;
   pointer-events: none;
 }

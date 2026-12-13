@@ -15,6 +15,7 @@ import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
 import * as H from "./hissatech";
+import { ViewerButton } from "@/components/ui/ViewerButton";
 
 type Entry = { label: string; C: ComponentType<{ d: never }>; d: unknown };
 const e = <D,>(label: string, C: ComponentType<{ d: D }>, d: D): Entry =>
@@ -92,13 +93,6 @@ export function BoardView({ variant, data }: { variant: string; data?: Record<st
    --------------------------------------------------------------- */
 type BoardBlock = { id: string; variant: string; data?: Record<string, unknown> };
 
-const Chevron = ({ flip }: { flip?: boolean }) => (
-  <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"
-       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
-       style={flip ? { transform: "scaleX(-1)" } : undefined}>
-    <path d="M2 2l6 6-6 6" />
-  </svg>
-);
 
 export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
   const [at, setAt] = useState<number | null>(null);
@@ -195,17 +189,12 @@ export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
             </div>
           </div>
           {!full && at > 0 && (
-            <button className="nb-viewer__nav nb-viewer__nav--prev" onClick={() => go(-1)} aria-label="Previous slide"><Chevron flip /></button>
+            <ViewerButton kind="prev" label="Previous slide" onClick={() => go(-1)} className="nb-viewer__nav" />
           )}
           {!full && at < last && (
-            <button className="nb-viewer__nav nb-viewer__nav--next" onClick={() => go(1)} aria-label="Next slide"><Chevron /></button>
+            <ViewerButton kind="next" label="Next slide" onClick={() => go(1)} className="nb-viewer__nav" />
           )}
-          <button ref={closeRef} onClick={close} aria-label="Close viewer" className="nb-viewer__close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <ViewerButton ref={closeRef} kind="close" label="Close viewer" onClick={close} />
         </div>,
         document.body,
       )}

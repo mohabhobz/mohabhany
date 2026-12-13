@@ -283,7 +283,7 @@
 .nb-zoomable:focus-visible { outline: var(--focus-ring-width) solid var(--nb-teal); outline-offset: calc(-1 * var(--space-1)); }
 .nb-viewer {
   position: fixed; inset: 0; z-index: var(--z-modal);
-  background: color-mix(in srgb, var(--nb-zoom-stage) var(--a-90), transparent);
+  background: var(--viewer-stage);
   animation: lb-in var(--duration-base) var(--ease-out);
 }
 .nb-viewer__stage {
@@ -299,32 +299,13 @@
 /* FULL: the window's width, scrolled. */
 .nb-viewer[data-full] .nb-viewer__stage { overflow-y: auto; place-items: start center; }
 .nb-viewer[data-full] .nb-viewer__slide { width: 100vw; cursor: zoom-out; }
-.nb-viewer__nav, .nb-viewer__close {
-  position: fixed; display: grid; place-items: center;
-  width: var(--nb-viewer-btn); height: var(--nb-viewer-btn);
-  border: 0; border-radius: var(--radius-pill);
-  background: var(--nb-viewer-btn-bg); color: var(--nb-viewer-btn-ink);
-  cursor: pointer; z-index: 1;
-  box-shadow: var(--sh-chip);
-  transition: background var(--duration-fast) var(--ease-out);
-}
-.nb-viewer__nav:hover, .nb-viewer__close:hover { background: var(--nb-viewer-btn-hover); }
-.nb-viewer__nav:focus-visible, .nb-viewer__close:focus-visible { outline: var(--focus-ring-width) solid var(--nb-teal); outline-offset: var(--space-1); }
-.nb-viewer__nav { top: 50%; transform: translateY(-50%); }
-.nb-viewer__nav--prev { left: var(--space-6); }
-.nb-viewer__nav--next { right: var(--space-6); }
-.nb-viewer__close { top: var(--space-6); right: var(--space-6); background: transparent; color: var(--nb-white-ink); box-shadow: none; }
-.nb-viewer__close:hover { background: color-mix(in srgb, var(--nawy-white) var(--a-20), transparent); }
+/* Buttons: the shared .viewer-btn (globals.css). Only placement here. */
 /* On a phone there is one step: the slide opens at the screen's full
    width and scrolls. No arrows, no second zoom, only the close button. */
 @media (max-width: 767px) {
   .nb-viewer__nav { display: none; }
   .nb-viewer__stage { overflow-y: auto; place-items: start center; }
   .nb-viewer__slide, .nb-viewer[data-full] .nb-viewer__slide { width: 100vw; cursor: auto; }
-  .nb-viewer__close, .nb-viewer__close:hover {
-    top: var(--space-4); right: auto; inset-inline-end: var(--space-4);
-    background: var(--nb-viewer-btn-bg); color: var(--nb-viewer-btn-ink); box-shadow: var(--sh-chip);
-  }
 }
 
 /* ---- 06 connectors, drawn as paths ---- */

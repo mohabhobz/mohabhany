@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewerButton } from "@/components/ui/ViewerButton";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 type Shot = { src: string; alt: string };
@@ -77,17 +78,7 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
           />
         </div>
 
-        <button
-          ref={closeRef}
-          onClick={close}
-          aria-label="Close preview"
-          className="lb__close"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
+        <ViewerButton ref={closeRef} kind="close" label="Close preview" onClick={close} />
 
         <span className="t-label lb__hint">
           {zoomed

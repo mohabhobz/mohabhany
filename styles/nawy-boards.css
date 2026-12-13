@@ -151,6 +151,7 @@
   --nb-m-stat:      3.5rem;
   --nb-m-giant:     5rem;
   --nb-m-radius:    1.25rem;
+  --nb-m-bar-scale: 1.25%;              /* a chart bar on a phone: its percentage x this, of the row */
 }
 
 /* ---------- 3. SCALED TOKENS --------------------------------
@@ -180,6 +181,9 @@
   /* blur. Named by the Figma value. Figma's background blur reads about
      twice as strong as CSS blur() at the same number (checked against the
      exported frames), so each token is the Figma value doubled. */
+  /* Behind every glass card. Never under 24px, so a phone, where the
+     board unit is small, still gets a real frosted look. */
+  --nb-glass-blur: max(calc(60 * var(--u)), 24px);
   --blur-12: calc(24 * var(--u)); --blur-14: calc(28 * var(--u)); --blur-15: calc(30 * var(--u)); --blur-40: calc(80 * var(--u));
 
   /* shadows */
@@ -329,8 +333,8 @@
 .nb-icon-tile--navy { width: calc(68 * var(--u)); height: calc(68 * var(--u)); background: var(--nb-strong); }
 
 .nb-glass {
-  backdrop-filter: blur(var(--blur-15));
-  -webkit-backdrop-filter: blur(var(--blur-15));
+  backdrop-filter: blur(var(--nb-glass-blur));
+  -webkit-backdrop-filter: blur(var(--nb-glass-blur));
   background: var(--nb-glass-chip);
   border: calc(1.5 * var(--u)) solid var(--nb-glass-edge-3);
   border-radius: var(--r-24);

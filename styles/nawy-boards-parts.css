@@ -126,29 +126,40 @@
 .nb-ov-right { background: linear-gradient(to right,
   color-mix(in srgb, var(--nawy-navy) var(--a-90), transparent),
   transparent 62.019%); }
-.nb-road { inset: 0 0 0 auto; width: calc(1360 / 1920 * 100%); }
-[dir="rtl"] .nb-road { inset: 0 auto 0 0; }
+/* A light wash on the text side, so navy copy reads on a bright film.
+   It sits in the film's nb-flip-rtl layer, which turns it round in Arabic. */
+.nb-ov-left-light { background: linear-gradient(to right,
+  color-mix(in srgb, var(--nawy-tint) var(--a-90), transparent),
+  color-mix(in srgb, var(--nawy-tint) var(--a-50), transparent) 35%,
+  transparent 55%); }
+/* The road photo covers the whole board, under the shades. */
+.nb-road { inset: 0; }
+
+/* The side shades follow the text: in Arabic it starts on the right, so
+   they turn round with it, and the photo's edge stays under the shade. */
+[dir="rtl"] :is(.nb-ov-left-deep, .nb-ov-left, .nb-ov-right) { transform: scaleX(-1); }
 
 .nb-glass--dark  {
   background: var(--nb-glass-dark); border: 1px solid var(--nb-glass-dark-edge);
   box-shadow: var(--sh-glass-deep); overflow: hidden;
 }
 .nb-glass--frost {
-  backdrop-filter: blur(var(--blur-14)); -webkit-backdrop-filter: blur(var(--blur-14));
+  backdrop-filter: blur(var(--nb-glass-blur)); -webkit-backdrop-filter: blur(var(--nb-glass-blur));
   background: var(--nb-glass-light);
   border: 1px solid var(--nb-glass-edge);
   box-shadow: var(--sh-glass-soft); overflow: hidden;
   background: color-mix(in srgb, var(--nawy-white) var(--a-72), transparent);
 }
-.nb-glass--deep  { box-shadow: var(--sh-glass-deep); backdrop-filter: blur(var(--blur-15)); -webkit-backdrop-filter: blur(var(--blur-15)); }
+.nb-glass--deep  { box-shadow: var(--sh-glass-deep); backdrop-filter: blur(var(--nb-glass-blur)); -webkit-backdrop-filter: blur(var(--nb-glass-blur)); }
 .nb-glass--soft  { box-shadow: var(--sh-glass-soft); }
-.nb-glass--night { background: var(--nb-glass-night); border: 1px solid var(--nb-glass-night-edge); box-shadow: var(--sh-glass-night); backdrop-filter: blur(var(--blur-14)); -webkit-backdrop-filter: blur(var(--blur-14)); overflow: hidden; }
+.nb-glass--night { background: var(--nb-glass-night); border: 1px solid var(--nb-glass-night-edge); box-shadow: var(--sh-glass-night); backdrop-filter: blur(var(--nb-glass-blur)); -webkit-backdrop-filter: blur(var(--nb-glass-blur)); overflow: hidden; }
 .nb-tile { padding: calc(27 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; }
 .nb-tile--plain { padding-top: calc(31 * var(--u)); }
 .nb-facts__item { position: absolute; top: calc(35 * var(--u)); }
 .nb-facts__rule { position: absolute; top: calc(39 * var(--u)); width: 1px; height: calc(110 * var(--u)); background: color-mix(in srgb, var(--nawy-white) var(--a-20), transparent); }
+.nb-glass--frost .nb-facts__rule { background: var(--nb-line); }
 .nb-slab--blue { background: color-mix(in srgb, var(--nawy-blue) var(--a-75), transparent); backdrop-filter: blur(var(--blur-15)); -webkit-backdrop-filter: blur(var(--blur-15)); border-radius: var(--r-32); padding: calc(56 * var(--u)); box-shadow: var(--sh-slab); }
-.nb-stat-chip { padding: calc(21 * var(--u)) calc(31 * var(--u)); display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
+.nb-stat-chip { padding: calc(28 * var(--u)) calc(32 * var(--u)); display: flex; flex-direction: column; gap: calc(8 * var(--u)); width: max-content; }
 .nb-photo { border-radius: var(--r-32); overflow: hidden; box-shadow: var(--sh-photo); }
 .nb-track-none { letter-spacing: normal; }
 
@@ -238,7 +249,8 @@
    because letter-spacing breaks the joins between Arabic letters. */
 [dir="rtl"] .nb-stage { --nb-font: var(--font-poppins), var(--font-arabic), sans-serif; --nb-track-heading: normal; --nb-track-giant: normal; }
 [dir="rtl"] .nb-stage .nb-serif { letter-spacing: normal; }
-/* Drawn connectors follow the pills when the board mirrors. */
+/* Drawn connectors follow the pills when the board mirrors; the owner film
+   turns round too, so the person stays clear of the Arabic copy. */
 [dir="rtl"] .nb-flip-rtl { transform: scaleX(-1); }
 .nb-logo--start { justify-content: flex-start; }
 
@@ -303,9 +315,16 @@
 .nb-viewer__nav--next { right: var(--space-6); }
 .nb-viewer__close { top: var(--space-6); right: var(--space-6); background: transparent; color: var(--nb-white-ink); box-shadow: none; }
 .nb-viewer__close:hover { background: color-mix(in srgb, var(--nawy-white) var(--a-20), transparent); }
+/* On a phone there is one step: the slide opens at the screen's full
+   width and scrolls. No arrows, no second zoom, only the close button. */
 @media (max-width: 767px) {
-  .nb-viewer { --nb-viewer-gutter: 0px; }
-  .nb-viewer__nav { top: auto; bottom: var(--space-6); transform: none; }
+  .nb-viewer__nav { display: none; }
+  .nb-viewer__stage { overflow-y: auto; place-items: start center; }
+  .nb-viewer__slide, .nb-viewer[data-full] .nb-viewer__slide { width: 100vw; cursor: auto; }
+  .nb-viewer__close, .nb-viewer__close:hover {
+    top: var(--space-4); right: auto; inset-inline-end: var(--space-4);
+    background: var(--nb-viewer-btn-bg); color: var(--nb-viewer-btn-ink); box-shadow: var(--sh-chip);
+  }
 }
 
 /* ---- 06 connectors, drawn as paths ---- */

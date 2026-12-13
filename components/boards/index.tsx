@@ -14,6 +14,7 @@ import { LazyContext } from "./kit";
 import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
+import * as H from "./hissatech";
 
 type Entry = { label: string; C: ComponentType<{ d: never }>; d: unknown };
 const e = <D,>(label: string, C: ComponentType<{ d: D }>, d: D): Entry =>
@@ -43,6 +44,19 @@ export const BOARDS: Record<string, Entry> = {
   "nawy-posters":     e("Nawy · Brand posters", C.B07c, C.d07c),
   "nawy-outcome":     e("Nawy · Outcome", C.B08, C.d08),
   "nawy-thanks":      e("Nawy · Thank you", C.B09, C.d09),
+  "hissatech-cover":    e("Hissatech · Cover", H.B01, H.d01),
+  "hissatech-problem":  e("Hissatech · The problem", H.B02, H.d02),
+  "hissatech-arrive":   e("Hissatech · How visitors arrive", H.B03, H.d03),
+  "hissatech-before":   e("Hissatech · Before and after", H.B04, H.d04),
+  "hissatech-sum":      e("Hissatech · The arithmetic", H.B05, H.d05),
+  "hissatech-share":    e("Hissatech · How a share is made", H.B06, H.d06),
+  "hissatech-calc":     e("Hissatech · The calculator", H.B07, H.d07),
+  "hissatech-trust":    e("Hissatech · Trust you can check", H.B08, H.d08),
+  "hissatech-arabic":   e("Hissatech · Arabic first", H.B09, H.d09),
+  "hissatech-flow":     e("Hissatech · User flow", H.B10, H.d10),
+  "hissatech-visual":   e("Hissatech · Visual language", H.B11, H.d11),
+  "hissatech-outcome":  e("Hissatech · Outcome", H.B12, H.d12),
+  "hissatech-thanks":   e("Hissatech · Thank you", H.B13, H.d13),
 };
 
 /** Objects merge key by key. Arrays merge item by item, so a translation
@@ -142,6 +156,9 @@ export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
   useEffect(() => { if (at != null) closeRef.current?.focus(); }, [at == null]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { stageRef.current?.scrollTo({ top: 0 }); }, [at, full]);
 
+  /* On a phone the viewer has one step (see the viewer CSS): no second
+     zoom and no swiping between slides. */
+  const phone = () => window.matchMedia("(max-width: 767px)").matches;
   const b = at == null ? null : blocks[at];
   return (
     <>
@@ -169,11 +186,11 @@ export function BoardRun({ blocks }: { blocks: BoardBlock[] }) {
                onTouchStart={(e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY }; }}
                onTouchEnd={(e) => {
                  const s = touch.current; touch.current = null;
-                 if (!s || full) return;
+                 if (!s || full || phone()) return;
                  const t = e.changedTouches[0]; const dx = t.clientX - s.x; const dy = t.clientY - s.y;
                  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
                }}>
-            <div key={b.id} className="nb-viewer__slide" onClick={() => setFull((f) => !f)}>
+            <div key={b.id} className="nb-viewer__slide" onClick={() => { if (!phone()) setFull((f) => !f); }}>
               <BoardView variant={b.variant} data={b.data} />
             </div>
           </div>

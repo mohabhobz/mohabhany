@@ -21,23 +21,24 @@ export const d05b: D05b = {
 };
 export function B05b({ d }: { d: D05b }) {
   return (
-    <Board h={1400} bg="var(--nb-strong)" label={d.eyebrow}>
+    <Board h={1150} bg="var(--nb-strong)" label={d.eyebrow}>
       <div className="nb-layer" aria-hidden="true">
         <Loop name="05b-aerial-loop" />
         <div className="nb-layer nb-ov-left-deep" />
         <div className="nb-layer nb-ov-top" />
       </div>
-      <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} tone="dark" headingW={1080} headingClass="nb-track-none" leadClass="nb-muted" />
-      <Fig x={1142} y={410} fw={621} fh={1098} i={3} className="nb-fig--bleed">
+      <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} tone="dark" headingW={1080} headingClass="nb-track-none" leadClass="nb-muted"
+              leadX={120} leadY={330} leadW={900} />
+      <Fig x={1142} y={190} fw={621} fh={1098} i={3} className="nb-fig--bleed">
         <At x={60.93} y={26.168} w={500} rise={false} className="nb-shadow-deep">
           <div style={{ transform: "rotate(6.82deg)" }}><Phone src={asset("05b-phone-screen.webp")} alt="The Sahel Map in the app" /></div>
         </At>
       </Fig>
-      <At x={120} y={1080} w={1000} h={190} i={4} className="nb-glass nb-glass--dark nb-facts">
+      <At x={120} y={850} w={1000} h={190} i={4} className="nb-glass nb-glass--frost nb-facts">
         {d.facts.map((f, i) => (
           <div key={i} className="nb-facts__item" style={{ insetInlineStart: u(39 + i * 320) }}>
-            <p className={`fs-48 nb-medium nb-lh-n nb-nowrap nb-m-title ${i === 0 ? "nb-teal" : "nb-white"}`}><CountUp value={f.value} /></p>
-            <p className="fs-17 nb-mist nb-lh-14 nb-m-small" style={{ marginTop: u(4), width: u(250) }}>{f.label}</p>
+            <p className={`fs-48 nb-medium nb-lh-n nb-nowrap nb-m-title ${i === 0 ? "nb-blue" : "nb-navy"}`}><CountUp value={f.value} /></p>
+            <p className="fs-17 nb-grey nb-lh-14 nb-m-small" style={{ marginTop: u(4), width: u(250) }}>{f.label}</p>
           </div>
         ))}
         <div className="nb-facts__rule" style={{ insetInlineStart: u(329) }} />
@@ -69,9 +70,6 @@ export function B05c({ d }: { d: D05c }) {
     <Board h={1300} bg="var(--nb-tint)" label={d.eyebrow}>
       <div className="nb-layer nb-m-media" aria-hidden="true" style={{ "--nb-m-focus": "60% 40%" } as React.CSSProperties}>
         <Loop name="05c-trust-loop" />
-        <div className="nb-layer nb-ov-top-light" />
-        <div className="nb-layer nb-mob nb-ov-scrim-light" />
-        <div className="nb-layer nb-ov-bottom" />
       </div>
       <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} headingW={1080} headingClass="nb-track-none" />
       {d.cards.map((c, i) => (
@@ -96,21 +94,17 @@ export const d05c2: D05c2 = {
 };
 export function B05c2({ d }: { d: D05c2 }) {
   return (
-    <Board h={1200} bg="var(--nb-strong)" label={d.eyebrow}>
-      <div className="nb-layer nb-m-media" aria-hidden="true" style={{ "--nb-m-focus": "72% 50%" } as React.CSSProperties}>
+    <Board h={1200} bg="var(--nb-tint)" label={d.eyebrow}>
+      <div className="nb-layer nb-m-media nb-flip-rtl" aria-hidden="true" style={{ "--nb-m-focus": "72% 50%" } as React.CSSProperties}>
         <Loop name="05c2-owner-loop" />
-        <div className="nb-layer nb-ov-right" />
+        <div className="nb-layer nb-desk nb-ov-left-light" />
       </div>
-      <At x={120} y={265} w={640} h={560} i={0} className="nb-slab nb-slab--blue">
-        <p className="nb-eyebrow nb-teal nb-m-small">{d.eyebrow}</p>
-        <h2 className="nb-display fs-56 nb-white nb-m-display" style={{ marginTop: u(13), width: u(540), letterSpacing: "normal" }}>
-          <span>{d.heading[0]}</span><span>{d.heading[1]}</span>
-        </h2>
-        <p className="fs-21 nb-tint2 nb-lh-16 nb-m-body" style={{ marginTop: u(70.8), width: u(520) }}>{d.lead}</p>
-      </At>
-      <At x={120} y={865} w={360} h={110} i={1} className="nb-glass nb-glass--dark nb-stat-chip">
-        <p className="fs-36 nb-medium nb-white nb-lh-n nb-m-title"><CountUp value={d.stat} /></p>
-        <p className="fs-16 nb-mist nb-lh-n nb-nowrap nb-m-small">{d.statLabel}</p>
+      {/* The same heading and copy as the other boards, straight on the film. */}
+      <Header eyebrow={d.eyebrow} heading={d.heading} lead={d.lead} top={265} headingW={700} headingClass="nb-track-none"
+              leadX={120} leadY={480} leadW={600} />
+      <At x={120} y={720} i={3} className="nb-glass nb-glass--frost nb-stat-chip">
+        <p className="fs-36 nb-medium nb-navy nb-lh-n nb-m-title"><CountUp value={d.stat} /></p>
+        <p className="fs-16 nb-grey nb-lh-n nb-nowrap nb-m-small">{d.statLabel}</p>
       </At>
     </Board>
   );

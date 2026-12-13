@@ -56,6 +56,52 @@ export function pos(x: number, y: number, w?: number, h?: number): Vars {
 }
 
 /* ---------------------------------------------------------------
+   ARRIVAL WATCH. One scroll check for every item waiting to arrive: an
+   item arrives once its top (plus `amount` of its height) is above the
+   trigger line, 10% up from the bottom of the window, and stays arrived.
+   Unlike an IntersectionObserver, an item the page jumped past (a fast
+   flick, a reload half way down, the viewer opening on a later slide)
+   counts as arrived instead of staying hidden for ever. Scrolls of any
+   element are caught (capture), so the slide viewer works too.
+   --------------------------------------------------------------- */
+type Waiting = { el: Element; amount: number; fire: () => void };
+const waiting = new Set<Waiting>();
+let queued = false;
+function checkArrivals() {
+  queued = false;
+  const line = window.innerHeight * (1 - BOARD.line);
+  for (const w of waiting) {
+    const r = w.el.getBoundingClientRect();
+    if (r.top + r.height * w.amount <= line) { waiting.delete(w); w.fire(); }
+  }
+  if (!waiting.size) {
+    document.removeEventListener("scroll", queueCheck, { capture: true });
+    window.removeEventListener("resize", queueCheck);
+  }
+}
+function queueCheck() { if (!queued) { queued = true; requestAnimationFrame(checkArrivals); } }
+export function watchArrival(el: Element, fire: () => void, amount = 0) {
+  const w = { el, amount, fire };
+  if (!waiting.size) {
+    document.addEventListener("scroll", queueCheck, { capture: true, passive: true });
+    window.addEventListener("resize", queueCheck, { passive: true });
+  }
+  waiting.add(w);
+  queueCheck();
+  return () => { waiting.delete(w); };
+}
+/** True once the element has arrived (see watchArrival). */
+export function useSeen(ref: React.RefObject<Element | null>, amount = 0) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    return watchArrival(el, () => setSeen(true), amount);
+  }, [ref, amount, seen]);
+  return seen;
+}
+
+/* ---------------------------------------------------------------
    BOARD — the stage. One Figma frame, 1920 wide, `h` tall.
    --------------------------------------------------------------- */
 export function Board({ h, bg, children, label }: {
@@ -69,11 +115,8 @@ export function Board({ h, bg, children, label }: {
     const root = ref.current;
     if (!root) return;
     const items = root.querySelectorAll<HTMLElement>(".nb-icon-tile, .nb-appicon, .nb-pop, .nb-wipe");
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); }
-    }, { rootMargin: BOARD.margin });
-    items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const stops = Array.from(items, (el) => watchArrival(el, () => el.setAttribute("data-in", "")));
+    return () => stops.forEach((stop) => stop());
   }, []);
   return (
     <section ref={ref} className="nb nb-board" aria-label={label}>
@@ -135,7 +178,7 @@ type AtProps = {
    would never arrive. */
 function useArrival(i: number) {
   const mark = useRef<HTMLSpanElement>(null);
-  const seen = useInView(mark, { once: true, amount: "some", margin: BOARD.margin });
+  const seen = useSeen(mark);
   return {
     mark,
     motionProps: {
@@ -287,7 +330,7 @@ export function CountUp({ value, className, play, delay = 0, duration = BOARD.co
   play?: boolean; delay?: number; duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.5, margin: BOARD.margin });
+  const seen = useSeen(ref, 0.5);
   const inView = play ?? seen;
   const reduce = useReduced();
   const m = value.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/s);
@@ -308,7 +351,7 @@ export function CountUp({ value, className, play, delay = 0, duration = BOARD.co
 
   /* The final value is what a screen reader hears, never the count. */
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} dir="auto">
       <span aria-hidden="true">{shown}</span>
       <span className="sr-only">{value}</span>
     </span>
@@ -318,14 +361,16 @@ export function CountUp({ value, className, play, delay = 0, duration = BOARD.co
 /** A bar that fills from the inline start. */
 export function Bar({ className = "", style, i = 0 }: { className?: string; style?: CSSProperties; i?: number }) {
   const reduce = useReduced();
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useSeen(ref, 0.5);
   if (reduce) return <div className={`nb-bar ${className}`} style={style} />;
   return (
     <motion.div
+      ref={ref}
       className={`nb-bar ${className}`}
       style={style}
       initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.5, margin: BOARD.margin }}
+      animate={{ scaleX: seen ? 1 : 0 }}
       transition={{ duration: BOARD.count, ease: EASE_OUT, delay: i * BOARD.stagger }}
     />
   );
@@ -334,15 +379,17 @@ export function Bar({ className = "", style, i = 0 }: { className?: string; styl
 /** An SVG path that draws itself. Same props as <path>. */
 export function DrawPath({ i = 0, ...p }: React.SVGProps<SVGPathElement> & { i?: number }) {
   const reduce = useReduced();
+  const ref = useRef<SVGPathElement>(null);
+  const seen = useSeen(ref, 0.3);
   if (reduce) return <path {...p} />;
   const { d, stroke, strokeWidth, strokeLinecap, strokeLinejoin, fill } = p;
   return (
     <motion.path
+      ref={ref}
       d={d} stroke={stroke} strokeWidth={strokeWidth} strokeLinecap={strokeLinecap}
       strokeLinejoin={strokeLinejoin} fill={fill}
       initial={{ pathLength: 0, opacity: 0 }}
-      whileInView={{ pathLength: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3, margin: BOARD.margin }}
+      animate={seen ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
       transition={{ duration: DURATION.slow, ease: EASE_OUT, delay: i * BOARD.stagger }}
     />
   );

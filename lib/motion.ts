@@ -54,6 +54,8 @@ export const BOARD = {
       bottom). Low enough that the last things on a slide play while the
       slide is still on screen, high enough not to play unseen. */
   margin: "0px 0px -10% 0px",
+  /** The arrival line, as a share of the window height up from the bottom. */
+  line: 0.1,
   /** How much of an item must be on screen before it starts. */
   amount: 0.15,
 } as const;

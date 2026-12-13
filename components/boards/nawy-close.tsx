@@ -4,9 +4,9 @@
    NAWY — flow, visual language, outcome (boards 06 to 09).
    ============================================================ */
 
-import { motion, useInView } from "motion/react";
+import { motion } from "motion/react";
 import { useRef } from "react";
-import { At, Board, CountUp, Fig, Header, Phone, asset, Img, pos, useReduced, type Heading, seq } from "./kit";
+import { At, Board, CountUp, Fig, Header, Phone, asset, Img, pos, useReduced, useSeen, type Heading, seq } from "./kit";
 import { u } from "./parts";
 import { BOARD, DURATION, EASE_OUT } from "@/lib/motion";
 
@@ -61,7 +61,7 @@ const FLOW_LINES = [
 ];
 function Connectors() {
   const ref = useRef<SVGSVGElement>(null);
-  const go = useInView(ref, { once: true, amount: 0.25, margin: BOARD.margin });
+  const go = useSeen(ref, 0.25);
   const reduce = useReduced();
   return (
     <svg ref={ref} viewBox="0 0 1920 1150" className="nb-layer nb-img nb-flip-rtl nb-flow-lines" aria-hidden="true" fill="none">
@@ -89,8 +89,13 @@ export function B06({ d }: { d: D06 }) {
       {/* Below 768 the diagram becomes the path it describes. */}
       <At x={120} y={400} className="nb-mob nb-flowsteps" as="div">
         <ol>
-          {FLOW_STEPS.map(([step, opts]) => (
+          {FLOW_STEPS.map(([step, opts], n) => (
             <li key={step}>
+              {n > 0 && (
+                <svg className="nb-flowsteps__arrow" viewBox="0 0 16 28" aria-hidden="true">
+                  <path d="M8 1v25M2 20l6 6 6-6" />
+                </svg>
+              )}
               <span className={`nb-flow nb-flow--${d.pills[step].tone}`}>{d.pills[step].label}</span>
               {opts.length > 0 && (
                 <span className="nb-flowsteps__opts">
@@ -157,7 +162,7 @@ const SWATCH_POS = [[1290, 1300], [1380, 1450], [1350, 1610], [1240, 1760], [330
 const SWATCH_FILL = ["var(--nawy-cloud)", "var(--nawy-steel)", "var(--nawy-grey)", "var(--nawy-blue)", "var(--nawy-teal)", "var(--nawy-navy)", "var(--nawy-orange)"];
 export function B07({ d }: { d: D07 }) {
   const donutRef = useRef<SVGSVGElement>(null);
-  const go = useInView(donutRef, { once: true, amount: 0.5, margin: BOARD.margin });
+  const go = useSeen(donutRef, 0.5);
   const reduce = useReduced();
   return (
     <Board h={2000} bg="var(--nb-page)" label={d.eyebrow}>

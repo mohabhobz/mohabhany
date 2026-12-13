@@ -28,9 +28,14 @@ const nextConfig: NextConfig = {
      land on the new page instead of a 404. Not permanent yet, so the old
      pages can come back if the merge is reverted. */
   async redirects() {
-    return ["nawy-launches", "nawy-mobile-app", "nawy-sahel-map"].map((slug) => ({
-      source: `/case-study/${slug}`,
-      destination: "/case-study/nawy",
+    const moved: [string, string][] = [
+      ["nawy-launches", "nawy"], ["nawy-mobile-app", "nawy"], ["nawy-sahel-map", "nawy"],
+      /* The Hissatech study became boards under a shorter address. */
+      ["hissatech-website", "hissatech"],
+    ];
+    return moved.map(([from, to]) => ({
+      source: `/case-study/${from}`,
+      destination: `/case-study/${to}`,
       permanent: false,
     }));
   },

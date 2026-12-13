@@ -185,7 +185,7 @@ export function B02b({ d }: { d: D02b }) {
       <Fig x={60} y={60} fw={1800} fh={1080} i={0} className="nb-fig--scene">
         <div className="nb-frame" style={{ borderRadius: "var(--r-48)" }}>
           <Img className="nb-crop" src={asset("02b-photo-sofa.webp")} alt="A buyer searching on the sofa"
-               style={{ left: u(-242), top: 0, width: u(1920), height: u(1080) }} />
+               style={{ inset: 0, width: "100%", height: "100%", objectPosition: "100% 50%" }} />
         </div>
         <At x={60} y={60} w={440} h={180} i={1} className="nb-glass nb-glass--card nb-searchcard">
           <div className="nb-searchcard__img">
@@ -268,12 +268,12 @@ export function B03b({ d }: { d: D03b }) {
         <p className="fs-20 nb-medium nb-grey nb-lh-n nb-nowrap nb-m-body">{d.chartLabel}</p>
         <p className="fs-18 nb-medium nb-muted nb-lh-n nb-m-small" style={{ marginTop: u(40) }}>{d.before}</p>
         <div className="nb-chart__row" style={{ marginTop: u(9) }}>
-          <Bar className="nb-chart__bar" style={{ width: u(406), background: "var(--nb-line)" }} />
+          <Bar className="nb-chart__bar" style={{ width: u(406), background: "var(--nb-line)", "--nb-bar-pct": parseFloat(d.beforeValue) } as React.CSSProperties} />
           <span className="fs-28 nb-semibold nb-muted nb-lh-n nb-m-title"><CountUp value={d.beforeValue} /></span>
         </div>
         <p className="fs-18 nb-medium nb-navy nb-lh-n nb-m-small" style={{ marginTop: u(30) }}>{d.after}</p>
         <div className="nb-chart__row" style={{ marginTop: u(9) }}>
-          <Bar className="nb-chart__bar" style={{ width: u(91), background: "var(--nb-teal)" }} i={2} />
+          <Bar className="nb-chart__bar" style={{ width: u(91), background: "var(--nb-teal)", "--nb-bar-pct": parseFloat(d.afterValue) } as React.CSSProperties} i={2} />
           <span className="fs-28 nb-semibold nb-navy nb-lh-n nb-m-title"><CountUp value={d.afterValue} /></span>
         </div>
       </At>

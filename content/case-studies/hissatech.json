@@ -1,0 +1,202 @@
+{
+ "slug": "hissatech",
+ "projectSlug": "hissatech",
+ "title": "Website",
+ "layout": "boards",
+ "seo": {
+  "title": "Hissatech: designing the website for fractional real estate",
+  "description": "How the Hissatech website was designed Arabic first to make a share of a building feel as concrete as a deed: a worked example, a return calculator, a page on how a share is made, and trust you can check by name."
+ },
+ "sections": [
+  {
+   "id": "s-boards",
+   "rows": [
+    {
+     "id": "r-hs-cover",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-cover",
+        "kind": "board",
+        "variant": "hissatech-cover",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-problem",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-problem",
+        "kind": "board",
+        "variant": "hissatech-problem",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-arrive",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-arrive",
+        "kind": "board",
+        "variant": "hissatech-arrive",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-before",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-before",
+        "kind": "board",
+        "variant": "hissatech-before",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-sum",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-sum",
+        "kind": "board",
+        "variant": "hissatech-sum",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-share",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-share",
+        "kind": "board",
+        "variant": "hissatech-share",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-calc",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-calc",
+        "kind": "board",
+        "variant": "hissatech-calc",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-trust",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-trust",
+        "kind": "board",
+        "variant": "hissatech-trust",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-arabic",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-arabic",
+        "kind": "board",
+        "variant": "hissatech-arabic",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-flow",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-flow",
+        "kind": "board",
+        "variant": "hissatech-flow",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-visual",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-visual",
+        "kind": "board",
+        "variant": "hissatech-visual",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-outcome",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-outcome",
+        "kind": "board",
+        "variant": "hissatech-outcome",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-hs-thanks",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-hs-thanks",
+        "kind": "board",
+        "variant": "hissatech-thanks",
+        "data": {}
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "status": "published",
+ "order": 0,
+ "updatedAt": "2026-12-13T07:00:00.000Z"
+}

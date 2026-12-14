@@ -1,0 +1,19 @@
+{
+  "slug": "metlife",
+  "name": "MetLife eServices",
+  "description": "A concept redesign of the MetLife Egypt member app, made in three days for a Cyshield hiring task. The live app hid the three things every visit needs, a covered place, the member card and an approval, behind nine equal menu buttons. The redesign puts them on Home, in English and Arabic. Concept work, not affiliated with or endorsed by MetLife.",
+  "slogan": "Medical insurance member app, Egypt",
+  "role": "Senior Product Designer",
+  "period": "3 days",
+  "card": {
+    "kind": "image",
+    "src": "/uploads/metlife-cs5/cover-v2-1920.webp"
+  },
+  "cover": {
+    "kind": "image",
+    "src": "/uploads/metlife-cs5/cover-v2-2560.webp",
+    "fit": "fit"
+  },
+  "sections": [],
+  "order": -1
+}

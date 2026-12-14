@@ -1,0 +1,358 @@
+/* ============================================================
+   METLIFE eSERVICES BOARDS
+   The MetLife study reuses the board kit (components/boards/kit.tsx,
+   styles/nawy-boards*.css) with the product's own type (Inter, Geist
+   Mono) and colour. Every value comes from the Figma story
+   (file emOgV9YHvyICVSzb3Ni1Pc, frame 227:636). Like the other
+   studies, the boards keep the brand palette in both site themes.
+   ============================================================ */
+
+/* ---------- 1. PRIMITIVES (Figma fills) ------------------------- */
+.ml {
+  --ml-deep:    #04142B;   /* cover top */
+  --ml-night:   #061A36;   /* dark boards, scrims */
+  --ml-navy:    #0B2E5C;   /* brand navy */
+  --ml-sea:     #0B4A8F;   /* 01c gradient end */
+  --ml-blue:    #0067BF;   /* brand blue */
+  --ml-glow:    #2E8BFF;   /* cover glow */
+  --ml-old:     #1F78C1;   /* the live app's buttons */
+  --ml-steel1:  #1C3456;   /* 11 card stage */
+  --ml-steel2:  #3E5878;
+  --ml-gold:    #E8B34A;   /* accent: plan badge only */
+  --ml-ink:     #0B1B33;   /* headings on light */
+  --ml-body:    #4A5B73;   /* body on light */
+  --ml-muted:   #7A8BA3;   /* labels on light */
+  --ml-line:    #E6EBF2;   /* strokes */
+  --ml-tint:    #EAF3FC;   /* icon squares, chips */
+  --ml-mist:    #F4F7FB;   /* light boards */
+  --ml-mist2:   #F4F8FD;   /* journey strip */
+  --ml-paper:   #F7FAFE;   /* 01c light half */
+  --ml-cloud:   #E2EDF9;   /* 01c light half end */
+  --ml-frost:   #F2F6FB;   /* 01b ground */
+  --ml-ice:     #E4EEF9;   /* 01b tile 5 end */
+  --ml-red:     #C93B3B;   /* error marks */
+  --ml-rose:    #FDECEC;   /* error tiles */
+  --ml-white:   #FFFFFF;
+  /* text on dark */
+  --ml-d-body:  #B9CCE4;
+  --ml-d-lead:  #C9DAF0;
+  --ml-d-sky:   #8FC1F0;
+  --ml-d-note:  #8FA6C4;
+  --ml-d-fine:  #7F9CC4;
+  --ml-d-eyebrow: #BFD6F2;
+  --ml-d-label: #8FB0D8;
+}
+
+/* ---------- 2. SEMANTIC TOKENS ---------------------------------- */
+.ml .nb {
+  --nb-font: var(--ml-sans);
+  --nb-track-heading: 0;
+  --nb-page: var(--ml-mist);
+  --nb-ink: var(--ml-ink);
+  --nb-zoom-stage: var(--ml-night);
+}
+.ml {
+  --ml-sans: var(--font-ml-inter), var(--font-arabic), system-ui, sans-serif;
+  --ml-mono: var(--font-ml-mono), var(--font-arabic), ui-monospace, monospace;
+
+  /* gradients */
+  --ml-g-brand: linear-gradient(135deg, var(--ml-blue), var(--ml-navy));
+  --ml-g-brand-v: linear-gradient(180deg, var(--ml-blue), var(--ml-navy));
+  --ml-g-cover: linear-gradient(160deg, var(--ml-deep) 0%, var(--ml-navy) 55%, var(--ml-blue) 100%);
+  --ml-g-case-dark: linear-gradient(160deg, var(--ml-night), var(--ml-navy) 55%, var(--ml-sea));
+  --ml-g-case-light: linear-gradient(160deg, var(--ml-paper), var(--ml-cloud));
+  --ml-g-scrim-r: linear-gradient(90deg, color-mix(in srgb, var(--ml-night) 96%, transparent) 0%, color-mix(in srgb, var(--ml-night) 75%, transparent) 40%, transparent 75%);
+  --ml-g-scrim-b: linear-gradient(0deg, color-mix(in srgb, var(--ml-night) 92%, transparent) 0%, color-mix(in srgb, var(--ml-night) 40%, transparent) 30%, transparent 55%);
+  --ml-g-card-stage: linear-gradient(160deg, var(--ml-steel1), var(--ml-steel2));
+  --ml-g-tile5: linear-gradient(135deg, var(--ml-white), var(--ml-ice));
+  --ml-g-light: linear-gradient(160deg, var(--ml-paper), var(--ml-cloud));
+  --ml-g-night: linear-gradient(160deg, var(--ml-deep), var(--ml-navy) 60%, var(--ml-sea));
+  --ml-g-bar: linear-gradient(90deg, var(--ml-navy), var(--ml-blue));
+
+  /* opacity steps */
+  --ml-a-5: 5%; --ml-a-6: 6%; --ml-a-12: 12%; --ml-a-18: 18%; --ml-a-25: 25%; --ml-a-30: 30%; --ml-a-45: 45%;
+  --ml-a-35: 35%; --ml-a-82: 82%; --ml-a-85: 85%; --ml-a-92: 92%;
+
+  /* line heights and tracking (Figma) */
+  --ml-lh-display: 0.96; --ml-lh-head: 1.04; --ml-lh-title: 1.1; --ml-lh-card: 1.3;
+  --ml-lh-tight: 1.4; --ml-lh-body: 1.5;
+  --ml-ls-display: -0.04em; --ml-ls-head: -0.03em; --ml-ls-mono: 0.06em; --ml-ls-mono-sm: 0.02em;
+
+  /* motion: Figma Motion loops and the board's own pace */
+  --ml-dur-loop: 8s;
+}
+
+/* ---------- 3. TEXT ---------------------------------------------- */
+.ml-t {
+  font-family: var(--ml-sans);
+  font-size: calc(var(--fs) * var(--u));
+  line-height: var(--lh, var(--ml-lh-body));
+  letter-spacing: var(--ls, 0);
+  white-space: pre-line;
+}
+.ml-mono { font-family: var(--ml-mono); letter-spacing: var(--ls, var(--ml-ls-mono)); }
+.ml-up { text-transform: uppercase; }
+.ml-w4 { font-weight: 400; } .ml-w5 { font-weight: 500; } .ml-w6 { font-weight: 600; } .ml-w7 { font-weight: 700; }
+.ml-nowrap { white-space: nowrap; }
+.ml-end { text-align: end; }
+.ml-num { font-variant-numeric: tabular-nums; }
+
+.ml-c-white { color: var(--ml-white); }
+.ml-c-ink { color: var(--ml-ink); }
+.ml-c-body { color: var(--ml-body); }
+.ml-c-muted { color: var(--ml-muted); }
+.ml-c-blue { color: var(--ml-blue); }
+.ml-c-gold { color: var(--ml-gold); }
+.ml-c-red { color: var(--ml-red); }
+.ml-c-d-body { color: var(--ml-d-body); }
+.ml-c-d-lead { color: var(--ml-d-lead); }
+.ml-c-d-sky { color: var(--ml-d-sky); }
+.ml-c-d-note { color: var(--ml-d-note); }
+.ml-c-d-fine { color: var(--ml-d-fine); }
+.ml-c-d-eyebrow { color: var(--ml-d-eyebrow); }
+.ml-c-d-label { color: var(--ml-d-label); }
+.ml-c-ghost-w { color: color-mix(in srgb, var(--ml-white) var(--ml-a-5), transparent); }
+.ml-c-ghost-b { color: color-mix(in srgb, var(--ml-blue) var(--ml-a-6), transparent); }
+
+/* ---------- 4. PICTURES ------------------------------------------ */
+/* Exported from Figma at twice the board size, placed by their render
+   bounds, so shadows and tilts land where Figma drew them. */
+.ml-pic > img, .ml-shot > img, .ml-ly > img { display: block; width: 100%; height: 100%; }
+.ml-pic--cover > img { object-fit: cover; }
+.ml-pic--r { overflow: hidden; border-radius: calc(var(--r) * var(--u)); }
+.ml-shot, .ml-ly, .ml-clip { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.ml-clip { overflow: hidden; border-radius: calc(var(--r, 0) * var(--u)); }
+.ml-ly { will-change: transform, opacity; }
+/* A group of devices keeps its own drawing on every width, LTR. */
+.ml-group { direction: ltr; }
+.ml-group .nb-fig, .ml .nb-fig.ml-group { overflow: visible; }
+
+/* A photo or film covering part of the board; a block on a phone. */
+.ml-ph { position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); }
+
+/* Full-board backgrounds and washes */
+.ml-wash { position: absolute; pointer-events: none; }
+.ml-glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(calc(120 * var(--u))); }
+.ml-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ml-white) var(--ml-a-5), transparent); }
+
+/* ---------- 5. SURFACES ------------------------------------------ */
+.ml-card { background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: calc(var(--r, 28) * var(--u)); }
+.ml-glass {
+  background: color-mix(in srgb, var(--ml-white) var(--ml-a-12), transparent);
+  border: 1px solid color-mix(in srgb, var(--ml-white) var(--ml-a-25), transparent);
+  backdrop-filter: blur(max(calc(48 * var(--u)), 16px));
+  -webkit-backdrop-filter: blur(max(calc(48 * var(--u)), 16px));
+  border-radius: calc(var(--r, 24) * var(--u));
+}
+.ml-glass--light {
+  background: color-mix(in srgb, var(--ml-white) var(--ml-a-82), transparent);
+  border-color: color-mix(in srgb, var(--ml-white) var(--ml-a-92), transparent);
+  box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) calc(-20 * var(--u)) color-mix(in srgb, var(--ml-night) var(--ml-a-35), transparent);
+}
+.ml-glass--soft { background: color-mix(in srgb, var(--ml-white) var(--ml-a-85), transparent); border-color: var(--ml-white); box-shadow: 0 calc(20 * var(--u)) calc(50 * var(--u)) calc(-16 * var(--u)) color-mix(in srgb, var(--ml-navy) var(--ml-a-18), transparent); }
+.ml-shadow { box-shadow: 0 calc(30 * var(--u)) calc(70 * var(--u)) calc(-24 * var(--u)) color-mix(in srgb, var(--ml-navy) var(--ml-a-25), transparent); }
+
+.ml-icon {
+  display: grid; place-items: center; flex: none;
+  width: calc(var(--s, 52) * var(--u)); height: calc(var(--s, 52) * var(--u));
+  border-radius: calc(var(--tr, 16) * var(--u));
+  font-weight: 700; font-size: calc(var(--is, 22) * var(--u));
+}
+.ml-icon--gold { background: var(--ml-gold); color: var(--ml-ink); }
+.ml-icon--rose { background: var(--ml-rose); color: var(--ml-red); }
+.ml-icon--tint { background: var(--ml-tint); color: var(--ml-blue); }
+.ml-icon--grad { background: var(--ml-g-brand); color: var(--ml-white); border-radius: 50%; }
+.ml-icon--white { background: var(--ml-white); color: var(--ml-blue); border-radius: 50%; }
+
+.ml-chip { display: inline-flex; align-items: center; padding: calc(5 * var(--u)) calc(12 * var(--u)); border-radius: 999px; background: var(--ml-tint); color: var(--ml-blue); font-weight: 600; font-size: calc(14 * var(--u)); white-space: nowrap; }
+.ml-dot { display: inline-block; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: var(--ml-gold); }
+
+/* Rows of a chip: icon, title, line under it. */
+.ml-row { display: flex; align-items: center; gap: calc(var(--g, 16) * var(--u)); padding: 0 calc(var(--px, 18) * var(--u)); }
+.ml-row > div { display: flex; flex-direction: column; gap: calc(4 * var(--u)); min-width: 0; }
+
+/* The Motion badge Figma shows on animated boards. */
+.ml-badge { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: 0 calc(16 * var(--u)) 0 calc(8 * var(--u)); background: var(--ml-white); border-radius: 999px; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) calc(-8 * var(--u)) color-mix(in srgb, var(--ml-navy) var(--ml-a-25), transparent); }
+.ml-badge > i { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: 50%; background: var(--ml-g-brand); display: grid; place-items: center; }
+.ml-badge > i::after { content: ""; margin-inline-start: calc(3 * var(--u)); border-style: solid; border-width: calc(6 * var(--u)) 0 calc(6 * var(--u)) calc(10 * var(--u)); border-color: transparent transparent transparent var(--ml-white); }
+
+/* 01 cover meta */
+.ml-meta { display: flex; gap: calc(56 * var(--u)); }
+.ml-meta > div { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+
+/* 01c process strip */
+.ml-process {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  padding: calc(22 * var(--u)) calc(28 * var(--u));
+  background: color-mix(in srgb, var(--ml-white) var(--ml-a-92), transparent);
+  backdrop-filter: blur(max(calc(40 * var(--u)), 16px)); -webkit-backdrop-filter: blur(max(calc(40 * var(--u)), 16px));
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) calc(-20 * var(--u)) color-mix(in srgb, var(--ml-night) var(--ml-a-35), transparent);
+}
+.ml-process > div { display: grid; grid-template-columns: auto 1fr; column-gap: calc(8 * var(--u)); row-gap: calc(6 * var(--u)); align-items: baseline; padding-inline-end: calc(24 * var(--u)); }
+.ml-process > div > :last-child { grid-column: 1 / -1; }
+.ml-process .is-next { opacity: 1; }
+
+/* 03 stat cards */
+.ml-stat { padding: calc(36 * var(--u)); display: flex; flex-direction: column; }
+.ml-stat--brand { background: var(--ml-g-brand); border: 0; }
+.ml-stat__n { display: flex; align-items: baseline; gap: calc(6 * var(--u)); }
+.ml-stat > :last-child { margin-top: auto; display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.ml-audit { display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.ml-audit__item { display: flex; align-items: center; justify-content: space-between; gap: calc(20 * var(--u)); padding: calc(16 * var(--u)) calc(22 * var(--u)); background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: calc(20 * var(--u)); }
+.ml-meter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(36 * var(--u)); padding: 0 calc(36 * var(--u)); }
+.ml-meter__track { height: calc(14 * var(--u)); border-radius: 999px; background: var(--ml-line); overflow: hidden; }
+.ml-meter__fill { height: 100%; width: 83.4%; border-radius: inherit; background: var(--ml-g-bar); transform-origin: left; }
+
+/* 04 audit captions and tags */
+.ml-tags { display: flex; gap: calc(24 * var(--u)); }
+.ml-cap { display: flex; gap: calc(12 * var(--u)); align-items: flex-start; }
+.ml-cap .ml-icon { --s: 28; --is: 13; }
+.ml-lens { border-radius: 50%; }
+
+/* 05 research cards */
+.ml-src { padding: calc(28 * var(--u)) calc(28 * var(--u)); display: flex; flex-direction: column; }
+.ml-src > :nth-child(2) { margin-top: auto; }
+.ml-question { padding: calc(32 * var(--u)) calc(32 * var(--u)); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.ml-strip { background: var(--ml-g-brand); border-radius: calc(24 * var(--u)); display: flex; align-items: center; gap: calc(40 * var(--u)); padding: 0 calc(40 * var(--u)); }
+.ml-strip > div:first-child { display: flex; flex-direction: column; gap: calc(6 * var(--u)); flex: none; width: calc(430 * var(--u)); }
+.ml-strip__pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); flex: 1; }
+.ml-strip__pills > div { display: flex; align-items: center; gap: calc(12 * var(--u)); height: calc(68 * var(--u)); padding: 0 calc(18 * var(--u)); }
+.ml-strip .ml-icon { --s: 30; --is: 15; }
+
+/* 06 persona */
+.ml-list { padding: calc(28 * var(--u)); display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.ml-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(18 * var(--u)); }
+.ml-list li { display: flex; gap: calc(14 * var(--u)); align-items: flex-start; }
+.ml-list .ml-icon { --s: 22; --tr: 6; --is: 12; margin-top: calc(1 * var(--u)); }
+.ml-journey { display: grid; grid-template-columns: repeat(5, 1fr); padding: calc(24 * var(--u)) calc(24 * var(--u)); background: var(--ml-mist2); border-radius: calc(20 * var(--u)); }
+.ml-journey > div { display: flex; flex-direction: column; gap: calc(6 * var(--u)); padding-inline-end: calc(16 * var(--u)); }
+
+/* 07 structure */
+.ml-old { display: flex; align-items: center; padding: 0 calc(22 * var(--u)); background: color-mix(in srgb, var(--ml-old) var(--ml-a-92), transparent); border-radius: calc(8 * var(--u)); }
+.ml-tab { display: flex; align-items: center; gap: calc(24 * var(--u)); padding: 0 calc(26 * var(--u)); }
+.ml-tab > div { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+.ml-tab .ml-icon { --s: 52; --tr: 12; --is: 20; }
+.ml-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ml-links path { fill: none; stroke: color-mix(in srgb, var(--ml-blue) var(--ml-a-35), transparent); stroke-width: 2; }
+.ml-links circle { fill: var(--ml-blue); stroke: var(--ml-white); stroke-width: 2; }
+.ml-map { display: none; }
+
+/* 07b wireframes */
+.ml-wf { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: calc(72 * var(--u)); }
+.ml-wf figure { margin: 0; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.ml-wf img { width: 100%; height: auto; display: block; }
+
+/* 08 callouts, 09/10 steps */
+.ml-callout { padding: calc(24 * var(--u)) calc(28 * var(--u)); display: grid; grid-template-columns: calc(40 * var(--u)) 1fr; column-gap: calc(18 * var(--u)); row-gap: calc(8 * var(--u)); align-items: start; }
+.ml-callout .ml-icon { --s: 40; --is: 18; grid-row: span 2; }
+.ml-leader { position: absolute; height: 2px; background: color-mix(in srgb, var(--ml-blue) var(--ml-a-35), transparent); }
+.ml-leader::after { content: ""; position: absolute; inset-inline-end: calc(-7 * var(--u)); top: 50%; width: calc(14 * var(--u)); height: calc(14 * var(--u)); transform: translateY(-50%); border-radius: 50%; background: var(--ml-blue); border: 2px solid var(--ml-white); }
+.ml-step { display: grid; grid-template-columns: calc(26 * var(--u)) 1fr; column-gap: calc(10 * var(--u)); row-gap: calc(8 * var(--u)); align-items: start; }
+.ml-step .ml-icon { --s: 26; --is: 13; grid-row: span 2; }
+/* One line next to the number: no second row, so the number centres on the line. */
+.ml-step--one { align-items: center; }
+.ml-step--one .ml-icon { grid-row: auto; }
+.ml-arrow { display: grid; place-items: center; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 50%; background: var(--ml-white); color: var(--ml-blue); font-size: calc(20 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) calc(-8 * var(--u)) color-mix(in srgb, var(--ml-navy) var(--ml-a-25), transparent); }
+
+/* 12 Arabic rules, mirror line */
+.ml-mirror { position: absolute; width: 2px; background: color-mix(in srgb, var(--ml-blue) var(--ml-a-35), transparent); }
+.ml-rule { display: grid; grid-template-columns: calc(34 * var(--u)) 1fr; column-gap: calc(12 * var(--u)); row-gap: calc(8 * var(--u)); align-items: start; }
+.ml-rule .ml-icon { --s: 34; --is: 15; grid-row: span 2; background: var(--ml-navy); }
+
+/* 13 visual language */
+.ml-slab { background: var(--ml-g-brand); border-radius: calc(40 * var(--u)); padding: calc(48 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; box-shadow: 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-30 * var(--u)) color-mix(in srgb, var(--ml-navy) var(--ml-a-35), transparent); }
+.ml-slab > :first-child { grid-column: 1 / -1; }
+.ml-slab > div { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+.ml-slab > div:last-child { align-items: flex-end; text-align: end; }
+.ml-tile { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(12 * var(--u)); border: 1px solid var(--ml-line); border-radius: calc(20 * var(--u)); background: var(--ml-white); }
+.ml-tile .ml-icon { --s: 44; --tr: 12; --is: 22; font-weight: 400; }
+.ml-tile > div { display: flex; flex-direction: column; gap: calc(2 * var(--u)); }
+.ml-btn { display: grid; place-items: center; height: calc(48 * var(--u)); border-radius: calc(16 * var(--u)); font-weight: 600; font-size: calc(16 * var(--u)); }
+.ml-btn--primary { background: var(--ml-g-brand); color: var(--ml-white); }
+.ml-btn--ghost { background: var(--ml-white); color: var(--ml-ink); border: 1px solid var(--ml-line); }
+.ml-type { display: grid; grid-template-columns: calc(174 * var(--u)) 1fr; align-items: center; row-gap: calc(18 * var(--u)); }
+.ml-sq { display: block; background: var(--ml-tint); border: 1px solid color-mix(in srgb, var(--ml-blue) var(--ml-a-25), transparent); border-radius: calc(12 * var(--u)); }
+.ml-rhythm { display: flex; align-items: flex-start; }
+.ml-rhythm > div { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.ml-swatch { width: calc(48 * var(--u)); height: calc(48 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--ml-gold); flex: none; }
+
+/* 14 validation table */
+.ml-table { background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: calc(24 * var(--u)); overflow: hidden; }
+.ml-table__row { display: grid; grid-template-columns: calc(420 * var(--u)) calc(160 * var(--u)) calc(360 * var(--u)) calc(150 * var(--u)) 1fr; align-items: center; column-gap: calc(0 * var(--u)); padding: 0 calc(33 * var(--u)); min-height: calc(123 * var(--u)); border-top: 1px solid var(--ml-line); }
+.ml-table__row > :nth-child(3) { padding-inline-end: calc(40 * var(--u)); }
+.ml-table__head { min-height: calc(62 * var(--u)); border-top: 0; background: var(--ml-mist); }
+.ml-table__head > :nth-child(2) { grid-column: 2 / 4; }
+.ml-table__head > :nth-child(3) { grid-column: 4 / 6; }
+.ml-pill { justify-self: start; display: inline-grid; place-items: center; white-space: nowrap; border-radius: 999px; font-weight: 600; }
+.ml-pill--old { background: var(--ml-rose); color: var(--ml-red); font-size: calc(15 * var(--u)); height: calc(32 * var(--u)); padding: 0 calc(14 * var(--u)); }
+.ml-pill--new { background: var(--ml-g-brand); color: var(--ml-white); font-size: calc(17 * var(--u)); height: calc(40 * var(--u)); padding: 0 calc(20 * var(--u)); }
+.ml-next { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.ml-next > span:not(:first-child) { background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: 999px; padding: calc(8 * var(--u)) calc(16 * var(--u)); }
+
+/* ---------- 6. PHONE (board narrower than 768) ------------------ */
+@container nbboard (max-width: 767px) {
+  .ml .nb-stage { --u: 0.62px; }
+  .ml .nb-stage .nb-fig { --u: calc(100cqw / var(--fw)); }
+  .ml-t { font-size: min(calc(10px + var(--fs) * 0.36px), 14cqw); white-space: normal; }
+  .ml-nowrap { white-space: normal; }
+  .ml-pre { white-space: pre-line; }
+  .ml--m-dark .nb-stage { background: var(--ml-night); }
+  .ml--m-brand .nb-stage { background: var(--ml-g-night); }
+  .ml .nb-m-media .ml-ph { inset: 0; width: 100%; height: 100%; }
+  /* Words that sat on a light half or a photo change colour with the ground. */
+  .ml-m-white { color: var(--ml-white); }
+  .ml-m-sky { color: var(--ml-d-sky); }
+  .ml-m-dbody { color: var(--ml-d-body); }
+  .ml-m-ink { color: var(--ml-ink); }
+  .ml-m-body { color: var(--ml-body); }
+  .ml .nb-stage > .nb-at.ml-pic { aspect-ratio: var(--ar); width: 62%; margin-inline: auto; }
+  .ml-ghost { display: none; }
+
+  .ml-meta { flex-wrap: wrap; gap: var(--space-4) var(--space-6); }
+  .ml-process { grid-template-columns: 1fr 1fr; row-gap: var(--space-4); padding: var(--space-5); }
+  .ml .nb-stage > .nb-at.ml-stat { min-height: 12rem; padding: var(--space-6); }
+  .ml-meter { grid-template-columns: auto 1fr; padding: var(--space-5); row-gap: var(--space-3); }
+  .ml-meter > :last-child { grid-column: 1 / -1; }
+  .ml-tags { flex-wrap: wrap; gap: var(--space-3); }
+  .ml-src { min-height: 10rem; padding: var(--space-6); gap: var(--space-3); }
+  .ml-question { padding: var(--space-6); }
+  .ml-strip { flex-direction: column; align-items: stretch; padding: var(--space-6); gap: var(--space-4); }
+  .ml-strip > div:first-child { width: auto; }
+  .ml-strip__pills { grid-template-columns: 1fr; gap: var(--space-2); }
+  .ml-strip__pills > div { height: auto; padding: var(--space-3) var(--space-4); }
+  .ml-list { padding: var(--space-6); }
+  .ml-journey { grid-template-columns: 1fr; row-gap: var(--space-4); padding: var(--space-5); }
+  .ml-callout { padding: var(--space-5); }
+  .ml-wf { grid-template-columns: 1fr 1fr; row-gap: var(--space-6); column-gap: var(--space-4); }
+  .ml-links, .ml-leader, .ml-arrow, .ml-mirror, .ml-badge { display: none; }
+  .ml-map { display: flex; flex-direction: column; gap: var(--space-2); }
+  .ml-map > div { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-2); align-items: center; }
+  .ml-map > div > span:first-child { background: var(--ml-old); color: var(--ml-white); border-radius: 0.5rem; padding: var(--space-2) var(--space-3); }
+  .ml-map > div > span:last-child { background: var(--ml-tint); color: var(--ml-blue); border-radius: 0.5rem; padding: var(--space-2) var(--space-3); font-weight: 600; }
+  .ml-slab { padding: var(--space-6); min-height: 14rem; border-radius: var(--nb-m-radius); }
+  .ml-type { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .ml-type > :nth-child(odd) { margin-top: var(--space-3); }
+  .ml-rhythm { gap: var(--space-4) !important; flex-wrap: wrap; }
+  .ml-table__row { grid-template-columns: 1fr auto; row-gap: var(--space-2); column-gap: var(--space-3); padding: var(--space-4); min-height: 0; }
+  .ml-table__row > :first-child { grid-column: 1 / -1; }
+  .ml-table__row > :nth-child(3), .ml-table__row > :nth-child(5) { padding: 0; }
+  .ml-table__head { display: none; }
+  .ml-next { flex-wrap: wrap; gap: var(--space-2); }
+}
+
+/* Fixed boards: the composition stays left to right in Arabic while
+   the board is a drawing; the words inside read right to left. */
+@container nbboard (min-width: 768px) {
+  .ml--fixed .nb-stage { direction: ltr; }
+  [dir="rtl"] .ml--fixed .nb-stage .ml-t,
+  [dir="rtl"] .ml--fixed .nb-stage .ml-rtl { direction: rtl; }
+  .ml--fixed .nb-stage > .nb-at, .ml--fixed .nb-stage > .nb-mark { inset-inline-start: auto; right: auto; left: calc(var(--x) * var(--u)); }
+}
+/* Figures that must read left to right in both languages (7+ → 2). */
+.ml .nb-stage .ml-ltr, [dir="rtl"] .ml--fixed .nb-stage .ml-t.ml-ltr { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .ml .ml-ltr { text-align: right; }
+@container nbboard (min-width: 768px) { [dir="rtl"] .ml--fixed .ml-ltr { text-align: left; } }
+/* Board 07's links follow a mirrored board. */
+[dir="rtl"] .ml:not(.ml--fixed) .ml-links { transform: scaleX(-1); }
+[dir="rtl"] .ml-flip { display: inline-block; transform: scaleX(-1); }

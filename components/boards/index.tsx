@@ -15,6 +15,7 @@ import * as J from "./nawy-journey";
 import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
 import * as H from "./hissatech";
+import * as ML from "./metlife";
 import { ViewerButton } from "@/components/ui/ViewerButton";
 
 type Entry = { label: string; C: ComponentType<{ d: never }>; d: unknown };
@@ -58,6 +59,25 @@ export const BOARDS: Record<string, Entry> = {
   "hissatech-visual":   e("Hissatech · Visual language", H.B11, H.d11),
   "hissatech-outcome":  e("Hissatech · Outcome", H.B12, H.d12),
   "hissatech-thanks":   e("Hissatech · Thank you", H.B13, H.d13),
+  "metlife-cover":      e("MetLife · Cover", ML.B01, ML.d01),
+  "metlife-brand":      e("MetLife · Brand moments", ML.B01b, ML.d01b),
+  "metlife-case":       e("MetLife · The case in 30 seconds", ML.B01c, ML.d01c),
+  "metlife-moment":     e("MetLife · The moment", ML.B02, ML.d02),
+  "metlife-numbers":    e("MetLife · The problem in numbers", ML.B03, ML.d03),
+  "metlife-audit":      e("MetLife · Audit", ML.B04, ML.d04),
+  "metlife-research":   e("MetLife · Research", ML.B05, ML.d05),
+  "metlife-persona":    e("MetLife · Persona", ML.B06, ML.d06),
+  "metlife-structure":  e("MetLife · Structure", ML.B07, ML.d07),
+  "metlife-wireframes": e("MetLife · Wireframes", ML.B07b, ML.d07b),
+  "metlife-home":       e("MetLife · Home", ML.B08, ML.d08),
+  "metlife-findcare":   e("MetLife · Find care", ML.B09, ML.d09),
+  "metlife-approvals":  e("MetLife · Approvals", ML.B10, ML.d10),
+  "metlife-card":       e("MetLife · Member card", ML.B11, ML.d11),
+  "metlife-visit":      e("MetLife · The visit", ML.B11b, ML.d11b),
+  "metlife-arabic":     e("MetLife · Arabic", ML.B12, ML.d12),
+  "metlife-visual":     e("MetLife · Visual language", ML.B13, ML.d13),
+  "metlife-validation": e("MetLife · Validation", ML.B14, ML.d14),
+  "metlife-thanks":     e("MetLife · Thank you", ML.B15, ML.d15),
 };
 
 /** Objects merge key by key. Arrays merge item by item, so a translation

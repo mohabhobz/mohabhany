@@ -1,0 +1,284 @@
+{
+ "slug": "metlife",
+ "projectSlug": "metlife",
+ "title": "eServices app",
+ "layout": "boards",
+ "status": "published",
+ "seo": {
+  "title": "MetLife eServices: a concept redesign of the member app",
+  "description": "A three-day concept redesign of the MetLife Egypt member app: find covered care in two taps, show the card at reception in one, and follow approvals without a menu. English and Arabic."
+ },
+ "sections": [
+  {
+   "id": "s-boards",
+   "rows": [
+    {
+     "id": "r-ml-cover",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-cover",
+        "kind": "board",
+        "variant": "metlife-cover",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-brand",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-brand",
+        "kind": "board",
+        "variant": "metlife-brand",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-case",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-case",
+        "kind": "board",
+        "variant": "metlife-case",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-moment",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-moment",
+        "kind": "board",
+        "variant": "metlife-moment",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-numbers",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-numbers",
+        "kind": "board",
+        "variant": "metlife-numbers",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-audit",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-audit",
+        "kind": "board",
+        "variant": "metlife-audit",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-research",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-research",
+        "kind": "board",
+        "variant": "metlife-research",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-persona",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-persona",
+        "kind": "board",
+        "variant": "metlife-persona",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-structure",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-structure",
+        "kind": "board",
+        "variant": "metlife-structure",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-wireframes",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-wireframes",
+        "kind": "board",
+        "variant": "metlife-wireframes",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-home",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-home",
+        "kind": "board",
+        "variant": "metlife-home",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-findcare",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-findcare",
+        "kind": "board",
+        "variant": "metlife-findcare",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-approvals",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-approvals",
+        "kind": "board",
+        "variant": "metlife-approvals",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-card",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-card",
+        "kind": "board",
+        "variant": "metlife-card",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-visit",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-visit",
+        "kind": "board",
+        "variant": "metlife-visit",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-arabic",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-arabic",
+        "kind": "board",
+        "variant": "metlife-arabic",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-visual",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-visual",
+        "kind": "board",
+        "variant": "metlife-visual",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-validation",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-validation",
+        "kind": "board",
+        "variant": "metlife-validation",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-ml-thanks",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-ml-thanks",
+        "kind": "board",
+        "variant": "metlife-thanks",
+        "data": {}
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

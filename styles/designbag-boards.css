@@ -1,0 +1,103 @@
+/* ============================================================
+   DESIGNBAG BOARDS — the .db scope over the board kit.
+   Brand: navy #0A0B19, brand/600 #3538E3, lavender #ADAEE6, paper
+   #F7F7F8, the pink of a flagged gap #DA227E. Type: Outfit, Alexandria,
+   JetBrains Mono (labels and code), Inter (recreated Figma panels).
+   Sizes are Figma px times --u, so a board scales as one drawing.
+   ============================================================ */
+.db {
+  --db-navy: #0a0b19;
+  --db-blue: #3538e3;
+  --db-lavender: #adaee6;
+  --db-paper: #f7f7f8;
+  --db-flag: #da227e;
+  --db-outfit: var(--font-db-outfit), "Outfit", system-ui, sans-serif;
+  --db-mono: var(--font-db-mono), ui-monospace, monospace;
+  --db-arabic: var(--font-db-arabic), var(--font-arabic, sans-serif);
+  --db-inter: var(--font-db-inter), "Inter", system-ui, sans-serif;
+  --db-walk-radius: 20;
+}
+.db .nb-stage { font-family: var(--db-outfit); }
+
+/* ---- words ---- */
+.db-t {
+  font-size: calc(var(--fs) * var(--u));
+  line-height: var(--lh, normal);
+  letter-spacing: var(--ls, 0);
+  white-space: pre-line;
+  margin: 0;
+  font-feature-settings: "ss01" 0;
+}
+.db-o { font-family: var(--db-outfit); }
+.db-m { font-family: var(--db-mono); }
+.db-a { font-family: var(--db-arabic); }
+.db-i { font-family: var(--db-inter); }
+.db-ar { direction: rtl; }
+.db-nw { white-space: pre; }
+.db-c { text-align: center; }
+.db-r { text-align: right; }
+.db .nb-stage > .db-t:not([style*="--w"]) { width: auto; }
+
+/* A word layer inside a picture or a cluster. */
+.db-k {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+.db-k:not([style*="--w"]) { width: auto; }
+
+/* ---- pictures ---- */
+.db-shot {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+.db-img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.db-glass {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-radius: calc(var(--r) * var(--u));
+  backdrop-filter: blur(calc(var(--bb) * var(--u)));
+  -webkit-backdrop-filter: blur(calc(var(--bb) * var(--u)));
+}
+.db-cluster, .db-fig { overflow: visible; }
+.db-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.db-layer { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---- arrivals: words inside a picture fade up after it, in order ---- */
+.db .db-in {
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+  transition-delay: calc(0.25s + var(--db-seq, 0) * var(--nb-stagger, 0.12s));
+}
+.db .db-in:not([data-in]) { opacity: 0; transform: translateY(calc(16 * var(--u))); }
+/* Terminal lines type in one after the other. */
+.db .db-k.nb-wipe { transition-delay: calc(0.4s + var(--nb-seq, 0) * 0.28s); }
+@media (prefers-reduced-motion: reduce) {
+  .db .db-in { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ---- the walkthrough film ---- */
+.db-walk__frame {
+  position: absolute; inset: 0;
+  border-radius: calc(var(--db-walk-radius) * var(--u));
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 calc(40 * var(--u)) calc(120 * var(--u)) calc(-20 * var(--u)) #3538e366,
+              0 0 0 1px #ffffff1f;
+  cursor: auto;
+}
+.db-walk__frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+/* ---- below 768: words reflow at reading sizes ---- */
+@container nbboard (max-width: 767px) {
+  .db .db-t { font-size: min(calc(9px + var(--fs) * 0.3px), 13cqw); white-space: normal; }
+  .db .nb-stage > .db-t.db-xl { font-size: min(calc(12px + var(--fs) * 0.3px), 12cqw); }
+  .db .db-k.db-t { font-size: max(calc(var(--fs) * var(--u)), 7px); white-space: pre; }
+  .db .db-k.db-t:not(.db-nw) { white-space: pre-line; }
+}

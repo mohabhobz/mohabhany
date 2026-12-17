@@ -1,0 +1,313 @@
+{
+ "slug": "designbag",
+ "projectSlug": "designbag",
+ "title": "The Foundation",
+ "layout": "boards",
+ "seo": {
+  "title": "Designbag – the design system you do not have to build",
+  "description": "A generator that turns a brand colour and a typeface into 319 tokens, two themes and a Figma library. The findings that shaped it, including a token that could not exist."
+ },
+ "sections": [
+  {
+   "id": "s-boards",
+   "rows": [
+    {
+     "id": "r-db-cover",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-cover",
+        "kind": "board",
+        "variant": "designbag-cover",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-problem",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-problem",
+        "kind": "board",
+        "variant": "designbag-problem",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-handoff",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-handoff",
+        "kind": "board",
+        "variant": "designbag-handoff",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-voices",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-voices",
+        "kind": "board",
+        "variant": "designbag-voices",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-fall-short",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-fall-short",
+        "kind": "board",
+        "variant": "designbag-fall-short",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-goal",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-goal",
+        "kind": "board",
+        "variant": "designbag-goal",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-flow",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-flow",
+        "kind": "board",
+        "variant": "designbag-flow",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-primitives",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-primitives",
+        "kind": "board",
+        "variant": "designbag-primitives",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-studio",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-studio",
+        "kind": "board",
+        "variant": "designbag-studio",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-walkthrough",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-walkthrough",
+        "kind": "board",
+        "variant": "designbag-walkthrough",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-arabic",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-arabic",
+        "kind": "board",
+        "variant": "designbag-arabic",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-checker",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-checker",
+        "kind": "board",
+        "variant": "designbag-checker",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-second-sync",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-second-sync",
+        "kind": "board",
+        "variant": "designbag-second-sync",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-in-figma",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-in-figma",
+        "kind": "board",
+        "variant": "designbag-in-figma",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-bring-your-own",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-bring-your-own",
+        "kind": "board",
+        "variant": "designbag-bring-your-own",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-bag",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-bag",
+        "kind": "board",
+        "variant": "designbag-bag",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-visual",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-visual",
+        "kind": "board",
+        "variant": "designbag-visual",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-outcome",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-outcome",
+        "kind": "board",
+        "variant": "designbag-outcome",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-next",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-next",
+        "kind": "board",
+        "variant": "designbag-next",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-proof",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-proof",
+        "kind": "board",
+        "variant": "designbag-proof",
+        "data": {}
+       }
+      ]
+     ]
+    },
+    {
+     "id": "r-db-thanks",
+     "layout": "1",
+     "cells": [
+      [
+       {
+        "id": "b-db-thanks",
+        "kind": "board",
+        "variant": "designbag-thanks",
+        "data": {}
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "status": "published",
+ "order": 0
+}

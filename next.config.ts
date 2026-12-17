@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       ["nawy-launches", "nawy"], ["nawy-mobile-app", "nawy"], ["nawy-sahel-map", "nawy"],
       /* The Hissatech study became boards under a shorter address. */
       ["hissatech-website", "hissatech"],
+      ["designbag-token-foundation", "designbag"],
     ];
     return moved.map(([from, to]) => ({
       source: `/case-study/${from}`,

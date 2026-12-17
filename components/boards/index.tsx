@@ -16,6 +16,7 @@ import * as S from "./nawy-sahel";
 import * as C from "./nawy-close";
 import * as H from "./hissatech";
 import * as ML from "./metlife";
+import * as DBG from "./designbag";
 import { ViewerButton } from "@/components/ui/ViewerButton";
 
 type Entry = { label: string; C: ComponentType<{ d: never }>; d: unknown };
@@ -78,6 +79,8 @@ export const BOARDS: Record<string, Entry> = {
   "metlife-visual":     e("MetLife · Visual language", ML.B13, ML.d13),
   "metlife-validation": e("MetLife · Validation", ML.B14, ML.d14),
   "metlife-thanks":     e("MetLife · Thank you", ML.B15, ML.d15),
+  ...Object.fromEntries(Object.values(DBG.DB).map((b) => [`designbag-${b.slug}`, e(`Designbag · ${b.label}`, DBG.Db, b)])),
+  "designbag-walkthrough": e("Designbag · Walkthrough", DBG.Walkthrough, DBG.dWalk),
 };
 
 /** Objects merge key by key. Arrays merge item by item, so a translation

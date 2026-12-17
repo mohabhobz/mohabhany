@@ -2,7 +2,7 @@
   "slug": "designbag-token-foundation",
   "projectSlug": "designbag",
   "title": "The Foundation",
-  "status": "published",
+  "status": "draft",
   "order": 0,
   "seo": {
     "title": "Designbag – the design system you do not have to build",
@@ -649,11 +649,6 @@
                 "id": "sh-p",
                 "kind": "paragraph",
                 "text": "And one thing that is not a number: the defaults are a file, not a code path. Seeding a new workspace is loading a bundle, the same bundle a user can export, edit and re-import. The defaults have to travel through the same door as any other token set, or the two drift apart."
-              },
-              {
-                "id": "sh-live",
-                "kind": "paragraph",
-                "text": "In use by my team at b_labs."
               }
             ]
           ]

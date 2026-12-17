@@ -2,7 +2,7 @@
   "slug": "designbag-token-foundation",
   "projectSlug": "designbag",
   "title": "The Foundation",
-  "status": "published",
+  "status": "draft",
   "order": 0,
   "seo": {
     "title": "Designbag – the design system you do not have to build",
@@ -87,7 +87,7 @@
               {
                 "id": "p-cost",
                 "kind": "paragraph",
-                "text": "And it is expensive enough that organisations hire for it. In Sparkbox's 2022 survey, 60% of teams that had run a design system for a year or more had headcount dedicated to maintaining it. A freelancer has no headcount. That gap is the whole product."
+                "text": "And it is expensive enough that organisations hire for it. In a 2022 industry survey, 60% of teams that had run a design system for a year or more had headcount dedicated to maintaining it. A freelancer has no headcount. That gap is the whole product."
               }
             ]
           ]
@@ -653,7 +653,7 @@
               {
                 "id": "sh-live",
                 "kind": "paragraph",
-                "text": "In use by my team at b_labs."
+                "text": "In use by a design team."
               }
             ]
           ]
